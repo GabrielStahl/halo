@@ -1,0 +1,54 @@
+form_type: library_card
+language: de
+title: "Anmeldung für einen Bibliotheksausweis"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: library_branch
+    label: {de: "Bibliothek, in der Sie den Ausweis abholen", pt: "biblioteca onde vai buscar o cartão", en: "library where you pick up the card"}
+    type: enum
+    options: [zentralbibliothek, stadtteil_nord, stadtteil_süd]
+    option_labels:
+      zentralbibliothek: {de: "Zentralbibliothek", pt: "biblioteca central", en: "central library"}
+      stadtteil_nord: {de: "Stadtteilbibliothek Nord", pt: "biblioteca do bairro norte", en: "north branch library"}
+      stadtteil_süd: {de: "Stadtteilbibliothek Süd", pt: "biblioteca do bairro sul", en: "south branch library"}
+    required: true
+  - name: card_type
+    label: {de: "Art des Ausweises", pt: "tipo de cartão", en: "type of card"}
+    type: enum
+    options: [standard, ermäßigt]
+    option_labels:
+      standard: {de: "Standard", pt: "padrão", en: "standard"}
+      ermäßigt: {de: "Ermäßigung", pt: "desconto", en: "reduced"}
+    required: true
+  - name: discount_reason
+    label: {de: "Grund der Ermäßigung", pt: "motivo do desconto", en: "reason for the reduction"}
+    type: enum
+    options: [schüler, studierend, sozialpass, schwerbehindert]
+    option_labels:
+      schüler: {de: "Schülerin oder Schüler", pt: "aluno(a) de escola", en: "school pupil"}
+      studierend: {de: "studierend", pt: "estudante universitário(a)", en: "university student"}
+      sozialpass: {de: "Inhaber eines Sozialpasses", pt: "passe social", en: "holder of a social pass"}
+      schwerbehindert: {de: "schwerbehindert", pt: "pessoa com deficiência grave", en: "severely disabled"}
+    required_if: {field: card_type, in: [ermäßigt]}
+  - name: loan_reminders
+    label: {de: "Erinnerung vor Ende der Leihfrist", pt: "lembrete antes do fim do empréstimo", en: "reminder before a loan is due"}
+    type: bool
+    required: true

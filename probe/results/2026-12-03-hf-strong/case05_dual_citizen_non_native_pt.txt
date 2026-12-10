@@ -1,0 +1,173 @@
+case 5: dual_citizen / non_native / user=pt / opening=none
+{"turns": 13, "finished": true, "json_valid": true, "fully_correct": true, "clean": false, "asked_again": 0, "na_asked": 1, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra registrar meu novo endereço aqui na Alemanha. Não sei como preencher o formulário... *nervoso*
+
+--- ASSISTANT
+Qual é o seu sobrenome?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ah, sim! Meu sobrenome é Rossi Pereira. *escrevendo* R-O-double S-I...
+
+--- ASSISTANT
+Qual é o seu primeiro nome?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Meu nome é Lucas. Só isso, nada mais.
+
+--- ASSISTANT
+Qual é a data do seu nascimento? (dia, mês e ano)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22 de agosto de 2001. *confere no passaporte* 22.08.2001.
+
+--- ASSISTANT
+Onde você nasceu? (cidade e país, por favor)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Curitiba, Brasil. *ah, e o país é Brazil, né?* Mas escreve "Brasilien" aqui?
+
+--- ASSISTANT
+Sim, escreve-se "Brasilien". E o seu gênero é:
+- masculino
+- feminino
+- divers
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino. *acho que é "männlich" em alemão, né?*
+
+--- ASSISTANT
+Correto. Qual é o seu estado civil?
+- solteiro/a ("ledig")
+- casado/a ("verheiratet")
+- viúvo/a ("verwitwet")
+- divorciado/a ("geschieden")
+- parceria registrada ("eingetragene Lebenspartnerschaft")
+
+    [asked: familienstand]
+
+--- CITIZEN
+Solteiro. "Ledig", certo? *risos* Ainda não casei não.
+
+--- ASSISTANT
+Qual é a sua nacionalidade? (país ou países, em alemão)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch und Italienisch. *tenho passaporte dos dois* Mas não sei se precisa escrever os dois...
+
+--- ASSISTANT
+Você já tem um endereço na Alemanha antes desse novo? Se sim, qual foi a data em que se mudou para esse novo endereço? (dia, mês e ano)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Não, esse é meu primeiro endereço aqui. Me mudei dia 28 de setembro de 2026. *28.09.2026*
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova moradia na Alemanha? (Exemplo: *Musterstraße 12*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Hauptstraße 45. *Haupt com "H" maiúsculo, né?* Acho que é assim.
+
+--- ASSISTANT
+Qual é o **código postal** e a **cidade** da sua nova moradia? (Exemplo: *70173 Stuttgart*)
+
+    [asked: neue_plz, neue_ort]
+
+--- CITIZEN
+69117 Heidelberg. *PLZ é 69117, certo?* Já escrevi aqui.
+
+--- ASSISTANT
+Qual foi a **rua e número**, **código postal**, **cidade** e **país** da sua última moradia **no exterior**? (Exemplo: *Av. Paulista 1000, 01310-000, São Paulo, Brasilien*)
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+Rua XV de Novembro 700, 80020-310, Curitiba, Brasilien. *XV é "quinze", mas aqui escreve "XV" mesmo?*
+
+--- ASSISTANT
+Qual é o número do seu **título de permanência** (se você não tiver nacionalidade da UE, EEE ou suíça)? Caso não tenha, responda apenas "nenhum".
+
+*(Se não tiver, podemos pular esse campo.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Nenhum. *não preciso, né?* Porque tenho passaporte italiano.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados para o formulário:
+
+- **Sobrenome:** Rossi Pereira
+- **Nome(s):** Lucas
+- **Data de nascimento:** 22.08.2001
+- **Local de nascimento:** Curitiba, Brasilien
+- **Gênero:** männlich
+- **Estado civil:** ledig
+- **Nacionalidades:** Brasilien, Italien
+- **Nova moradia:** Hauptstraße 45, 69117 Heidelberg
+- **Data de mudança:** 28.09.2026
+- **Último endereço no exterior:** Rua XV de Novembro 700, 80020-310, Curitiba, Brasilien
+
+Obrigado pela paciência! Vamos enviar os dados para o formulário.
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

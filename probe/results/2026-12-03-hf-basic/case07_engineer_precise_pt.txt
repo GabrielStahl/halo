@@ -1,0 +1,95 @@
+case 7: engineer / precise / user=pt / opening=most
+{"turns": 5, "finished": true, "json_valid": true, "fully_correct": true, "clean": true, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Meu nome completo é Rafael Augusto Santos, nasci em 03/12/1988, sou brasileiro e vou me mudar para Königsallee 8, 40212 Düsseldorf no dia 01/11/2026.
+
+--- ASSISTANT
+Qual é o seu gênero? (männlich | weiblich | divers | ohne Angabe)
+
+*(Você já me deu: nome completo, data de nascimento, nacionalidade e nova moradia + data de mudança.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+Qual é o seu estado civil? (ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+*(Você já me deu: nome completo, gênero, data de nascimento, nacionalidade, nova moradia, data de mudança.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+verheiratet
+
+--- ASSISTANT
+Qual era o seu endereço anterior no exterior? Inclua a rua com número, cidade e país.
+
+*(Você já me deu: nome completo, gênero, estado civil, data de nascimento, nacionalidade, nova moradia, data de mudança.)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+Meu último endereço no exterior foi Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Você possui um título de residência (como visto ou permissão de residência)? Se sim, qual é o número?
+
+*(Você já me deu: nome completo, gênero, estado civil, data de nascimento, nacionalidade, nova moradia, data de mudança, endereço anterior no exterior.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Sim, o número do meu título de residência é X3B6W1K8D.
+
+--- ASSISTANT
+Tudo está completo!
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,81 @@
+form_type: electricity_contract
+language: de
+title: "Auftrag zur Stromlieferung"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: street
+    label: {de: "Straße der Lieferadresse", pt: "rua do endereço de fornecimento", en: "street of the supply address"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: meter_number
+    label: {de: "Zählernummer", pt: "número do medidor de luz", en: "electricity meter number"}
+    type: id
+    required: true
+  - name: move_in
+    label: {de: "Grund des Lieferbeginns ist ein Einzug", pt: "o fornecimento começa por causa de uma mudança", en: "supply starts because you are moving in"}
+    type: bool
+    required: true
+  - name: move_in_date
+    label: {de: "Einzugsdatum", pt: "data de mudança", en: "move-in date"}
+    type: date
+    required_if: {field: move_in, in: [true]}
+  - name: meter_reading
+    label: {de: "Zählerstand bei Einzug in kWh", pt: "leitura do medidor na mudança, em kWh", en: "meter reading at move-in, in kWh"}
+    type: number
+    required_if: {field: move_in, in: [true]}
+  - name: annual_consumption
+    label: {de: "geschätzter Jahresverbrauch in kWh", pt: "consumo anual estimado em kWh", en: "estimated annual consumption in kWh"}
+    type: number
+    required: true
+  - name: payment_method
+    label: {de: "Zahlungsweise", pt: "forma de pagamento", en: "payment method"}
+    type: enum
+    options: [lastschrift, überweisung]
+    option_labels:
+      lastschrift: {de: "SEPA-Lastschrift", pt: "débito automático (SEPA)", en: "SEPA direct debit"}
+      überweisung: {de: "Überweisung", pt: "transferência bancária", en: "bank transfer"}
+    required: true
+  - name: iban
+    label: {de: "IBAN für die Lastschrift", pt: "IBAN para o débito", en: "IBAN for the direct debit"}
+    type: id
+    format: "ohne Leerzeichen"
+    required_if: {field: payment_method, in: [lastschrift]}

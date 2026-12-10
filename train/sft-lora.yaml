@@ -1,0 +1,56 @@
+# SFT — Ministral 3 8B LoRA on one GPU. Adapted from examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml
+# A smoke run on a 1,000-row UltraChat slice; the real run swaps in our dataset.
+# Launch (one GPU): python scripts/training/sft.py train/sft-lora.yaml   (inside the Halo image)
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2   # the hub commit eval.run loads (MODEL_REVISIONS)
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+dataset:
+- HuggingFaceH4/ultrachat_200k@train_sft[:1000]
+conversation_field: messages
+# Every row carries a system prompt, so the template never inserts its default prompt with the day's date.
+system_prompt: "You are a helpful assistant."
+
+# --- LoRA (language model only; a name list would also adapt Pixtral's 168 modules) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8        # 2 x 8 x 1 GPU = 16 conversations per step
+max_steps: 50
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+packing: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/smoke-sft-lora
+eval_strategy: "no"
+# Halo saves only through save_strategy (nothing is written at the end of training), so save at the last step.
+save_strategy: steps
+save_steps: 50
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging ---
+enable_efficiency_metrics: true       # peak allocated and reserved memory in the log
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it marks the completions; the span ends at </s>.
+train_on_completions_only: true
+assistant_message_template: "[/INST]"

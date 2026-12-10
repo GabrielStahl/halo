@@ -1,0 +1,206 @@
+# Every file a training run reads: the stored generation batches, the general rows, the export outputs
+# and the base model at its pinned revision, each with sha256 and size, plus the row count of a .jsonl file.
+# `python3 train/data_bundle.py` builds a bundle from these files and verifies one; `record` and `record-model`
+# rewrite entries. A set <recipe>-sources holds what run_all.sh's data stages read; <recipe>-train the training file.
+# The export outputs are stored too; gen.export_sft's prompt date is fixed (gen.prompt.TODAY), and run_all.sh's
+# export of set sft-v31-sources rebuilds sft_v31.jsonl byte for byte.
+model:
+  id: mistralai/Ministral-3-8B-Instruct-2512-BF16
+  revision: fb3313d27dd71163eb24636a1845883489b542f2
+  files:
+    .gitattributes:
+      sha256: 07b3b4b04ce1da1f27be4f1ff90006c9b8ace80cc0eb81bdd182a11257f4498c
+      size: 1618
+    README.md:
+      sha256: f390689977775d8ee2196a56d469f77293a1a33400069a6a2a00c5dc95f53510
+      size: 8637
+    SYSTEM_PROMPT.txt:
+      sha256: 0a735af35f974ddfc9fc87c6cb64ee096e833a22deeba131b84463d7efc23544
+      size: 2361
+    chat_template.jinja:
+      sha256: 338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490
+      size: 14529
+    config.json:
+      sha256: 3953b565385881fe1e80980fa8f797ffef5dbcc170851b5f90d60ddcb1905f58
+      size: 1579
+    consolidated.safetensors:
+      sha256: 44db184fe2b0b08edea6370ad8403d7b17d604d38127133f50a3da111a874eca
+      size: 17836115976
+    generation_config.json:
+      sha256: e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677
+      size: 131
+    model-00001-of-00004.safetensors:
+      sha256: 95f4da19c81e6a06d4f0c61cac3dfdd85ef463a7955473dc4c07e570fd2342f9
+      size: 4984292952
+    model-00002-of-00004.safetensors:
+      sha256: 18275e4c8413d0ed4b0cb8380fe1fd4faeee34189960fdd92ef5b0d3f4ed1b98
+      size: 4999804256
+    model-00003-of-00004.safetensors:
+      sha256: 980d1d3635ae29a6e629e2f7ad589c882eba270c3f66da74da4f8ccb11845687
+      size: 4915917680
+    model-00004-of-00004.safetensors:
+      sha256: fa80e52af465c5644b18b623eeeebb1d50e47dafbee73816bf26f2473f88d369
+      size: 2936108304
+    model.safetensors.index.json:
+      sha256: 639a9c27a864b0be21e9e0fd1313f120d24c45563723797ebf611c6fce75b822
+      size: 52675
+    params.json:
+      sha256: 81b8377f36c5b3d60900b333214d85160a0500b84576e969092c6fd214f69538
+      size: 1098
+    processor_config.json:
+      sha256: ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002
+      size: 976
+    special_tokens_map.json:
+      sha256: 0a5c981e8c5c6f8886ee007a6d4543a0be6b221cb9ca32a8709384a4c6fc8cbb
+      size: 147094
+    tekken.json:
+      sha256: 600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843
+      size: 16753784
+    tokenizer.json:
+      sha256: d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135
+      size: 17078128
+    tokenizer_config.json:
+      sha256: 9ea1ba673223b06cbb2ad13af6c01b44aa45f2a17da7c7da7829048f325b41cc
+      size: 198834
+files:
+  sft_batch1.jsonl:
+    sha256: 6f637dcb5a989417642f99a66b791189f4fd1bb241bdb237e92eb50fc126c77c
+    size: 6228634
+    rows: 1000
+  sft_batch2.jsonl:
+    sha256: 962e181b5a348c3b7c19c071640f60a82e03277963dcb2223fad35a7bf3b21f7
+    size: 12582469
+    rows: 2000
+  sft_batch3.jsonl:
+    sha256: c0f9836db4210cb631494b7bc9119590e43e2ac63e4ad83d349b9b3766cc616a
+    size: 9995220
+    rows: 1600
+  sft_batch4.jsonl:
+    sha256: 8a44a78adefb1edc9b398d9fc26a6ddaa92d98b2b6edffae97c9474ffe2bc12a
+    size: 3379026
+    rows: 536
+  sft_v2_batch1.jsonl:
+    sha256: 68baf937149043175a3c970d4c124fb2ea8023ed743e68b0bee1f4662cbc08d6
+    size: 16077870
+    rows: 2388
+  sft_v2_batch2.jsonl:
+    sha256: 437d19ac65740ecdb1ce4138a45e35c75a1366f40408c12dc6d33cca7c3be134
+    size: 6829437
+    rows: 1000
+  general_v2.jsonl:
+    sha256: 5202670754dced0ddec64b3594808cb8af25287f351adba1760cf94c5aab4705
+    size: 6240182
+    rows: 1340
+  sft_v2.jsonl:
+    sha256: 8da62bd1f72e9b037f811a443cbec72a15a52f50a5f97a46cc53cbab47c85739
+    size: 21008784
+    rows: 4659
+  sft_v2_dedup.jsonl:
+    sha256: 97991753746b1c0fea963edfd64347f90c4183d4c138469940c166eb42b5632a
+    size: 21825051
+    rows: 3960
+  sft_v2_dedup_report.json:
+    sha256: d38e3c75c4cca0a374df83fa08774a3a71b48a102b98f113a86fd4924c22cf6b
+    size: 332
+  sft_v3_pilot.jsonl:
+    sha256: 34453ab7df96025f0bfa3ff85444b3b22ef161b01b002a93a7aef0d1ecd9978b
+    size: 473244
+    rows: 69
+  general_skills_v3.jsonl:
+    sha256: 2f308ef6b38f38b00b192f312f8536d5950cbe97a609074f8d7736b376533902
+    size: 710538
+    rows: 589
+  sft_v3_train_only.jsonl:
+    sha256: 615a8bd063ccb30f39453982d669003922dbd1633e3b2e2dab70a5f2b1168222
+    size: 9512382
+    rows: 1396
+  sft_v3_seen.jsonl:
+    sha256: 949630661d6c5286c12b768af75a07b99f491698f153ed5bc4f225649d1420c5
+    size: 15462461
+    rows: 2157
+  sft_v3.jsonl:
+    sha256: 011cdc8806a1bdeefb920c895e0bb1934e6d02dc8414173e85de5af521fa7d23
+    size: 12811806
+    rows: 3209
+  sft_v3_dedup.jsonl:
+    sha256: 18eee417fe560ad2b6e20d24f8c900cc2d89673cb006e41a01c8e77ea1e7ca39
+    size: 12478370
+    rows: 2227
+  general_skills_v31_math.jsonl:
+    sha256: 5b6a7bfaa6bafbf845bc89202d87a5e1dc611cde487fc7f0955c71b53581f83f
+    size: 567024
+    rows: 300
+  general_skills_v31.jsonl:
+    sha256: 73bfba387d1d8a5f14b5ba24f3ce0eeda721158c0a69826c0cac9c0758d50e52
+    size: 911981
+    rows: 589
+  sft_v31.jsonl:
+    sha256: ef31970832b247d014e6d98bc97604c59b90b02efad4365377ebe34bccfab2fe
+    size: 13013252
+    rows: 3209
+  sft_v31_dedup.jsonl:
+    sha256: 18eee417fe560ad2b6e20d24f8c900cc2d89673cb006e41a01c8e77ea1e7ca39
+    size: 12478370
+    rows: 2227
+  sft_v31_dedup_report.json:
+    sha256: 35680b4c6f9a6a7cd3bd5cfbd7b26577ae46e28b1a68f77e9e571bc0f676892f
+    size: 331
+sets:
+  sft-v2-train:
+  - sft_v2.jsonl
+  sft-v2:
+  - sft_batch1.jsonl
+  - sft_batch2.jsonl
+  - sft_batch3.jsonl
+  - sft_batch4.jsonl
+  - sft_v2_batch1.jsonl
+  - sft_v2_batch2.jsonl
+  - general_v2.jsonl
+  - sft_v2.jsonl
+  - sft_v2_dedup.jsonl
+  - sft_v2_dedup_report.json
+  sft-v3-sources:
+  - sft_batch1.jsonl
+  - sft_batch2.jsonl
+  - sft_batch3.jsonl
+  - sft_batch4.jsonl
+  - sft_v2_batch1.jsonl
+  - sft_v2_batch2.jsonl
+  - sft_v3_pilot.jsonl
+  - sft_v3_train_only.jsonl
+  - sft_v3_seen.jsonl
+  - general_v2.jsonl
+  - general_skills_v3.jsonl
+  sft-v3-train:
+  - sft_v3.jsonl
+  sft-v3:
+  - sft_v3.jsonl
+  - sft_v3_dedup.jsonl
+  sft-v2-sources:
+  - sft_batch1.jsonl
+  - sft_batch2.jsonl
+  - sft_batch3.jsonl
+  - sft_batch4.jsonl
+  - sft_v2_batch1.jsonl
+  - sft_v2_batch2.jsonl
+  - general_v2.jsonl
+  sft-v31-sources:
+  - sft_batch1.jsonl
+  - sft_batch2.jsonl
+  - sft_batch3.jsonl
+  - sft_batch4.jsonl
+  - sft_v2_batch1.jsonl
+  - sft_v2_batch2.jsonl
+  - sft_v3_pilot.jsonl
+  - sft_v3_train_only.jsonl
+  - sft_v3_seen.jsonl
+  - general_v2.jsonl
+  - general_skills_v3.jsonl
+  - general_skills_v31_math.jsonl
+  - general_skills_v31.jsonl
+  sft-v31-train:
+  - sft_v31.jsonl
+  sft-v31:
+  - sft_v31.jsonl
+  - sft_v31_dedup.jsonl
+  - sft_v31_dedup_report.json

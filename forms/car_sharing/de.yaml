@@ -1,0 +1,75 @@
+form_type: car_sharing
+language: de
+title: "Registrierung beim Carsharing"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: driving_licence_number
+    label: {de: "Führerscheinnummer", pt: "número da carteira de motorista", en: "driving licence number"}
+    type: id
+    format: "11 Ziffern, wie auf dem Führerschein"
+    required: true
+  - name: licence_issue_date
+    label: {de: "Ausstellungsdatum des Führerscheins", pt: "data de emissão da carteira de motorista", en: "date the driving licence was issued"}
+    type: date
+    required: true
+  - name: licence_country
+    label: {de: "Ausstellungsstaat des Führerscheins", pt: "país que emitiu a carteira de motorista", en: "country that issued the driving licence"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    required: true
+  - name: tariff
+    label: {de: "Tarif", pt: "plano tarifário", en: "price plan"}
+    type: enum
+    options: [basis, vielfahrer, business]
+    option_labels:
+      basis: {de: "Basis", pt: "Básico", en: "Basic"}
+      vielfahrer: {de: "Vielfahrer", pt: "Frequente", en: "Frequent driver"}
+      business: {de: "Business", pt: "Empresarial", en: "Business"}
+    required: true
+  - name: company_name
+    label: {de: "Name der Firma", pt: "nome da empresa", en: "company name"}
+    type: string
+    required_if: {field: tariff, in: [business]}

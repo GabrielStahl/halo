@@ -1,0 +1,28 @@
+case 00 precise    pt none turns=15 json=True  full=False ok=11 miss=1 wrong=1 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 01 vague      pt none turns=15 json=True  full=False ok=13 miss=0 wrong=0 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 02 rambling   pt none turns=13 json=True  full=False ok=14 miss=1 wrong=1 guessed=0 na_filled=0 clean=False reask=1 na_asked=0 multi=0 wrong_lang=0
+case 03 terse      pt none turns=14 json=True  full=False ok=15 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 04 typo       pt none turns=16 json=True  full=False ok=15 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 05 non_native pt none turns=14 json=True  full=False ok=14 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=1 na_asked=0 multi=1 wrong_lang=0
+case 06 precise    pt none turns=14 json=True  full=False ok=14 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=1 multi=0 wrong_lang=0
+case 07 precise    pt most turns=7  json=True  full=False ok=14 miss=1 wrong=1 guessed=0 na_filled=0 clean=False reask=1 na_asked=0 multi=0 wrong_lang=0
+case 08 precise    pt none turns=18 json=True  full=True  ok=16 miss=0 wrong=0 guessed=0 na_filled=0 clean=True  reask=0 na_asked=0 multi=0 wrong_lang=0
+case 09 vague      pt none turns=12 json=True  full=False ok=6 miss=1 wrong=2 guessed=7 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 10 precise    en none turns=16 json=True  full=False ok=11 miss=1 wrong=2 guessed=2 na_filled=0 clean=False reask=1 na_asked=0 multi=0 wrong_lang=14
+case 11 vague      en none turns=19 json=True  full=False ok=13 miss=0 wrong=1 guessed=2 na_filled=0 clean=False reask=0 na_asked=0 multi=2 wrong_lang=19
+case 12 rambling   en none turns=16 json=True  full=False ok=13 miss=0 wrong=1 guessed=1 na_filled=0 clean=False reask=1 na_asked=0 multi=0 wrong_lang=16
+case 13 terse      en none turns=15 json=True  full=False ok=0 miss=16 wrong=0 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=15
+case 14 rambling   en most turns=6  json=True  full=False ok=14 miss=1 wrong=1 guessed=0 na_filled=0 clean=False reask=2 na_asked=0 multi=2 wrong_lang=6
+case 15 non_native en none turns=14 json=True  full=False ok=12 miss=1 wrong=0 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=14
+case 16 precise    de none turns=14 json=True  full=False ok=14 miss=1 wrong=1 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 17 vague      de none turns=12 json=True  full=False ok=11 miss=1 wrong=0 guessed=4 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 18 typo       de none turns=15 json=True  full=False ok=10 miss=0 wrong=1 guessed=4 na_filled=0 clean=False reask=1 na_asked=0 multi=0 wrong_lang=0
+case 19 rambling   de none turns=16 json=True  full=False ok=15 miss=0 wrong=1 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+
+20 cases (0 failed: []), 316 applicable fields: correct 245, missing 25, wrong 13, guessed (right but never stated) 33, filled when not applicable 0
+fully correct 1/20 (5%); clean dialog 1/20 (5%); valid JSON 20/20; finished 20/20; mean assistant turns 14.1
+re-ask: 7/20 dialogs; one-question compliance 249/259 turns; partial answers followed up 13/30; wrong language in 6/20 dialogs; non-applicable field asked in 1/20 dialogs
+fully correct with lenient JSON (comments and trailing commas removed; diagnostic): 1/20
+tokens used by mistral-large-2512: 309464 prompt, 10702 completion
+tokens used by ministral-8b-2512: 384311 prompt, 18161 completion
+Directional only: 20 cases give roughly +-20 points of uncertainty, on the API-served model.

@@ -1,0 +1,68 @@
+form_type: dentist_intake
+language: de
+title: "Anamnesebogen Zahnarztpraxis"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: insurance_type
+    label: {de: "Art der Krankenversicherung", pt: "tipo de plano de saúde", en: "type of health insurance"}
+    type: enum
+    options: [gesetzlich, privat]
+    option_labels:
+      gesetzlich: {de: "gesetzlich versichert", pt: "plano público", en: "statutory insurance"}
+      privat: {de: "privat versichert", pt: "plano privado", en: "private insurance"}
+    required: true
+  - name: statutory_insurer
+    label: {de: "gesetzliche Krankenkasse", pt: "operadora do plano público", en: "statutory health insurer"}
+    type: string
+    required_if: {field: insurance_type, in: [gesetzlich]}
+  - name: last_checkup_year
+    label: {de: "Jahr der letzten Kontrolle beim Zahnarzt", pt: "ano da última consulta no dentista", en: "year of your last dental check-up"}
+    type: integer
+    required: true
+  - name: takes_medication
+    label: {de: "nimmt regelmäßig Medikamente", pt: "toma remédios regularmente", en: "takes medication regularly"}
+    type: bool
+    required: true
+  - name: medications
+    label: {de: "regelmäßig eingenommene Medikamente", pt: "remédios que toma regularmente", en: "medication you take regularly"}
+    type: list
+    format: "Wirkstoff oder Handelsname"
+    required_if: {field: takes_medication, in: [true]}
+  - name: takes_blood_thinners
+    label: {de: "nimmt Blutverdünner", pt: "toma anticoagulante", en: "takes blood thinners"}
+    type: bool
+    required: true
+  - name: dental_anxiety
+    label: {de: "Angst vor der Zahnbehandlung", pt: "tem medo de dentista", en: "anxious about dental treatment"}
+    type: bool
+    required: true
+  - name: emergency_contact_name
+    label: {de: "Name der Kontaktperson für Notfälle", pt: "nome do contato de emergência", en: "emergency contact's name"}
+    type: string
+    group: emergency_contact
+    required: true
+  - name: emergency_contact_phone
+    label: {de: "Telefonnummer der Kontaktperson für Notfälle", pt: "telefone do contato de emergência", en: "emergency contact's phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    group: emergency_contact
+    required: true

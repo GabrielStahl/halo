@@ -1,0 +1,224 @@
+case 2: engineer / rambling / user=pt / opening=none
+{"turns": 12, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 7}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geschlecht"
+ ]
+}
+
+--- CITIZEN
+Oi! Tudo bem? Então, eu acabei de me mudar pra cá e preciso fazer aquele registro de endereço, né? Não sei nem por onde começar, mas vi que tem um formulário... Você pode me ajudar com isso? Achei meio confuso, pra ser sincero.
+
+--- ASSISTANT
+Claro! Vamos lá, passo a passo. Primeiro, qual é o seu **sobrenome** (familienname)?
+
+*(Eu vou ajudar em português, mas o formulário é em alemão. Vou traduzir as perguntas para você entender melhor.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+
+Ah, tá! Meu sobrenome é Santos, igual ao do meu pai, que é um orgulho pra família toda. Aliás, ele até brinca que o nome veio de Portugal, mas a gente é bem brasileiro mesmo. E o meu nome completo é Rafael Augusto Santos, mas pode chamar só de Rafael, tá? Todo mundo me chama assim.
+
+--- ASSISTANT
+Perfeito! Então, seu **Vornamen** (nome(s) de batismo) é **Rafael Augusto**.
+
+Agora, qual é a data do seu **Geburtsdatum** (data de nascimento)? Me diga o dia, mês e ano, por exemplo: *25.12.1990*.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+
+Ah, sim! Nasci no dia 3 de dezembro de 1988, bem no comecinho do verão no Brasil, mas aqui em Düsseldorf já tá friozinho desde outubro, né? Minha esposa até brincou que eu troquei o calorão de Porto Alegre por um inverno que não acaba. Mas tá bom, a gente se acostuma.
+
+--- ASSISTANT
+Entendido! Seu **Geburtsdatum** é **03.12.1988**.
+
+Onde você nasceu? Me diga o **Geburtsort** (cidade e país). Por exemplo: *"Porto Alegre, Brasilien"*.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+
+Ah, nasci em Porto Alegre mesmo, no Rio Grande do Sul! Cidade linda, cheia de chimarrão e churrasco, sabe? Minha família toda ainda mora lá, menos eu agora, claro. A gente até brincava que eu ia acabar morando fora por causa do meu trabalho, mas nunca imaginei que ia ser na Alemanha. Mas tá valendo!
+
+--- ASSISTANT
+Seu **Geburtsort** é **Porto Alegre, Brasilien**.
+
+Qual é o seu **Geschlecht** (sexo/gênero)?
+As opções são:
+- männlich (masculino)
+- weiblich (feminino)
+- divers (diverso)
+- ohne Angabe (sem informação)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+
+Ah, é masculino, né? Não tem mistério, haha. Aliás, meu pai sempre dizia que homem nasce pra ser forte, mas eu acho que hoje em dia isso não faz mais sentido, né? Enfim, é só preencher aí.
+
+--- ASSISTANT
+Seu **Geschlecht** é **männlich**.
+
+Qual é o seu **Familienstand** (estado civil)?
+As opções são:
+- ledig (solteiro)
+- verheiratet (casado/a)
+- verwitwet (viúvo/a)
+- geschieden (divorciado/a)
+- eingetragene Lebenspartnerschaft (parceria registrada)
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+
+Ah, sou casado! Minha esposa veio comigo, ela tá adorando Düsseldorf, principalmente os parques. A gente se casou em 2018, numa cerimônia bem simples, só família e amigos próximos. Ela até brinca que agora a gente vai ter que aprender a fazer churrasco no frio, haha.
+
+--- ASSISTANT
+Seu **Familienstand** ist **verheiratet**.
+
+Welche **Staatsangehörigkeit(en)** haben Sie? (Staat auf Deutsch, z. B. *Brasilien, Deutschland* – wenn mehrere, durch Komma trennen).
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+
+Só brasileira mesmo! Nunca tirei outra cidadania, apesar de minha avó ser portuguesa. Ela até insistiu pra eu pedir, mas acabei nunca fazendo, sabe como é? Agora com a mudança, quem sabe um dia... Mas por enquanto, só Brasil.
+
+--- ASSISTANT
+Ihre **Staatsangehörigkeit** ist **Brasilien**.
+
+Wo ist Ihre **neue Wohnung** (aktuelle Adresse)?
+Geben Sie mir bitte:
+- Straße und Hausnummer (z. B. *Bremer Straße 42*)
+- Postleitzahl (PLZ, z. B. *40210*)
+- Ort (z. B. *Düsseldorf*)
+
+*(Sie können auch die genaue Adresse nennen, wenn Sie mögen.)*
+
+    [asked: neue_strasse_hausnummer, neue_plz, neue_ort]
+
+--- CITIZEN
+---
+
+Ah, sim! Aqui é Königsallee, número 8, Düsseldorf. A PLZ é 40212, né? Essa rua é linda, cheia de lojas chiques, mas o aluguel tá meio salgado, viu? Minha esposa até brincou que a gente vai ter que vender um rim pra pagar, haha. Mas tá valendo, o apartamento é ótimo!
+
+--- ASSISTANT
+Sehr gut! Ihre **neue Strasse und Hausnummer** ist **Königsallee 8** und Ihre **neue PLZ** ist **40212**.
+
+Wie heißt der **neue Ort** (Stadt)? (Sie haben schon *Düsseldorf* genannt – stimmt das?)
+
+*(Falls nicht, sagen Sie einfach den korrekten Namen.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+---
+
+Isso mesmo, Düsseldorf! A cidade é bem organizada, né? Até o transporte público funciona direitinho, coisa que no Brasil a gente só sonha. Mas o frio... ah, o frio! Minha esposa já comprou três casacos e ainda reclama, haha.
+
+--- ASSISTANT
+Ihr **neuer Ort** ist **Düsseldorf**.
+
+Wann sind Sie in diese Wohnung **eingezogen**? Geben Sie das Datum im Format **TT.MM.JJJJ** (z. B. *15.10.2023*).
+
+*(Falls Sie das Datum nicht genau wissen, sagen Sie einfach, wann Sie ungefähr eingezogen sind.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+
+Ah, foi dia 1º de novembro de 2026! Chegamos bem no comecinho do mês, até brincamos que era pra pegar o inverno de jeito, haha. Minha esposa ainda tava arrumando as caixas quando começou a nevar, foi engraçado.
+
+--- ASSISTANT
+Ihr **Einzugsdatum** ist **01.11.2026**.
+
+Jetzt brauche ich die **letzte Anschrift im Ausland** (vor Ihrem Umzug nach Deutschland):
+- Straße und Hausnummer (z. B. *Rua dos Santos 123*)
+- Postleitzahl (falls vorhanden)
+- Ort (Stadt)
+- Staat (auf Deutsch, z. B. *Brasilien*)
+
+*(Wenn Sie die genaue Adresse nicht mehr wissen, geben Sie einfach, was Sie sich erinnern.)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+
+Ah, sim! Era na Rua dos Andradas, número 1234, em Porto Alegre. A PLZ é 90020-008, se não me engano. Minha mãe ainda mora lá, aliás, ela tá morrendo de saudades já. A casa era bem no centro, perto de tudo, mas aqui em Düsseldorf a gente tá gostando mais da tranquilidade. Brasil é bom, mas o trânsito... ai, ai!
+
+--- ASSISTANT
+Ihre **letzte Anschrift im Ausland** ist:
+- Straße und Hausnummer: **Rua dos Andradas 1234**
+- Postleitzahl: **90020-008**
+- Ort: **Porto Alegre**
+- Staat: **Brasilien**
+
+Da Sie **nur die brasilianische Staatsangehörigkeit** haben, brauche ich noch die **Nummer Ihres Aufenthaltstitels** (falls vorhanden). Falls Sie noch keinen haben oder die Nummer nicht wissen, sagen Sie einfach *"keine Aufenthaltstitelnummer"*.
+
+*(Falls Sie die Nummer haben, geben Sie sie hier ein.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+
+Ah, tenho sim! É X3B6W1K8D. Meu visto ainda tá válido por uns anos, graças a Deus, senão ia ser uma dor de cabeça danada. Minha esposa até brincou que eu devia guardar esse número debaixo do travesseiro, haha.
+
+--- ASSISTANT
+Alles ist nun vollständig ausgefüllt!
+
+---
+Hier ist Ihr ausgefülltes Formular:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,92 @@
+form_type: health_insurance
+language: de
+title: "Mitgliedschaftsantrag gesetzliche Krankenversicherung"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: sex
+    label: {de: "Geschlecht", pt: "sexo", en: "sex"}
+    type: enum
+    options: [männlich, weiblich, divers, ohne_angabe]
+    option_labels:
+      männlich: {de: "männlich", pt: "masculino", en: "male"}
+      weiblich: {de: "weiblich", pt: "feminino", en: "female"}
+      divers: {de: "divers", pt: "diverso", en: "diverse"}
+      ohne_angabe: {de: "ohne Angabe", pt: "sem indicação", en: "not specified"}
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: employment_status
+    label: {de: "Beschäftigungsstatus", pt: "situação profissional", en: "employment status"}
+    type: enum
+    options: [angestellt, selbständig, studierend, arbeitssuchend]
+    option_labels:
+      angestellt: {de: "angestellt", pt: "empregado(a)", en: "employed"}
+      selbständig: {de: "selbständig", pt: "autônomo(a)", en: "self-employed"}
+      studierend: {de: "studierend", pt: "estudante", en: "student"}
+      arbeitssuchend: {de: "arbeitssuchend", pt: "procurando emprego", en: "job-seeking"}
+    required: true
+  - name: employer_name
+    label: {de: "Name des Arbeitgebers", pt: "nome do empregador", en: "employer's name"}
+    type: string
+    required_if: {field: employment_status, in: [angestellt]}
+  - name: employment_start
+    label: {de: "Beginn der Beschäftigung", pt: "início do emprego", en: "employment start date"}
+    type: date
+    required_if: {field: employment_status, in: [angestellt]}
+  - name: monthly_income
+    label: {de: "voraussichtliches monatliches Einkommen in Euro", pt: "renda mensal prevista em euros", en: "expected monthly income in euros"}
+    type: number
+    required_if: {field: employment_status, in: [selbständig]}
+  - name: university
+    label: {de: "Hochschule", pt: "universidade", en: "university"}
+    type: string
+    required_if: {field: employment_status, in: [studierend]}
+  - name: previously_insured_in_germany
+    label: {de: "bisher in Deutschland krankenversichert", pt: "já teve plano de saúde na Alemanha", en: "previously health-insured in Germany"}
+    type: bool
+    required: true
+  - name: previous_insurer
+    label: {de: "bisherige Krankenkasse", pt: "seguradora anterior", en: "previous health insurer"}
+    type: string
+    required_if: {field: previously_insured_in_germany, in: [true]}

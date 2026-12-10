@@ -1,0 +1,131 @@
+form_type: driving_school
+language: de
+title: "Anmeldung zur Fahrausbildung"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: birth_city
+    label: {de: "Geburtsort", pt: "cidade de nascimento", en: "city of birth"}
+    type: string
+    group: birthplace
+    required: true
+  - name: birth_country
+    label: {de: "Geburtsstaat", pt: "país de nascimento", en: "country of birth"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    group: birthplace
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: nationalities
+    label: {de: "Staatsangehörigkeiten", pt: "nacionalidades", en: "nationalities"}
+    type: list
+    format: "Staatsnamen auf Deutsch"
+    required: true
+  - name: licence_class
+    label: {de: "gewünschte Führerscheinklasse", pt: "categoria de carteira desejada", en: "licence category you want"}
+    type: enum
+    options: [klasse_b, klasse_a, klasse_be]
+    option_labels:
+      klasse_b: {de: "Klasse B", pt: "categoria B", en: "category B"}
+      klasse_a: {de: "Klasse A", pt: "categoria A", en: "category A"}
+      klasse_be: {de: "Klasse BE", pt: "categoria BE", en: "category BE"}
+    required: true
+  - name: transmission
+    label: {de: "Getriebe für die Ausbildung", pt: "tipo de câmbio nas aulas", en: "gearbox for your lessons"}
+    type: enum
+    options: [schaltgetriebe, automatik]
+    option_labels:
+      schaltgetriebe: {de: "Schaltgetriebe", pt: "câmbio manual", en: "manual"}
+      automatik: {de: "Automatik", pt: "câmbio automático", en: "automatic"}
+    required: true
+  - name: holds_licence
+    label: {de: "besitzt bereits einen Führerschein", pt: "já tem carteira de motorista", en: "already holds a driving licence"}
+    type: bool
+    required: true
+  - name: held_licence_class
+    label: {de: "Klasse des vorhandenen Führerscheins", pt: "categoria da carteira que já tem", en: "category of the licence you hold"}
+    type: enum
+    options: [klasse_am, klasse_a1, klasse_b, ausländisch]
+    option_labels:
+      klasse_am: {de: "Klasse AM", pt: "categoria AM", en: "category AM"}
+      klasse_a1: {de: "Klasse A1", pt: "categoria A1", en: "category A1"}
+      klasse_b: {de: "Klasse B", pt: "categoria B", en: "category B"}
+      ausländisch: {de: "ausländischer Führerschein", pt: "carteira estrangeira", en: "foreign licence"}
+    required_if: {field: holds_licence, in: [true]}
+  - name: held_licence_since
+    label: {de: "vorhandener Führerschein ausgestellt am", pt: "data de emissão da carteira que já tem", en: "date your current licence was issued"}
+    type: date
+    required_if: {field: holds_licence, in: [true]}
+  - name: first_aid_course_done
+    label: {de: "Erste-Hilfe-Kurs schon gemacht", pt: "já fez o curso de primeiros socorros", en: "first aid course already done"}
+    type: bool
+    required: true
+  - name: eye_test_done
+    label: {de: "Sehtest schon gemacht", pt: "já fez o exame de vista", en: "eye test already done"}
+    type: bool
+    required: true
+  - name: theory_exam_language
+    label: {de: "Sprache der Theorieprüfung", pt: "idioma da prova teórica", en: "language of the theory test"}
+    type: enum
+    options: [deutsch, englisch, portugiesisch, türkisch, arabisch]
+    option_labels:
+      deutsch: {de: "Deutsch", pt: "alemão", en: "German"}
+      englisch: {de: "Englisch", pt: "inglês", en: "English"}
+      portugiesisch: {de: "Portugiesisch", pt: "português", en: "Portuguese"}
+      türkisch: {de: "Türkisch", pt: "turco", en: "Turkish"}
+      arabisch: {de: "Arabisch", pt: "árabe", en: "Arabic"}
+    required: true
+  - name: preferred_lesson_time
+    label: {de: "bevorzugte Zeit für Fahrstunden", pt: "horário preferido para as aulas práticas", en: "preferred time for driving lessons"}
+    type: enum
+    options: [vormittags, nachmittags, abends]
+    option_labels:
+      vormittags: {de: "vormittags", pt: "de manhã", en: "mornings"}
+      nachmittags: {de: "nachmittags", pt: "à tarde", en: "afternoons"}
+      abends: {de: "abends", pt: "à noite", en: "evenings"}
+    required: true
+  - name: lessons_per_week
+    label: {de: "Fahrstunden pro Woche", pt: "aulas práticas por semana", en: "driving lessons per week"}
+    type: integer
+    required: true

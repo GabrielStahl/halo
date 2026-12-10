@@ -1,0 +1,129 @@
+case 14: nurse / rambling / user=en / opening=most
+{"turns": 6, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 2, "na_asked": 0, "multi_group_turns": 2, "wrong_language_turns": 6}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta 1500, Apartment 42', want 'Rua Augusta 1500, apto 42'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oh wow, this form is already making me nervous! So, my name is Ana Carolina Ferreira da Silva—Ferreira da Silva is the family name, by the way, it’s a mouthful, I know, my dad’s side is all about those double last names. I was born on March 14th, 1994, in Belo Horizonte, Brazil—such a beautiful city, but so hot, you wouldn’t believe it! Anyway, I’m moving to Leopoldstraße 12 in 80802 München, and I’ll officially move in on November 15th, 2026. I can’t wait, but also, I’m already missing the sunshine back home!
+
+--- ASSISTANT
+Qual é o seu gênero? As opções são:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Oh, right! I’m female—feminino, that is. Sorry, my brain is still in Portuguese mode half the time!
+
+--- ASSISTANT
+Qual é o seu estado civil? As opções são:
+- solteira
+- casada
+- viúva
+- divorciada
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh, I’m single—solteira! My mom keeps asking when I’ll bring someone home, but for now, it’s just me and my plants. Speaking of which, I hope they survive the move!
+
+--- ASSISTANT
+Qual é a sua nacionalidade? (O país em alemão, por exemplo: *Brasilien*)
+
+*(E ainda preciso da última moradia no exterior: rua e número, código postal e cidade.)*
+
+    [asked: staatsangehoerigkeit, ausland_strasse_hausnummer, ausland_plz, ausland_ort]
+
+--- CITIZEN
+---
+Oh, right! My nationality is *Brasilien*—just Brazilian, no dual citizenship or anything. And my last address abroad was Rua Augusta 1500, apartment 42, in São Paulo—postal code 01304-001. The building had this tiny elevator that always smelled like coffee, I’ll miss that! But not the traffic, ugh.
+
+--- ASSISTANT
+Qual foi o estado (país) da última moradia no exterior? (Já sei que foi **São Paulo**, mas preciso confirmar o nome completo do país em alemão.)
+
+*(E ainda preciso da sua data de nascimento completa—já tenho o mês e o dia, mas preciso do ano.)*
+
+    [asked: ausland_staat, geburtsdatum]
+
+--- CITIZEN
+---
+Oh, sorry! The country was *Brasilien*, of course—same as my nationality. And my full birth date is March 14, 1994. My mom still jokes that I was born on Pi Day, like it’s some big destiny thing. (Spoiler: It’s not.)
+
+--- ASSISTANT
+Qual é o seu estado civil? (As opções são: **ledig** | **verheiratet** | **verwitwet** | **geschieden** | **eingetragene Lebenspartnerschaft**)
+
+*(Já tenho tudo o que preciso! Vou resumir antes de finalizar.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh, *ledig*! Single, like I said before—just me, my cat (who’s currently judging my packing skills), and way too many suitcases.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo antes de finalizar:
+
+- **Nome:** Ana Carolina Ferreira da Silva
+- **Data de nascimento:** 14.03.1994
+- **Local de nascimento:** Belo Horizonte, Brasilien
+- **Gênero:** weiblich
+- **Estado civil:** ledig
+- **Nacionalidade:** Brasilien
+- **Nova moradia:** Leopoldstraße 12, 80802 München
+- **Data de entrada:** 15.11.2026
+- **Última moradia no exterior:** Rua Augusta 1500, 01304-001 São Paulo, Brasilien
+
+Farei o envio agora.
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apartment 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

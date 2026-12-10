@@ -1,0 +1,196 @@
+case 16: nurse / precise / user=de / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_ort: got 'Belo Horizonte', want 'São Paulo'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe, um meine neue Adresse in Deutschland anzumelden.
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva.
+
+--- ASSISTANT
+Können Sie mir bitte Ihren Vornamen nennen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina.
+
+--- ASSISTANT
+Wie ist Ihr Geburtsdatum? (Tag, Monat, Jahr)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14. März 1994.
+
+--- ASSISTANT
+Wo sind Sie geboren? (Ort und Staat)
+
+*(Beispiel: "São Paulo, Brasilien")*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien.
+
+--- ASSISTANT
+Wie würden Sie Ihr Geschlecht angeben?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich.
+
+--- ASSISTANT
+Sind Sie ledig, verheiratet, verwitwet, geschieden oder in einer eingetragenen Lebenspartnerschaft?
+
+*(Wählen Sie eine Option: ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig.
+
+--- ASSISTANT
+Welche Staatsangehörigkeit oder Staatsangehörigkeiten haben Sie?
+*(Schreiben Sie den Staat oder die Staaten auf Deutsch, z. B. "Brasilien, Portugal")*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung in Deutschland?
+*(Straße und Hausnummer, z. B. "Musterstraße 12")*
+
+---
+*Falls Sie möchten, können wir danach die letzte Adresse im Ausland klären.*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12.
+
+--- ASSISTANT
+Wie ist die Postleitzahl Ihrer neuen Wohnung? *(Zahlen, z. B. 10115)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802.
+
+--- ASSISTANT
+Wie heißt der Ort Ihrer neuen Wohnung? *(Stadtname, z. B. München)*
+
+---
+*Haben Sie schon ein Einzugsdatum?* *(Datum im Format TT.MM.JJJJ, z. B. 01.01.2024)*
+
+    [asked: neue_ort, einzugsdatum]
+
+--- CITIZEN
+München.
+Ja, das Einzugsdatum ist der 15.11.2026.
+
+--- ASSISTANT
+Wie war Ihre letzte Adresse im Ausland?
+*(Straße und Hausnummer, z. B. "Rua das Flores 45")*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42.
+
+--- ASSISTANT
+Wie ist die Postleitzahl Ihrer letzten Adresse im Ausland? *(Zahlen, z. B. 31050)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001.
+
+--- ASSISTANT
+Wie heißt der Staat Ihrer letzten Adresse im Ausland? *(Auf Deutsch, z. B. "Brasilien")*
+
+---
+*Da Sie brasilianische Staatsangehörigkeit haben, brauchen wir keine Aufenthaltstitelnummer.*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien.
+
+---
+*Ich habe keinen Aufenthaltstitel, aber falls nötig, die Nummer wäre Y7K4P2N9R.*
+
+--- ASSISTANT
+Hier ist eine Zusammenfassung Ihrer Angaben für die Anmeldung:
+
+- **Familienname:** Ferreira da Silva
+- **Vornamen:** Ana Carolina
+- **Geburtsdatum:** 14.03.1994
+- **Geburtsort:** Belo Horizonte, Brasilien
+- **Geschlecht:** weiblich
+- **Familienstand:** ledig
+- **Staatsangehörigkeit:** Brasilien
+- **Neue Wohnung:** Leopoldstraße 12, 80802 München
+- **Einzugsdatum:** 15.11.2026
+- **Letzte Adresse im Ausland:** Rua Augusta 1500, Apto 42, 01304-001, Brasilien
+
+Vielen Dank für Ihre Geduld! Hier ist die fertige Eingabe für das Formular:
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "Belo Horizonte",
+  "ausland_staat": "Brasilien"
+}
+```
+
+Viel Erfolg bei der Anmeldung! Falls Sie weitere Fragen haben, können Sie sich direkt an das Bürgeramt wenden.
+
+    [asked: -]

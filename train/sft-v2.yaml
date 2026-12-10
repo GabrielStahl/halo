@@ -1,0 +1,61 @@
+# SFT v2: v1's recipe (`train/sft-v1.yaml`) on the v2 data (clarify-and-re-ask, skipped-field and
+# language-request dialogs; 15% general rows, half English UltraChat, half German and Portuguese Aya;
+# `gen/export_sft.py`), for 2 epochs instead of 3 with a checkpoint every half epoch.
+# Launch (inside the Halo image): python scripts/training/sft.py /project/train/sft-v2.yaml
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2   # the hub commit eval.run loads (MODEL_REVISIONS)
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/sft_v2.jsonl
+conversation_field: messages
+# Every row carries its own system prompt (form rows the standard form prompt, general rows the fixed one);
+# this one applies only to a row without, so the template never inserts its dated default.
+system_prompt: "You are a helpful assistant."
+
+# --- LoRA (language model only; a name list would also adapt Pixtral's 168 modules) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8        # 16 conversations per step
+# v1 took 6.6x v0's steps for +.007 dev fully correct, and its end of turn drifted after short German and
+# Portuguese answers: a third fewer steps, same rate, and the half-epoch checkpoints show where drift
+# starts against the form score.
+num_train_epochs: 2
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+# --- Sequence Length & Packing ---
+max_length: 6144                      # longest row about 4.5k tokens; no row may be dropped
+packing: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/sft-v2
+eval_strategy: "no"
+# Halo saves only through save_strategy (nothing is written at the end of training).
+save_strategy: steps
+save_steps: 0.25                      # a ratio of the total steps: every half epoch, four checkpoints kept
+save_total_limit: 4
+save_only_model: true
+
+# --- Logging ---
+enable_efficiency_metrics: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it marks the completions; the span ends at </s>.
+train_on_completions_only: true
+assistant_message_template: "[/INST]"

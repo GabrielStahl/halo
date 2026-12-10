@@ -1,0 +1,126 @@
+case 7: engineer / precise / user=pt / opening=most
+{"turns": 7, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Oi! Meu nome completo é Rafael Augusto Santos, nasci em 03/12/1988. Vou me mudar para Königsallee 8, 40212 Düsseldorf no dia 01/11/2026.
+
+--- ASSISTANT
+Qual é o seu gênero? As opções são:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino.
+
+--- ASSISTANT
+Qual é o seu estado civil? As opções são:
+- solteiro
+- casado
+- viúvo
+- divorciado
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+Casado.
+
+--- ASSISTANT
+Qual é a sua nacionalidade? (País em alemão, separados por vírgula se mais de uma)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch.
+
+--- ASSISTANT
+Qual foi a sua última moradia no exterior? Inclua rua e número, código postal e cidade.
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort]
+
+--- CITIZEN
+Rua dos Andradas 1234, 90020-008 Porto Alegre.
+
+--- ASSISTANT
+Qual foi o número do seu título de residência (se não for cidadão de um país da UE, EEE ou da Suíça)? Caso contrário, deixe em branco.
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+X3B6W1K8D
+
+--- ASSISTANT
+Qual é o seu local de nascimento (cidade e país)?
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo:
+
+- **Nome completo:** Rafael Augusto Santos
+- **Data de nascimento:** 03.12.1988
+- **Local de nascimento:** Porto Alegre, Brasilien
+- **Gênero:** männlich
+- **Estado civil:** verheiratet
+- **Nacionalidade:** Brasilien
+- **Nova moradia:** Königsallee 8, 40212 Düsseldorf
+- **Data de mudança:** 01.11.2026
+- **Última moradia no exterior:** Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien
+- **Número do título de residência:** X3B6W1K8D
+
+Ficou tudo claro? Vou enviar os dados agora.
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

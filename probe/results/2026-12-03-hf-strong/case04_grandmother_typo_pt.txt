@@ -1,0 +1,209 @@
+case 4: grandmother / typo / user=pt / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_plz: got '51020', want '51020-000'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+oi preciso de ajuda pra registrar meu endereço novo aqui na alemanha
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+oliveira
+
+--- ASSISTANT
+E qual é o seu **nome completo** (todos os primeiros nomes)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+maria josé
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)? Por exemplo: 15.08.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+07.05.1947
+
+--- ASSISTANT
+Em qual **cidade e país** você nasceu? (Por exemplo: "Rio de Janeiro, Brasilien").
+
+    [asked: geburtsort]
+
+--- CITIZEN
+recife brasil
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+feminino
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteira
+- casada
+- viúva
+- divorciada
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+viúva
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (país ou países, em alemão; se mais de um, separados por vírgula)?
+Por exemplo: "Brasilien, Portugal".
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+brasilien
+
+--- ASSISTANT
+Qual é a **data de entrada** na nova residência na Alemanha? (dia, mês, ano)?
+Por exemplo: 15.10.2023.
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.10.2026
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência na Alemanha? (Por exemplo: "Musterstraße 12").
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+kastanienallee 3
+
+--- ASSISTANT
+Qual é o **código postal** da nova residência? (Por exemplo: 10115).
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435
+
+--- ASSISTANT
+Qual é o **nome da cidade** da nova residência? (Por exemplo: "Berlin").
+
+    [asked: neue_ort]
+
+--- CITIZEN
+berlin
+
+--- ASSISTANT
+Qual era a **rua e número** da sua última residência **no exterior**? (Por exemplo: "Avenida Paulista 1000").
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+avenida boa viagem 2200
+
+--- ASSISTANT
+Qual era o **código postal** da sua última residência no exterior? (Por exemplo: 90010).
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000
+
+--- ASSISTANT
+Qual era a **cidade** da sua última residência no exterior? (Por exemplo: "Recife").
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+recife
+
+--- ASSISTANT
+Qual era o **país** da sua última residência no exterior? (em alemão)
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+brasilien
+
+--- ASSISTANT
+Você não possui nacionalidade de um país da **UE, EEA ou Suíça**, então preciso da **número do seu título de residência** (Aufenthaltstitel) na Alemanha.
+Por exemplo: "A1234567B" ou "EU-Familienmitglied".
+
+Se você não tem esse número, me avise.
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+z1m8q5t3l
+
+--- ASSISTANT
+Aqui está o resumo dos dados preenchidos para o seu registro:
+
+- **Estado civil:** viúva
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Kastanienallee 3, 10435 Berlin
+- **Data de entrada:** 01.10.2026
+- **Última residência no exterior:** Avenida Boa Viagem 2200, 51020-000, Recife, Brasilien
+- **Número do título de residência:** Z1M8Q5T3L
+
+Por favor, confirme se tudo está correto antes de finalizarmos.
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

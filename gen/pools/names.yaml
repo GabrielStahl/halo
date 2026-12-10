@@ -1,0 +1,18 @@
+# Given names carry the sex they usually signal, so a guess from the name is plausible (and sometimes wrong).
+given:
+  pt:
+    f: [Ana Clara, Beatriz, Camila, Daniela, Fernanda, Gabriela, Helena, Isabela, Juliana, Larissa, Letícia, Luana, Mariana, Natália, Patrícia, Rafaela, Sofia, Tatiana, Vitória, Yasmin, Ana Luísa, Bruna, Carolina, Débora, Eduarda, Giovanna, Inês, Joana, Lívia, Marta]
+    m: [André, Bruno, Caio, Diego, Eduardo, Felipe, Gustavo, Henrique, Igor, João Pedro, Leonardo, Lucas, Mateus, Nícolas, Otávio, Paulo, Rafael, Rodrigo, Thiago, Vinícius, Arthur, Bernardo, Davi, Enzo, Fábio, Gonçalo, Heitor, Luís Miguel, Murilo, Tiago]
+    x: [Ariel, Darci, Juraci, Valdeci, Noá, Iris]
+  en:
+    f: [Abigail, Chloe, Emily, Grace, Hannah, Olivia, Priya, Rachel, Sarah, Zoe, Amara, Bethany, Chiamaka, Deepa, Fiona, Imogen, Kavya, Megan, Naomi, Siobhan, Ama, Lakshmi, Maya, Nicole, Ruth, Tanisha, Erin, Joy, Ngozi, Paige]
+    m: [Aaron, Benjamin, Daniel, Ethan, George, Jacob, James, Liam, Michael, Oliver, Arjun, Callum, Chidi, Declan, Femi, Harry, Kwame, Nathan, Owen, Rohan, Samuel, Tobi, Connor, Isaac, Kofi, Marcus, Ravi, Sean, Vikram, Wesley]
+    x: [Alex, Jordan, Taylor, Morgan, Robin, Casey, Jamie, Sam]
+  de:
+    f: [Anna, Birgit, Claudia, Elif, Franziska, Hanna, Katarzyna, Lena, Marta, Nour, Petra, Sabine, Ayşe, Agnieszka, Fatma, Ines, Jana, Laura, Leonie, Merve, Olga, Rania, Sophie, Tanja, Ursula, Yasemin, Zeynep, Greta, Irina, Lina]
+    m: [Ahmet, Bartosz, Christian, Dimitri, Emre, Florian, Hamid, Jonas, Kemal, Lukas, Maximilian, Omar, Pavel, Stefan, Tobias, Yusuf, Andrzej, Burak, Elias, Felix, Hasan, Jan, Karim, Matthias, Murat, Niklas, Piotr, Sebastian, Tomasz, Volker]
+    x: [Kim, Luca, Sascha, Toni, Charlie, Mika]
+family:
+  pt: [Ferreira da Silva, Oliveira, Souza, Rodrigues, Almeida, Carvalho, Gomes, Martins, Araújo, Ribeiro, Pereira, Lima, Barbosa, Cardoso, Teixeira, Moreira, Cavalcanti, Nascimento, Rocha, Mendes, Correia, Pinto, Monteiro, Tavares, Fonseca, Batista, Freitas, Vieira, Campos, Duarte, Machado, Nogueira, Sampaio, Brandão, Coelho, Macedo, Siqueira, Pacheco, Antunes, Queiroz]
+  en: [Smith, Johnson, Williams, Brown, Okafor, Patel, Sharma, Mensah, O'Brien, Thompson, Walker, Clarke, Adeyemi, Nair, Reddy, Murphy, Robinson, Hughes, Boateng, Iyer, Kelly, Evans, Wright, Mitchell, Osei, Menon, Fraser, Gallagher, Bennett, Kapoor, Ellis, Turner, Owusu, Chukwu, Morrison, Doyle, Harrison, Pillai, Quinn, Sutherland]
+  de: [Müller, Schmidt, Schneider, Fischer, Weber, Wagner, Becker, Hoffmann, Yılmaz, Kaya, Nowak, Kowalski, Haddad, Popescu, Ivanova, Schäfer, Koch, Richter, Wolf, Neumann, Schwarz, Zimmermann, Krüger, Hartmann, Demir, Şahin, Wiśniewski, Lange, Werner, Krause, Brandt, Vogel, Frank, Lehmann, Petrović, Kovačević, Al-Masri, Horvat, Baumann, Seidel]

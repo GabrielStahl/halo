@@ -1,0 +1,180 @@
+case 13: engineer / terse / user=en / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 15}
+{
+ "correct": [],
+ "missing": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Need help registering my new address.
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Santos.
+
+--- ASSISTANT
+Qual é o seu **nome completo** (todos os primeiros nomes)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Rafael Augusto.
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)? Por exemplo: 15.07.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988.
+
+--- ASSISTANT
+Em qual **local de nascimento** você nasceu? Inclua o nome da cidade e do país (em alemão).
+Por exemplo: *São Paulo, Brasilien*.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Don't know.
+
+--- ASSISTANT
+Você sabe o nome da cidade onde nasceu? Mesmo que não saiba o país, tente lembrar o nome da cidade.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Next.
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteiro/a
+- casado/a
+- viúvo/a
+- divorciado/a
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+Married.
+
+--- ASSISTANT
+Qual é a **data de entrada** na nova residência? (dia, mês, ano)
+Por exemplo: 15.10.2023.
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.11.2026.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua última residência **no exterior**?
+Por exemplo: *Av. Paulista 1234*.
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234.
+
+--- ASSISTANT
+Qual é o **código postal** da sua última residência no exterior? Por exemplo: 90690.
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008.
+
+--- ASSISTANT
+Qual é o **país** da sua última residência no exterior (em alemão)? Por exemplo: *Brasilien*.
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência?
+Por exemplo: *Musterstraße 42*.
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8.
+
+--- ASSISTANT
+Qual é o **código postal** da sua nova residência? Por exemplo: 10789.
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212.
+
+--- ASSISTANT
+Qual é o **nome da cidade** da sua nova residência? Por exemplo: *Berlin*.
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Düsseldorf.
+
+--- ASSISTANT
+Aqui está o resumo dos dados que você forneceu:
+
+- **Nome completo**: Rafael Augusto Santos
+- **Data de nascimento**: 03.12.1988
+- **Local de nascimento**: Porto Alegre, Brasilien
+- **Sexo**: masculino
+- **Estado civil**: casado
+- **Nacionalidade**: Brasilien
+- **Nova residência**: Königsallee 8, 40212, Düsseldorf
+- **Data de entrada**: 01.11.2026
+- **Última residência no exterior**: Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+
+Ficou faltando apenas confirmar se você possui **nacionalidade de um país da UE, EEE ou Suíça** (caso não possua, será necessário informar o número do título de residência).
+
+Por favor, confirme se tudo está correto ou se falta algo. Quando pronto, enviarei os dados para você.
+
+---
+```json
+{}
+```
+
+    [asked: -]

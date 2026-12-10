@@ -1,0 +1,64 @@
+form_type: language_course
+language: de
+title: "Anmeldung zu einem Volkshochschulkurs"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: course_number
+    label: {de: "Kursnummer", pt: "número do curso", en: "course number"}
+    type: id
+    format: "wie im Programmheft, z. B. 2741-03"
+    required: true
+  - name: prior_knowledge
+    label: {de: "Vorkenntnisse", pt: "conhecimento prévio", en: "prior knowledge"}
+    type: enum
+    options: [ohne_vorkenntnisse, grundkenntnisse, fortgeschritten]
+    option_labels:
+      ohne_vorkenntnisse: {de: "keine Vorkenntnisse", pt: "nenhum conhecimento", en: "none"}
+      grundkenntnisse: {de: "Grundkenntnisse", pt: "conhecimento básico", en: "basic knowledge"}
+      fortgeschritten: {de: "fortgeschritten", pt: "avançado", en: "advanced"}
+    required: true
+  - name: contact_preference
+    label: {de: "bevorzugter Kontaktweg bei Kursänderungen", pt: "como prefere ser avisado de mudanças no curso", en: "how to reach you about course changes"}
+    type: enum
+    options: [email, telefon]
+    option_labels:
+      email: {de: "per E-Mail", pt: "por e-mail", en: "by email"}
+      telefon: {de: "per Telefon", pt: "por telefone", en: "by phone"}
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required_if: {field: contact_preference, in: [telefon]}
+  - name: reduced_fee
+    label: {de: "Ermäßigung der Kursgebühr beantragt", pt: "pede desconto na taxa do curso", en: "applies for a reduced course fee"}
+    type: bool
+    required: true
+  - name: reduction_reason
+    label: {de: "Grund der Ermäßigung", pt: "motivo do desconto", en: "reason for the reduction"}
+    type: enum
+    options: [schüler, studierend, bürgergeld, rente]
+    option_labels:
+      schüler: {de: "Schülerin oder Schüler", pt: "aluno(a) de escola", en: "school pupil"}
+      studierend: {de: "studierend", pt: "estudante universitário(a)", en: "university student"}
+      bürgergeld: {de: "Bezug von Bürgergeld", pt: "recebe Bürgergeld", en: "receives Bürgergeld"}
+      rente: {de: "in Rente", pt: "aposentado(a)", en: "retired"}
+    required_if: {field: reduced_fee, in: [true]}

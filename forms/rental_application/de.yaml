@@ -1,0 +1,96 @@
+form_type: rental_application
+language: de
+title: "Mieterselbstauskunft"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: employment_status
+    label: {de: "Beschäftigungsstatus", pt: "situação profissional", en: "employment status"}
+    type: enum
+    options: [angestellt, selbständig, studierend, arbeitssuchend]
+    option_labels:
+      angestellt: {de: "angestellt", pt: "empregado(a)", en: "employed"}
+      selbständig: {de: "selbständig", pt: "autônomo(a)", en: "self-employed"}
+      studierend: {de: "studierend", pt: "estudante", en: "student"}
+      arbeitssuchend: {de: "arbeitssuchend", pt: "procurando emprego", en: "job-seeking"}
+    required: true
+  - name: employer_name
+    label: {de: "Name des Arbeitgebers", pt: "nome do empregador", en: "employer's name"}
+    type: string
+    required_if: {field: employment_status, in: [angestellt]}
+  - name: monthly_net_income
+    label: {de: "monatliches Nettoeinkommen in Euro", pt: "renda líquida mensal em euros", en: "monthly net income in euros"}
+    type: number
+    required: true
+  - name: occupants
+    label: {de: "Anzahl der einziehenden Personen", pt: "número de pessoas que vão morar no imóvel", en: "number of people moving in"}
+    type: integer
+    required: true
+  - name: has_pets
+    label: {de: "Haustiere vorhanden", pt: "tem animais de estimação", en: "keeps pets"}
+    type: bool
+    required: true
+  - name: pet_type
+    label: {de: "Art des Haustiers", pt: "tipo de animal de estimação", en: "type of pet"}
+    type: enum
+    options: [hund, katze, kleintier, sonstiges]
+    option_labels:
+      hund: {de: "Hund", pt: "cachorro", en: "dog"}
+      katze: {de: "Katze", pt: "gato", en: "cat"}
+      kleintier: {de: "Kleintier", pt: "animal pequeno", en: "small animal"}
+      sonstiges: {de: "anderes Tier", pt: "outro animal", en: "other animal"}
+    required_if: {field: has_pets, in: [true]}
+  - name: smoker
+    label: {de: "Raucher", pt: "fumante", en: "smoker"}
+    type: bool
+    required: true
+  - name: currently_renting
+    label: {de: "derzeit zur Miete wohnend", pt: "mora de aluguel atualmente", en: "currently renting"}
+    type: bool
+    required: true
+  - name: current_landlord
+    label: {de: "Name des derzeitigen Vermieters", pt: "nome do locador atual", en: "name of your current landlord"}
+    type: string
+    required_if: {field: currently_renting, in: [true]}

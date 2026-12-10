@@ -1,0 +1,203 @@
+case 5: dual_citizen / non_native / user=pt / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra registrar meu novo endereço aqui na Alemanha. Não sei como preencher o formulário... *nervoso*
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ah, sim! Meu sobrenome é Rossi Pereira. *Escreve certo?*
+
+--- ASSISTANT
+O sobrenome correto é **Rossi Pereira** (sem acento no "i" e sem espaço entre os sobrenomes).
+
+Qual é o **seu nome completo** (todos os primeiros nomes)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Meu nome completo é Lucas. Só Lucas, nada mais. *Einfach, né?*
+
+--- ASSISTANT
+Qual é a **data de nascimento** (dia, mês e ano)? Por exemplo: 15.03.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22.08.2001. *Acho que tá certo, né?*
+
+--- ASSISTANT
+Onde você nasceu? Digite o **nome da cidade** e o **país** (em alemão).
+Por exemplo: *São Paulo, Brasilien*.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Curitiba, Brasilien. *Mas é capital do Paraná, não sei se precisa...*
+
+--- ASSISTANT
+Onde você nasceu? Digite apenas o **nome da cidade** e o **país** (em alemão).
+Exemplo: *Curitiba, Brasilien* (sem precisar mencionar o estado).
+
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geburtsort, geschlecht]
+
+--- CITIZEN
+Curitiba, Brasilien.
+
+Masculino. *Männlich, certo?*
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteiro/a (*ledig*)
+- casado/a (*verheiratet*)
+- viúvo/a (*verwitwet*)
+- divorciado/a (*geschieden*)
+- união civil registrada (*eingetragene Lebenspartnerschaft*)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Solteiro. *Ledig, né?* Não casei ainda.
+
+--- ASSISTANT
+Qual é a **sua nacionalidade** (país ou países)?
+Exemplo: *Brasilien* ou *Brasilien, Portugal* (se tiver mais de uma).
+
+*(Depois vou pedir o endereço novo e a data de entrada na Alemanha.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien, Itália. *Tenho passaporte italiano também.*
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova moradia na Alemanha?
+Exemplo: *Musterstraße 12* ou *Hauptstraße 4b*.
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Hauptstraße 45. *Acho que é assim, né?*
+
+--- ASSISTANT
+Qual é o **código postal** e a **cidade** da sua nova moradia?
+Exemplo: *10115, Berlin*.
+
+    [asked: neue_plz, neue_ort]
+
+--- CITIZEN
+69117, Heidelberg. *Tá certo?*
+
+--- ASSISTANT
+Qual é a **data em que você se mudou para a Alemanha**?
+Formato: *DD.MM.AAAA* (dia, mês, ano).
+Exemplo: *15.05.2024*.
+
+---
+*(Falta só o endereço anterior no exterior e o número do título de residência, se aplicável.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+28.09.2026. *Ainda nem cheguei, mas já tô preenchendo pra adiantar.*
+
+--- ASSISTANT
+Você ainda não chegou à Alemanha, então vamos ao **endereço anterior no exterior**:
+Qual era a **rua e número** da sua última moradia fora da Alemanha?
+Exemplo: *Rua das Flores 10, São Paulo*.
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua XV de Novembro 700. *É no centro de Curitiba.*
+
+--- ASSISTANT
+Qual era o **código postal** e a **cidade** da sua última moradia no exterior?
+Exemplo: *80020-180, Curitiba*.
+
+*(Como você tem nacionalidade italiana, não preciso do número do título de residência.)*
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+80020-310, Curitiba. *Tá certo assim?*
+
+--- ASSISTANT
+Tudo pronto! Vou resumir:
+
+- **Nome completo**: Lucas Rossi Pereira
+- **Nascimento**: 22.08.2001, Curitiba, Brasilien
+- **Sexo**: männlich
+- **Estado civil**: ledig
+- **Nacionalidades**: Brasilien, Italien
+- **Nova moradia**: Hauptstraße 45, 69117, Heidelberg
+- **Data de entrada na Alemanha**: 28.09.2026
+- **Último endereço**: Rua XV de Novembro 700, 80020-310, Curitiba
+
+Se tudo estiver correto, vou fechar o formulário.
+
+Tudo certo assim?
+
+    [asked: -]
+
+--- CITIZEN
+Tá perfeito! *Danke schön* pela ajuda! 😊 *Tudo certinho mesmo.*
+
+--- ASSISTANT
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

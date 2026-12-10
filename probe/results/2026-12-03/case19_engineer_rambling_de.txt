@@ -1,0 +1,224 @@
+case 19: engineer / rambling / user=de / opening=none
+{"turns": 13, "finished": true, "json_valid": false, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [],
+ "missing": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+---
+Hallo! Ich bin gerade nach Deutschland gezogen und muss mich anmelden. Können Sie mir bitte helfen, das Formular für die Adressregistrierung auszufüllen? Ich bin ein bisschen überfordert mit all den Feldern.
+
+--- ASSISTANT
+Kein Problem! Lassen Sie uns Schritt für Schritt vorgehen.
+
+Wie ist Ihr **Familienname**?
+
+*(Ich brauche nur die Informationen, die Sie mir noch nicht gegeben haben.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Ach ja, also mein Familienname ist Santos. Wissen Sie, meine Frau und ich haben uns so gefreut, endlich die Schlüssel für die neue Wohnung zu bekommen – Königsallee 8 in Düsseldorf, stellen Sie sich vor! Aber jetzt sitze ich hier mit dem Formular und denke: Wo fange ich nur an? Also, Santos, genau.
+
+--- ASSISTANT
+Sehr gut, danke!
+
+Wie lauten Ihre **Vornamen**?
+
+*(Beispiel: "Maria Anna" oder einfach "Max")*
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Meine Vornamen sind Rafael Augusto. Meine Mutter hat immer gesagt, der Name klingt wie ein König – aber ich fühle mich eher wie ein König ohne Krone, wenn ich an all die Kisten denke, die noch ausgepackt werden müssen! Rafael Augusto, genau.
+
+--- ASSISTANT
+Verstanden, danke!
+
+Wann sind Sie **geboren**? (Tag, Monat, Jahr – z. B. **15.05.1980**)
+
+*(Ich helfe Ihnen gerne weiter!)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+Ach, mein Geburtstag ist der 3. Dezember 1988. Wissen Sie, in Brasilien ist das ja Sommer, aber hier in Düsseldorf war es neblig, als wir ankamen – meine Frau hat schon gesagt, sie vermisst die Sonne! Aber egal, Hauptsache, wir sind jetzt hier. Also: 03.12.1988.
+
+--- ASSISTANT
+Perfekt, danke!
+
+Wo sind Sie **geboren**? (Ort + Staat, z. B. **"São Paulo, Brasilien"**)
+
+*(Ich brauche nur den Ort und das Land.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Ich bin in Porto Alegre geboren, in Brasilien. Meine Eltern wohnen immer noch dort – meine Mutter backt jeden Sonntag diesen unglaublichen Kuchen, den ich jetzt schon vermisse. Aber gut, Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Gut, danke!
+
+Wie lautet Ihr **Geschlecht**?
+(männlich | weiblich | divers | ohne Angabe)
+
+*(Ich brauche nur eines der Wörter.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Männlich. Mein Schwager hat immer gesagt, ich wäre der Einzige in der Familie, der wirklich "typisch männlich" ist – aber ich weiß nicht, was er damit meint. Hauptsache, das Formular ist richtig ausgefüllt!
+
+--- ASSISTANT
+Alles klar!
+
+Wie ist Ihr **Familienstand**?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+*(Sie sagten, Sie sind mit Ihrer Frau hier – also vermutlich "verheiratet"?)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Ja, genau, verheiratet! Meine Frau und ich haben vor drei Jahren geheiratet – in einer kleinen Kirche in Porto Alegre, mit viel Musik und Tanz. Sie ist auch Brasilianerin, falls das wichtig ist. Also: verheiratet.
+
+--- ASSISTANT
+Danke!
+
+Welche **Staatsangehörigkeit(en)** haben Sie?
+*(Schreiben Sie den Namen des Landes auf Deutsch, z. B. "Brasilien". Falls mehrere, durch Komma trennen.)*
+
+*(Beispiel: "Brasilien, Deutschland" – aber Sie sind noch nicht automatisch deutsch, oder?)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Also, ich habe nur die brasilianische Staatsangehörigkeit. Meine Frau sagt immer, ich soll mich hier einbürgern lassen, aber ich weiß nicht... erstmal muss ich mich an alles gewöhnen! Also: Brasilien.
+
+--- ASSISTANT
+Alles klar!
+
+Wo ist Ihre **neue Wohnung** genau?
+*(Straße + Hausnummer – Sie sagten schon "Königsallee 8", aber ich bestätige: **Königsallee 8, Düsseldorf**?)*
+
+*(Falls ja, dann fehlt nur noch die Postleitzahl und der genaue Ort – aber ich frage erstmal nach der Straße/Hausnummer, falls Sie etwas anderes gemeint haben.)*
+
+    [asked: neue_strasse_hausnummer, neue_ort]
+
+--- CITIZEN
+---
+Ja, genau, Königsallee 8 in Düsseldorf! Die Straße ist wirklich schön, aber die Hausnummer zu finden war gar nicht so einfach – die Schilder sind hier so klein! Und die Nachbarn haben schon Blumen vor die Tür gestellt, das war total nett. Also: Königsallee 8, Düsseldorf.
+
+--- ASSISTANT
+Sehr gut, danke!
+
+Wann sind Sie in die neue Wohnung **eingezogen**?
+*(Datum im Format **TT.MM.JJJJ**, z. B. **15.10.2023**)
+
+*(Falls Sie es nicht genau wissen: der Tag, an dem Sie die Schlüssel bekommen haben, zählt!)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Wir sind am 1. November 2026 eingezogen! Der Umzugswagen kam morgens um sieben – meine Frau hat die ganze Zeit Fotos gemacht, als ob es ein historisches Ereignis wäre. Aber ich bin froh, dass wir es geschafft haben. Also: 01.11.2026.
+
+--- ASSISTANT
+Alles klar!
+
+Wo war Ihre **letzte Anschrift im Ausland**?
+*(Straße + Hausnummer + Postleitzahl + Ort + Staat – z. B. **"Av. Paulista 123, 01310-000, São Paulo, Brasilien"**)*
+
+*(Falls Sie die genaue Adresse nicht mehr wissen: Ort + Straße/Hausnummer reichen erstmal!)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Meine letzte Adresse in Brasilien war Rua dos Andradas 1234, 90020-008 Porto Alegre. Das Haus war direkt im Zentrum – manchmal war es laut, aber ich mochte die Atmosphäre. Meine Mutter wohnt immer noch in der Nähe, nur ein paar Straßen weiter. Also: Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Alles klar!
+
+Haben Sie **keine Staatsangehörigkeit eines EU-/EWR-Staates oder der Schweiz**?
+*(Antwort: **Ja** oder **Nein** – ich brauche nur ein Wort.)*
+
+*(Falls "Ja": Brauchen wir die Nummer Ihres Aufenthaltstitels.)*
+
+    [asked: -]
+
+--- CITIZEN
+---
+Ja. Ich habe nur den brasilianischen Pass.
+
+--- ASSISTANT
+Alles klar! Dann fehlt nur noch die **Nummer Ihres Aufenthaltstitels** (falls vorhanden).
+*(Schreiben Sie die genaue Nummer, z. B. **"A1234567B"** – falls Sie keine haben, sagen Sie einfach "keine".)*
+
+*(Oder: Wenn Sie bereits einen deutschen Aufenthaltstitel haben, aber keine EU-Staatsangehörigkeit – dann bitte die Nummer!)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+Ach ja, die habe ich! Mein Aufenthaltstitel hat die Nummer X3B6W1K8D. Meine Frau hat gesagt, ich soll die immer griffbereit halten – aber ich verlege sie ständig zwischen den Umzugskisten!
+
+--- ASSISTANT
+Alles erledigt! Hier ist Ihr ausgefülltes Formular:
+
+---
+**Anmeldung bei der Meldebehörde (vereinfacht) fertig!**
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",  // *Hinweis: Ich habe die PLZ für Düsseldorf ergänzt – bitte prüfen!*
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+---
+**Bitte prüfen Sie die Postleitzahl (40212) für Düsseldorf und bestätigen Sie, ob alles korrekt ist!**
+
+    [asked: -]

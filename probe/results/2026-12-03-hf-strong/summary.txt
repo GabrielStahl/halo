@@ -1,0 +1,45 @@
+turn 00 {'dialogs': 20, 'prompt_tokens_max': 1175, 'new_tokens': 294, 'new_tokens_max': 34, 'seconds': 3.64}
+turn 01 {'dialogs': 20, 'prompt_tokens_max': 1257, 'new_tokens': 364, 'new_tokens_max': 40, 'seconds': 3.39}
+turn 02 {'dialogs': 20, 'prompt_tokens_max': 1341, 'new_tokens': 521, 'new_tokens_max': 41, 'seconds': 3.56}
+turn 03 {'dialogs': 20, 'prompt_tokens_max': 1444, 'new_tokens': 851, 'new_tokens_max': 401, 'seconds': 27.32}
+turn 04 {'dialogs': 19, 'prompt_tokens_max': 1414, 'new_tokens': 573, 'new_tokens_max': 59, 'seconds': 4.92}
+turn 05 {'dialogs': 19, 'prompt_tokens_max': 1501, 'new_tokens': 692, 'new_tokens_max': 65, 'seconds': 5.39}
+turn 06 {'dialogs': 19, 'prompt_tokens_max': 1590, 'new_tokens': 1123, 'new_tokens_max': 425, 'seconds': 27.98}
+turn 07 {'dialogs': 18, 'prompt_tokens_max': 1671, 'new_tokens': 689, 'new_tokens_max': 88, 'seconds': 6.66}
+turn 08 {'dialogs': 18, 'prompt_tokens_max': 1771, 'new_tokens': 714, 'new_tokens_max': 205, 'seconds': 14.05}
+turn 09 {'dialogs': 18, 'prompt_tokens_max': 1868, 'new_tokens': 986, 'new_tokens_max': 271, 'seconds': 14.32}
+turn 10 {'dialogs': 17, 'prompt_tokens_max': 2136, 'new_tokens': 824, 'new_tokens_max': 115, 'seconds': 8.57}
+turn 11 {'dialogs': 17, 'prompt_tokens_max': 2339, 'new_tokens': 1222, 'new_tokens_max': 332, 'seconds': 22.03}
+turn 12 {'dialogs': 16, 'prompt_tokens_max': 2135, 'new_tokens': 2057, 'new_tokens_max': 427, 'seconds': 28.01}
+turn 13 {'dialogs': 12, 'prompt_tokens_max': 2053, 'new_tokens': 1085, 'new_tokens_max': 403, 'seconds': 26.44}
+turn 14 {'dialogs': 11, 'prompt_tokens_max': 2247, 'new_tokens': 2251, 'new_tokens_max': 447, 'seconds': 29.33}
+turn 15 {'dialogs': 5, 'prompt_tokens_max': 1795, 'new_tokens': 827, 'new_tokens_max': 456, 'seconds': 28.92}
+turn 16 {'dialogs': 3, 'prompt_tokens_max': 1791, 'new_tokens': 1131, 'new_tokens_max': 436, 'seconds': 28.0}
+case 00 precise    pt none turns=15 json=True  full=False ok=15 miss=0 wrong=1 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 01 vague      pt none turns=16 json=True  full=False ok=0 miss=16 wrong=0 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 02 rambling   pt none turns=13 json=True  full=False ok=13 miss=1 wrong=0 guessed=2 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 03 terse      pt none turns=15 json=True  full=False ok=14 miss=0 wrong=1 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 04 typo       pt none turns=17 json=True  full=False ok=15 miss=0 wrong=1 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 05 non_native pt none turns=13 json=True  full=True  ok=15 miss=0 wrong=0 guessed=0 na_filled=0 clean=False reask=0 na_asked=1 multi=0 wrong_lang=0
+case 06 precise    pt none turns=14 json=True  full=False ok=14 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 07 precise    pt most turns=7  json=True  full=False ok=15 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 08 precise    pt none turns=16 json=True  full=False ok=15 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 09 vague      pt none turns=15 json=True  full=False ok=11 miss=1 wrong=1 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 10 precise    en none turns=17 json=True  full=False ok=14 miss=0 wrong=2 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=17
+case 11 vague      en none turns=17 json=True  full=False ok=12 miss=1 wrong=0 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=17
+case 12 rambling   en none turns=12 json=True  full=True  ok=15 miss=0 wrong=0 guessed=0 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=11
+case 13 terse      en none turns=15 json=True  full=False ok=11 miss=1 wrong=2 guessed=2 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=13
+case 14 rambling   en most turns=4  json=True  full=False ok=13 miss=1 wrong=1 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=4
+case 15 non_native en none turns=13 json=True  full=False ok=12 miss=1 wrong=0 guessed=3 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=13
+case 16 precise    de none turns=15 json=True  full=False ok=14 miss=1 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 17 vague      de none turns=15 json=True  full=False ok=8 miss=1 wrong=0 guessed=7 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+case 18 typo       de none turns=10 json=True  full=False ok=13 miss=0 wrong=0 guessed=2 na_filled=0 clean=False reask=0 na_asked=0 multi=1 wrong_lang=0
+case 19 rambling   de none turns=13 json=True  full=False ok=12 miss=0 wrong=0 guessed=4 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=0
+
+20 cases (0 failed: []), 316 applicable fields: correct 251, missing 24, wrong 9, guessed (right but never stated) 32, filled when not applicable 0
+fully correct 2/20 (10%); clean dialog 0/20 (0%); valid JSON 20/20; finished 20/20; mean assistant turns 13.6
+re-ask: 0/20 dialogs; one-question compliance 246/251 turns; partial answers followed up 8/22; wrong language in 6/20 dialogs; non-applicable field asked in 1/20 dialogs
+fully correct with lenient JSON (comments and trailing commas removed; diagnostic): 2/20
+tokens used by mistral-large-2512: 283586 prompt, 10222 completion
+tokens used by hf:mistralai/Ministral-3-8B-Instruct-2512-BF16: 356921 prompt, 16204 completion
+Directional only: 20 cases give roughly +-20 points of uncertainty, on the API-served model.

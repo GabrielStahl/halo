@@ -1,0 +1,51 @@
+form_type: hotel_registration
+language: de
+title: "Meldeschein für Beherbergungsstätten"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: nationalities
+    label: {de: "Staatsangehörigkeiten", pt: "nacionalidades", en: "nationalities"}
+    type: list
+    format: "Staatsnamen auf Deutsch"
+    required: true
+  - name: arrival_date
+    label: {de: "Anreisedatum", pt: "data de chegada", en: "arrival date"}
+    type: date
+    group: stay
+    required: true
+  - name: departure_date
+    label: {de: "voraussichtliches Abreisedatum", pt: "data prevista de saída", en: "expected departure date"}
+    type: date
+    group: stay
+    required: true
+  - name: travel_companions
+    label: {de: "Zahl der Mitreisenden", pt: "quantas pessoas viajam com você", en: "number of people travelling with you"}
+    type: integer
+    required: true
+  - name: travel_document_number
+    label: {de: "Nummer des Reisepasses oder Personalausweises", pt: "número do passaporte ou da carteira de identidade", en: "passport or ID card number"}
+    type: id
+    format: "wie im Dokument"
+    required: true
+  - name: business_trip
+    label: {de: "Geschäftsreise", pt: "viagem a trabalho", en: "business trip"}
+    type: bool
+    required: true
+  - name: company_name
+    label: {de: "Name der Firma", pt: "nome da empresa", en: "company name"}
+    type: string
+    required_if: {field: business_trip, in: [true]}

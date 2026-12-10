@@ -1,0 +1,286 @@
+case 9: nurse / vague / user=pt / opening=none
+{"turns": 20, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [],
+ "wrong": [
+  "einzugsdatum: got '15.11.2024', want '15.11.2026'",
+  "ausland_plz: got '01304', want '01304-001'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "aufenthaltstitel_nummer"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra preencher o formulário de registro de endereço aqui na Alemanha. Por onde começo?
+
+--- ASSISTANT
+Entendido! Vamos começar com o seu **sobrenome** (familienname). Como é o seu sobrenome completo?
+
+*(Exemplo: "Schmidt" ou "da Silva")*
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+O seu sobrenome completo é **"Ferreira da Silva"**?
+
+Agora, qual é o seu **nome(s) de batismo** (vornamen), por favor? *(Exemplo: "João Pedro" ou "Maria")*
+
+    [asked: vornamen]
+
+--- CITIZEN
+Isso mesmo! Meu nome é Ana Carolina.
+
+--- ASSISTANT
+Perfeito! Seus **nomes completos** são: **Ana Carolina Ferreira da Silva**.
+
+Qual é a sua **data de nascimento** (geburtsdatum)? *(Exemplo: 15.05.1990)*
+
+---
+*Se precisar, diga "não sei" ou "desconheço" e eu ajudo com o que for possível.*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Nasci em março de 94.
+
+--- ASSISTANT
+Então, o dia do seu nascimento? *(Exemplo: 15, 20 ou outro número)*
+
+Se não lembra, pode deixar em branco e a gente continua.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Ah, foi no dia 14!
+
+--- ASSISTANT
+Obrigado! Seu **data de nascimento** é **14.03.1994**.
+
+Agora, onde você nasceu? *(geburtsort)* Digite o **nome da cidade** e o **país** onde nasceu. *(Exemplo: "Rio de Janeiro, Brasilien" ou "Lisboa, Portugal")*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasil.
+
+--- ASSISTANT
+Seu **local de nascimento** é **Belo Horizonte, Brasilien**.
+
+Qual é o seu **sexo** (geschlecht)?
+Escolha uma opção:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Se preferir não responder, diga "sem resposta" ou "sem informação")*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich
+
+--- ASSISTANT
+Seu **sexo** é **weiblich**.
+
+Qual é o seu **estado civil** (familienstand)?
+Escolha uma opção:
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+*(Se não se aplica, diga qual é a sua situação)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+Seu **estado civil** é **ledig**.
+
+Agora, quais são as suas **nacionalidades** (staatsangehoerigkeit)?
+*(Exemplo: "Brasilien" ou "Brasilien, Portugal")*
+
+*(Se só tem uma, basta dizer o país)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasileira.
+
+--- ASSISTANT
+Sua **nacionalidade** é **Brasilien**.
+
+Agora, qual é a **rua e número** da sua **nova moradia** na Alemanha? *(Exemplo: "Musterstraße 12" ou "Hauptstraße 45")*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12.
+
+--- ASSISTANT
+Sua nova moradia é na **Leopoldstraße 12**.
+
+Qual é o **código postal** (PLZ) desse endereço? *(Exemplo: 10115)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802.
+
+--- ASSISTANT
+O código postal é **80802**.
+
+Qual é o **nome da cidade** (Ort) dessa nova moradia? *(Exemplo: "München" ou "Berlin")*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München.
+
+--- ASSISTANT
+Sua nova moradia está em **München**.
+
+Quando você **mudou-se** para esse endereço? *(einzugsdatum)*
+*(Exemplo: 01.06.2024)*
+
+---
+*Se ainda não sabe, pode dizer a data aproximada ou quando chegou na Alemanha.*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Me mudei em meados de novembro.
+
+--- ASSISTANT
+Então, qual foi o dia exato ou o mais próximo que você se lembra?
+*(Exemplo: 15.11.2024 ou "cerca de 10 de novembro")*
+
+---
+*Se não sabe o dia exato, podemos usar o primeiro dia do mês (01.11.2024).*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Foi no dia 15 de novembro.
+
+--- ASSISTANT
+Seu **dia de entrada** é **15.11.2024**.
+
+Agora, qual era a **rua e número** da sua última moradia **no exterior**? *(Exemplo: "Rua das Flores 5, São Paulo")*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42.
+
+--- ASSISTANT
+Sua última moradia no exterior era na **Rua Augusta 1500, Apto 42**.
+
+Qual era o **código postal** (PLZ) desse endereço? *(Exemplo: 01310 ou "não tinha")*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001.
+
+--- ASSISTANT
+O código postal parece incomum para um endereço brasileiro. Você poderia confirmar apenas o número principal (sem hífen ou sufixo), por exemplo, **01304**?
+
+Ou, se preferir, pode ser que não tenha código postal no Brasil. Nesse caso, deixe em branco ou diga "sem PLZ".
+
+*(Se quiser, posso continuar sem ele, mas é importante para o formulário.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+É 01304-001 mesmo, mas pode colocar só 01304.
+
+--- ASSISTANT
+Entendido! O código postal será **01304**.
+
+Qual era o **nome da cidade** (Ort) dessa moradia no exterior? *(Exemplo: "São Paulo")*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo.
+
+--- ASSISTANT
+O **nome da cidade** é **São Paulo**.
+
+Qual era o **país** (Staat) dessa moradia no exterior? *(Exemplo: "Brasilien")*
+
+---
+*Você já nos deu quase tudo. Só falta confirmar se você tem algum documento de residência (como *Aufenthaltstitel*).*
+
+    [asked: ausland_staat, aufenthaltstitel_nummer]
+
+--- CITIZEN
+Brasil.
+
+Tenho o número do meu *Aufenthaltstitel* sim!
+
+--- ASSISTANT
+Qual é o **número do seu *Aufenthaltstitel***? *(Exemplo: "A12345678B" ou "X1234567")*
+
+---
+*Se puder, copie e cole o número exato do documento.*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Y7K4P2N9R.
+
+--- ASSISTANT
+Tudo pronto! Seu formulário está completo.
+
+---
+**Obrigado pela atenção!** Aqui está o resumo em alemão para você conferir:
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2024",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+    [asked: -]

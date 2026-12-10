@@ -1,0 +1,174 @@
+case 15: engineer / non_native / user=en / opening=none
+{"turns": 11, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 10}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_plz: got '90010-100', want '90020-008'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "geburtsort",
+  "staatsangehoerigkeit",
+  "neue_ort",
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi, I need help with the form for new address here. Anmeldung, yes?
+
+--- ASSISTANT
+Ja, genau! Welcher ist Ihr **Familienname** (Nachname)?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ah, okay! My family name is Santos.
+
+--- ASSISTANT
+Ihr Vorname (Vornamen) bitte?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Rafael Augusto. Two names.
+
+--- ASSISTANT
+Ihr **Geburtsdatum** (Geburtsort folgt). Zum Beispiel: *15.03.1990* oder *01.01.2000*.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988. Like this?
+
+--- ASSISTANT
+Ihr **Geburtsort** (Stadt und Land, z. B. *São Paulo, Brasilien*).
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Brazil. Is that okay?
+
+--- ASSISTANT
+Ihr **Geschlecht** (wählen Sie eine Option):
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+Ihr **Familienstand** (wählen Sie eine Option):
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+    [asked: familienstand]
+
+--- CITIZEN
+married
+
+--- ASSISTANT
+Ihr **neues Wohnadresse** (Straße und Hausnummer). Zum Beispiel: *Musterstraße 12* oder *Hauptstraße 45a*.
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8. Düsseldorf.
+
+--- ASSISTANT
+Ihr **Einzugsdatum** (Datum, wann Sie eingezogen sind, z. B. *15.10.2023*).
+
+*(Hinweis: Sie haben die Staatsangehörigkeit Brasilien angegeben. Da Sie nicht aus der EU/EEA/Schweiz stammen, brauchen wir noch Ihre **Aufenthaltserlaubnis-Nummer**, falls vorhanden. Falls nein, sagen Sie einfach "nein".)*
+
+    [asked: einzugsdatum, aufenthaltstitel_nummer]
+
+--- CITIZEN
+Einzugsdatum is 01.11.2026.
+Aufenthaltserlaubnis-Nummer I have: X3B6W1K8D.
+
+--- ASSISTANT
+Ihr **letzter Wohnsitz im Ausland** (Straße und Hausnummer, z. B. *Rua das Flores 145*).
+
+---
+*Fast fertig! Nur noch die Stadt und das Land des letzten Wohnsitzes fehlen.*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234. In Porto Alegre.
+
+--- ASSISTANT
+Ihr **letzter Wohnsitz im Ausland** ist also:
+- Straße: Rua dos Andradas 1234
+- Stadt: Porto Alegre
+- Land: Brasilien
+
+---
+**Zusammenfassung der bekannten Daten:**
+- Familienname: Santos
+- Vornamen: Rafael Augusto
+- Geburtsdatum: 03.12.1988
+- Geburtsort: Porto Alegre, Brasilien
+- Geschlecht: männlich
+- Familienstand: verheiratet
+- Staatsangehörigkeit: Brasilien
+- Neue Adresse: Königsallee 8, Düsseldorf
+- Postleitzahl (neu): *(noch nicht gegeben)*
+- Einzugsdatum: 01.11.2026
+- Letzter Wohnsitz: Rua dos Andradas 1234, Porto Alegre, Brasilien
+- Aufenthaltserlaubnis-Nummer: X3B6W1K8D
+
+---
+Nur noch die **Postleitzahl** von Düsseldorf fehlt. Können Sie mir die geben? (Z. B. *40212* oder *40474*).
+
+    [asked: neue_plz]
+
+--- CITIZEN
+Ah, yes! PLZ is 40212.
+
+--- ASSISTANT
+Alles ist jetzt vollständig. Vielen Dank für Ihre Geduld!
+
+---
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90010-100",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

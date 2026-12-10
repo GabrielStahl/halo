@@ -1,0 +1,218 @@
+case 5: dual_citizen / non_native / user=pt / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 2, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [],
+ "wrong": [
+  "familienname: got 'RossiPereira', want 'Rossi Pereira'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "neue_ort"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra registrar meu novo endereço aqui na Alemanha. Não sei como preencher o formulário... *nervoso*
+
+--- ASSISTANT
+Tudo bem, calma que eu te ajudo passo a passo. Vamos começar:
+
+Qual é o seu **sobrenome** (familienname)?
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Meu sobrenome é Rossi Pereira. Tem espaço no meio, né? *confuso*
+
+--- ASSISTANT
+Não, aqui a gente usa apenas um nome de família. Qual é o seu **sobrenome completo** (sem espaços)? Por exemplo, se for Rossi ou Pereira, qual é o correto para você?
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Ah, entendi! É RossiPereira, tudo junto. Mas no meu passaporte italiano tá escrito "Rossi Pereira" com espaço... *preocupado* Devo escrever assim mesmo?
+
+--- ASSISTANT
+No formulário oficial alemão, use **RossiPereira** (tudo junto), como você disse. Vamos continuar:
+
+Quais são os seus **nomes de batismo** (vornamen)? Por exemplo: João, Maria, etc.
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Meu nome é só Lucas. Nada mais. *simples*
+
+--- ASSISTANT
+Ótimo! Agora, qual é a data do seu **nascimento** (geburtsdatum)? Diga o dia, mês e ano, por exemplo: **05.03.1990**.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+22.08.2001. *Espero que tá certo assim*
+
+--- ASSISTANT
+Perfeito! Agora, onde você nasceu? Digite o **cidade** e o **país** (geburtsort), por exemplo: *"Roma, Italien"*.
+
+(Exemplo: *"São Paulo, Brasilien"* se fosse você.)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Curitiba, Brasilien. *Tá certo, né?*
+
+--- ASSISTANT
+Tudo certo! Agora, qual é o seu **sexo** (geschlecht)?
+Escolha uma opção:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Você é homem, certo?)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Männlich. *Sim, isso mesmo*
+
+--- ASSISTANT
+Bem simples! Agora, qual é o seu **estado civil** (familienstand)?
+Escolha uma opção:
+- **ledig** (solteiro/a)
+- **verheiratet** (casado/a)
+- **eingetragene Lebenspartnerschaft** (parceria registrada)
+- **geschieden** (divorciado/a)
+- **verwitwet** (viúvo/a)
+
+*(Você está solteiro, certo?)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Ledig. *Sim, solteiro* 😅
+
+--- ASSISTANT
+Perfeito! Agora, quais são as **suas nacionalidades** (staatsangehoerigkeit)?
+Por exemplo: *"Brasilien"* ou *"Brasilien, Italien"* (se tiver mais de uma).
+
+*(Você é brasileiro, certo?)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Brasilien, Italien. *Tenho passaporte dos dois* 🇧🇷🇮🇹
+
+--- ASSISTANT
+Entendido! Agora, qual é a **nova rua e número** (neue_strasse_hausnummer) da sua casa na Alemanha?
+Por exemplo: *"Musterstraße 12A"*.
+
+*(Como é o endereço completo?)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Hauptstraße 45. *Acho que é só isso*
+
+--- ASSISTANT
+Perfeito! Agora, qual é o **código postal** (neue_plz) da nova casa?
+Por exemplo: *"70173"* (Stuttgart).
+
+*(Qual é o código postal do seu novo endereço?)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+69117. *Heidelberg, certo?*
+
+--- ASSISTANT
+Correto! Agora, qual é a **data do seu chegada** (einzugsdatum) na nova casa?
+Por exemplo: **15.10.2023** (dia, mês, ano).
+
+*(Quando você se mudou para lá?)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+28.09.2026. *Ainda nem cheguei, mas já tô me preparando* 😅
+
+--- ASSISTANT
+Ah, entendi! Mas o formulário pede a data **real** do seu **primeiro dia** na nova casa. Quando você **efetivamente** se mudou para a Alemanha?
+
+*(Se ainda não sabe, diga a data prevista para o seu primeiro dia lá.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Ah, tá! Então é 28.09.2026 mesmo, é o dia que eu chego. *Tô planejando tudo*
+
+--- ASSISTANT
+Entendido! Agora, qual era o seu **último endereço no exterior** antes de vir para a Alemanha?
+
+1. **Rua e número** (ausland_strasse_hausnummer), por exemplo: *"Rua das Flores 10"*.
+2. **Código postal** (ausland_plz), por exemplo: *"80230"* (Munich, mas no seu caso, outro país).
+3. **Cidade** (ausland_ort), por exemplo: *"Curitiba"*.
+4. **País** (ausland_staat), por exemplo: *"Brasilien"*.
+
+*(Você pode me dar o endereço completo do seu último lugar no exterior?)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Rua XV de Novembro 700, 80020-310, Curitiba, Brasilien. *Esse era meu endereço no Brasil*
+
+--- ASSISTANT
+Tudo certo! Agora, como você está **registrando-se pela primeira vez na Alemanha** (sem residência anterior aqui), não precisamos do número do seu **Aufenthaltstitel** (se não tiver ainda).
+
+---
+**Tudo pronto!** Seu formulário está completo.
+
+---
+```json
+{
+  "familienname": "RossiPereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,85 @@
+form_type: bank_account
+language: de
+title: "Antrag auf Eröffnung eines Girokontos"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: birth_city
+    label: {de: "Geburtsort", pt: "cidade de nascimento", en: "city of birth"}
+    type: string
+    group: birthplace
+    required: true
+  - name: birth_country
+    label: {de: "Geburtsstaat", pt: "país de nascimento", en: "country of birth"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    group: birthplace
+    required: true
+  - name: nationalities
+    label: {de: "Staatsangehörigkeiten", pt: "nacionalidades", en: "nationalities"}
+    type: list
+    format: "Staatsnamen auf Deutsch"
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: monthly_net_income
+    label: {de: "monatliches Nettoeinkommen in Euro", pt: "renda líquida mensal em euros", en: "monthly net income in euros"}
+    type: number
+    required: true
+  - name: has_tax_id
+    label: {de: "deutsche Steuer-ID vorhanden", pt: "já tem número fiscal alemão (Steuer-ID)", en: "has a German tax ID (Steuer-ID)"}
+    type: bool
+    required: true
+  - name: tax_id
+    label: {de: "steuerliche Identifikationsnummer", pt: "número de identificação fiscal (Steuer-ID)", en: "tax identification number (Steuer-ID)"}
+    type: id
+    format: "11 Ziffern ohne Leerzeichen"
+    required_if: {field: has_tax_id, in: [true]}
+  - name: us_tax_liable
+    label: {de: "in den USA steuerpflichtig", pt: "paga impostos nos EUA", en: "liable to tax in the USA"}
+    type: bool
+    required: true
+  - name: us_tin
+    label: {de: "US-Steuernummer (TIN)", pt: "número fiscal dos EUA (TIN)", en: "US taxpayer identification number (TIN)"}
+    type: id
+    required_if: {field: us_tax_liable, in: [true]}

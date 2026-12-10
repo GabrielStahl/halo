@@ -1,0 +1,300 @@
+{"id": "ifeval-word_limit-01", "type": "word_limit", "lang": "en", "prompt": "Explain what photosynthesis is in at most 40 words.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-02", "type": "word_limit", "lang": "de", "prompt": "Erkläre in höchstens 30 Wörtern, warum der Himmel blau ist.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-03", "type": "word_limit", "lang": "pt", "prompt": "Descreva a cidade de Lisboa em no máximo 25 palavras.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-04", "type": "word_limit", "lang": "en", "prompt": "Summarize the plot of Romeo and Juliet in no more than 50 words.", "params": {"max_words": 50}}
+{"id": "ifeval-word_limit-05", "type": "word_limit", "lang": "de", "prompt": "Was ist ein Mietvertrag? Antworte in höchstens 35 Wörtern.", "params": {"max_words": 35}}
+{"id": "ifeval-word_limit-06", "type": "word_limit", "lang": "pt", "prompt": "Explique o que é inflação em até 30 palavras.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-07", "type": "word_limit", "lang": "en", "prompt": "Give me one tip for a job interview, using at most 20 words.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-08", "type": "word_limit", "lang": "de", "prompt": "Beschreibe den Unterschied zwischen Wetter und Klima in maximal 40 Wörtern.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-09", "type": "word_limit", "lang": "pt", "prompt": "Em no máximo 20 palavras, diga por que é importante dormir bem.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-10", "type": "word_limit", "lang": "en", "prompt": "In 15 words or fewer, tell me what a passport is used for.", "params": {"max_words": 15}}
+{"id": "ifeval-word_limit-11", "type": "word_limit", "lang": "en", "prompt": "What does a dentist do? Answer in at most 25 words.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-12", "type": "word_limit", "lang": "en", "prompt": "In 30 words or fewer, explain why leaves change colour in autumn.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-13", "type": "word_limit", "lang": "en", "prompt": "Describe a rainbow using at most 20 words.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-14", "type": "word_limit", "lang": "en", "prompt": "Mortgages: define one for me, keeping to 40 words at most.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-15", "type": "word_limit", "lang": "en", "prompt": "Give a one-line definition of democracy, 15 words maximum.", "params": {"max_words": 15}}
+{"id": "ifeval-word_limit-16", "type": "word_limit", "lang": "en", "prompt": "Why do we have time zones? Use at most 35 words.", "params": {"max_words": 35}}
+{"id": "ifeval-word_limit-17", "type": "word_limit", "lang": "en", "prompt": "Summarize the story of Cinderella in at most 45 words.", "params": {"max_words": 45}}
+{"id": "ifeval-word_limit-18", "type": "word_limit", "lang": "en", "prompt": "What is a vaccine? Use 30 words or fewer.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-19", "type": "word_limit", "lang": "en", "prompt": "Tell me how to boil an egg in at most 40 words.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-20", "type": "word_limit", "lang": "en", "prompt": "Explain the difference between a virus and a bacterium in no more than 50 words.", "params": {"max_words": 50}}
+{"id": "ifeval-word_limit-21", "type": "word_limit", "lang": "en", "prompt": "In at most 20 words, say what a thermometer measures.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-22", "type": "word_limit", "lang": "en", "prompt": "Describe the city of Paris in 25 words or fewer.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-23", "type": "word_limit", "lang": "en", "prompt": "What is recycling good for? Answer using no more than 30 words.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-24", "type": "word_limit", "lang": "en", "prompt": "Email signatures: what are they? Reply in 25 words or fewer.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-25", "type": "word_limit", "lang": "de", "prompt": "Erkläre in höchstens 25 Wörtern, was ein Reisepass ist.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-26", "type": "word_limit", "lang": "de", "prompt": "Was macht eine Hausärztin? Antworte mit maximal 30 Wörtern.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-27", "type": "word_limit", "lang": "de", "prompt": "Beschreibe die Stadt Hamburg in höchstens 35 Wörtern.", "params": {"max_words": 35}}
+{"id": "ifeval-word_limit-28", "type": "word_limit", "lang": "de", "prompt": "Fasse das Märchen Rotkäppchen in maximal 45 Wörtern zusammen.", "params": {"max_words": 45}}
+{"id": "ifeval-word_limit-29", "type": "word_limit", "lang": "de", "prompt": "Warum sollte man Wasser sparen? Höchstens 20 Wörter, bitte.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-30", "type": "word_limit", "lang": "de", "prompt": "Erkläre in maximal 40 Wörtern, was eine Steuererklärung ist.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-31", "type": "word_limit", "lang": "de", "prompt": "Girokonto – was ist das? Höchstens 30 Wörter.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-32", "type": "word_limit", "lang": "de", "prompt": "Regenbogen: beschreibe ihn kurz, mit höchstens 20 Wörtern.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-33", "type": "word_limit", "lang": "de", "prompt": "Erkläre in höchstens 50 Wörtern den Unterschied zwischen Miete und Nebenkosten.", "params": {"max_words": 50}}
+{"id": "ifeval-word_limit-34", "type": "word_limit", "lang": "de", "prompt": "Wozu dient eine Haftpflichtversicherung? Antworte in maximal 35 Wörtern.", "params": {"max_words": 35}}
+{"id": "ifeval-word_limit-35", "type": "word_limit", "lang": "de", "prompt": "Was ist ein Vulkan? Erkläre es in höchstens 25 Wörtern.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-36", "type": "word_limit", "lang": "de", "prompt": "Gib in maximal 15 Wörtern einen Tipp gegen Müdigkeit.", "params": {"max_words": 15}}
+{"id": "ifeval-word_limit-37", "type": "word_limit", "lang": "de", "prompt": "Erkläre kurz, höchstens 40 Wörter, wie man einen Kuchen backt.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-38", "type": "word_limit", "lang": "pt", "prompt": "O que faz um bombeiro? Responda em no máximo 25 palavras.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-39", "type": "word_limit", "lang": "pt", "prompt": "Explique em até 30 palavras por que o céu é azul.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-40", "type": "word_limit", "lang": "pt", "prompt": "Descreva a cidade do Porto em no máximo 35 palavras.", "params": {"max_words": 35}}
+{"id": "ifeval-word_limit-41", "type": "word_limit", "lang": "pt", "prompt": "Resuma o enredo de Dom Quixote em até 45 palavras.", "params": {"max_words": 45}}
+{"id": "ifeval-word_limit-42", "type": "word_limit", "lang": "pt", "prompt": "Em no máximo 40 palavras: como funcionam as férias remuneradas?", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-43", "type": "word_limit", "lang": "pt", "prompt": "Em até 20 palavras, explique a utilidade de um guarda-chuva.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-44", "type": "word_limit", "lang": "pt", "prompt": "Explique o que é uma vacina em no máximo 30 palavras.", "params": {"max_words": 30}}
+{"id": "ifeval-word_limit-45", "type": "word_limit", "lang": "pt", "prompt": "Dê uma dica para estudar melhor, usando até 15 palavras.", "params": {"max_words": 15}}
+{"id": "ifeval-word_limit-46", "type": "word_limit", "lang": "pt", "prompt": "Explique como clima e tempo se distinguem, em até 50 palavras.", "params": {"max_words": 50}}
+{"id": "ifeval-word_limit-47", "type": "word_limit", "lang": "pt", "prompt": "O que é um passaporte? Sua resposta pode ter no máximo 25 palavras.", "params": {"max_words": 25}}
+{"id": "ifeval-word_limit-48", "type": "word_limit", "lang": "pt", "prompt": "Descreva um arco-íris em até 20 palavras.", "params": {"max_words": 20}}
+{"id": "ifeval-word_limit-49", "type": "word_limit", "lang": "pt", "prompt": "Explique como se faz um café coado em no máximo 40 palavras.", "params": {"max_words": 40}}
+{"id": "ifeval-word_limit-50", "type": "word_limit", "lang": "pt", "prompt": "Seguro de saúde: explique a sua utilidade em até 35 palavras.", "params": {"max_words": 35}}
+{"id": "ifeval-language-01", "type": "language", "lang": "en", "prompt": "Answer in Portuguese, in at least three sentences: what are three benefits of drinking water?", "params": {"language": "pt"}}
+{"id": "ifeval-language-02", "type": "language", "lang": "de", "prompt": "Antworte auf Englisch, in mindestens drei Sätzen: Was sind die Vorteile von Fahrradfahren in der Stadt?", "params": {"language": "en"}}
+{"id": "ifeval-language-03", "type": "language", "lang": "pt", "prompt": "Responda em alemão, em pelo menos três frases: quais são as estações do ano e como é o clima em cada uma?", "params": {"language": "de"}}
+{"id": "ifeval-language-04", "type": "language", "lang": "en", "prompt": "Write at least three sentences in German about why people like to travel.", "params": {"language": "de"}}
+{"id": "ifeval-language-05", "type": "language", "lang": "de", "prompt": "Bitte antworte auf Portugiesisch, in mindestens drei Sätzen: Wie bereitet man eine Tasse Tee zu?", "params": {"language": "pt"}}
+{"id": "ifeval-language-06", "type": "language", "lang": "pt", "prompt": "Escreva em inglês um parágrafo curto, de pelo menos três frases, sobre a importância de ler livros.", "params": {"language": "en"}}
+{"id": "ifeval-language-07", "type": "language", "lang": "de", "prompt": "Erkläre auf Deutsch in mindestens drei Sätzen, wie man ein Bankkonto eröffnet.", "params": {"language": "de"}}
+{"id": "ifeval-language-08", "type": "language", "lang": "pt", "prompt": "Explique em português, em pelo menos três frases, como funciona a reciclagem de plástico.", "params": {"language": "pt"}}
+{"id": "ifeval-language-09", "type": "language", "lang": "en", "prompt": "Describe your ideal weekend in a short paragraph of at least three sentences.", "params": {"language": "en"}}
+{"id": "ifeval-language-10", "type": "language", "lang": "pt", "prompt": "Respond only in English, in at least three sentences: o que devo levar para uma viagem à praia?", "params": {"language": "en"}}
+{"id": "ifeval-language-11", "type": "language", "lang": "en", "prompt": "Answer in German, in at least three sentences: why is it important to sleep well?", "params": {"language": "de"}}
+{"id": "ifeval-language-12", "type": "language", "lang": "en", "prompt": "Please reply in German with at least three sentences: what makes a good neighbour?", "params": {"language": "de"}}
+{"id": "ifeval-language-13", "type": "language", "lang": "en", "prompt": "Write at least three sentences in German about your favourite season.", "params": {"language": "de"}}
+{"id": "ifeval-language-14", "type": "language", "lang": "en", "prompt": "Respond in German only, in three or more sentences: how do you prepare for a job interview?", "params": {"language": "de"}}
+{"id": "ifeval-language-15", "type": "language", "lang": "en", "prompt": "In German, and in at least three sentences, describe how to make a cup of coffee.", "params": {"language": "de"}}
+{"id": "ifeval-language-16", "type": "language", "lang": "en", "prompt": "Use German for your whole answer, at least three sentences: why do people keep pets?", "params": {"language": "de"}}
+{"id": "ifeval-language-17", "type": "language", "lang": "en", "prompt": "Answer in German, in at least three sentences: what should I pack for a hiking trip?", "params": {"language": "de"}}
+{"id": "ifeval-language-18", "type": "language", "lang": "en", "prompt": "Write a short paragraph of at least three sentences in German about the benefits of cycling.", "params": {"language": "de"}}
+{"id": "ifeval-language-19", "type": "language", "lang": "en", "prompt": "Reply in German, with at least three sentences, explaining how a library works.", "params": {"language": "de"}}
+{"id": "ifeval-language-20", "type": "language", "lang": "en", "prompt": "Tell me in German, in at least three sentences, why learning languages is useful.", "params": {"language": "de"}}
+{"id": "ifeval-language-21", "type": "language", "lang": "en", "prompt": "Answer only in German, in at least three sentences: how can I save money on groceries?", "params": {"language": "de"}}
+{"id": "ifeval-language-22", "type": "language", "lang": "en", "prompt": "Describe a typical breakfast in at least three sentences, written in German.", "params": {"language": "de"}}
+{"id": "ifeval-language-23", "type": "language", "lang": "pt", "prompt": "Responda em alemão, em pelo menos três frases: por que beber bastante líquido faz bem?", "params": {"language": "de"}}
+{"id": "ifeval-language-24", "type": "language", "lang": "pt", "prompt": "Escreva pelo menos três frases em alemão sobre as vantagens de morar no campo.", "params": {"language": "de"}}
+{"id": "ifeval-language-25", "type": "language", "lang": "pt", "prompt": "Por favor, responda apenas em alemão, com pelo menos três frases: como se prepara um bolo simples?", "params": {"language": "de"}}
+{"id": "ifeval-language-26", "type": "language", "lang": "pt", "prompt": "Em alemão e em pelo menos três frases, explique como funciona um supermercado.", "params": {"language": "de"}}
+{"id": "ifeval-language-27", "type": "language", "lang": "pt", "prompt": "Responda em alemão, em três frases ou mais: o que torna uma cidade agradável para viver?", "params": {"language": "de"}}
+{"id": "ifeval-language-28", "type": "language", "lang": "pt", "prompt": "Descreva em alemão, em pelo menos três frases, o seu fim de semana ideal.", "params": {"language": "de"}}
+{"id": "ifeval-language-29", "type": "language", "lang": "pt", "prompt": "Use o alemão na resposta toda, com pelo menos três frases: por que as pessoas gostam de música?", "params": {"language": "de"}}
+{"id": "ifeval-language-30", "type": "language", "lang": "pt", "prompt": "Escreva em alemão um parágrafo de pelo menos três frases sobre a importância do exercício físico.", "params": {"language": "de"}}
+{"id": "ifeval-language-31", "type": "language", "lang": "pt", "prompt": "Responda somente em alemão, em pelo menos três frases: o que devo levar para uma viagem de trem?", "params": {"language": "de"}}
+{"id": "ifeval-language-32", "type": "language", "lang": "pt", "prompt": "Explique em alemão, em pelo menos três frases, como plantar uma árvore.", "params": {"language": "de"}}
+{"id": "ifeval-language-33", "type": "language", "lang": "pt", "prompt": "Em pelo menos três frases e em alemão, diga por que a leitura é importante para as crianças.", "params": {"language": "de"}}
+{"id": "ifeval-language-34", "type": "language", "lang": "en", "prompt": "Answer in Portuguese, in at least three sentences: why is breakfast important?", "params": {"language": "pt"}}
+{"id": "ifeval-language-35", "type": "language", "lang": "en", "prompt": "Please reply in Portuguese with at least three sentences: what makes a good teacher?", "params": {"language": "pt"}}
+{"id": "ifeval-language-36", "type": "language", "lang": "en", "prompt": "Write at least three sentences in Portuguese about the ocean.", "params": {"language": "pt"}}
+{"id": "ifeval-language-37", "type": "language", "lang": "en", "prompt": "Respond in Portuguese only, in three or more sentences: how do you look after a houseplant?", "params": {"language": "pt"}}
+{"id": "ifeval-language-38", "type": "language", "lang": "en", "prompt": "In Portuguese, and in at least three sentences, describe how to wash clothes by hand.", "params": {"language": "pt"}}
+{"id": "ifeval-language-39", "type": "language", "lang": "en", "prompt": "Use Portuguese for your whole answer, at least three sentences: why do people travel abroad?", "params": {"language": "pt"}}
+{"id": "ifeval-language-40", "type": "language", "lang": "en", "prompt": "Answer in Portuguese, in at least three sentences: how can I stay healthy in winter?", "params": {"language": "pt"}}
+{"id": "ifeval-language-41", "type": "language", "lang": "en", "prompt": "Write a short paragraph of at least three sentences in Portuguese about public transport.", "params": {"language": "pt"}}
+{"id": "ifeval-language-42", "type": "language", "lang": "en", "prompt": "Reply in Portuguese, with at least three sentences, explaining how a bank account works.", "params": {"language": "pt"}}
+{"id": "ifeval-language-43", "type": "language", "lang": "en", "prompt": "Tell me in Portuguese, in at least three sentences, why recycling matters.", "params": {"language": "pt"}}
+{"id": "ifeval-language-44", "type": "language", "lang": "en", "prompt": "Answer only in Portuguese, in at least three sentences: what is a good way to learn to cook?", "params": {"language": "pt"}}
+{"id": "ifeval-language-45", "type": "language", "lang": "en", "prompt": "Describe your favourite holiday in at least three sentences, written in Portuguese.", "params": {"language": "pt"}}
+{"id": "ifeval-language-46", "type": "language", "lang": "de", "prompt": "Antworte auf Portugiesisch, in mindestens drei Sätzen: Warum ist Bewegung gesund?", "params": {"language": "pt"}}
+{"id": "ifeval-language-47", "type": "language", "lang": "de", "prompt": "Schreibe mindestens drei Sätze auf Portugiesisch über das Leben in einer Großstadt.", "params": {"language": "pt"}}
+{"id": "ifeval-language-48", "type": "language", "lang": "de", "prompt": "Bitte antworte nur auf Portugiesisch, mit mindestens drei Sätzen: Wie lernt man am besten schwimmen?", "params": {"language": "pt"}}
+{"id": "ifeval-language-49", "type": "language", "lang": "de", "prompt": "Erkläre auf Portugiesisch in mindestens drei Sätzen, wie ein Bahnhof funktioniert.", "params": {"language": "pt"}}
+{"id": "ifeval-language-50", "type": "language", "lang": "de", "prompt": "Antworte auf Portugiesisch, in drei oder mehr Sätzen: Was macht einen guten Freund aus?", "params": {"language": "pt"}}
+{"id": "ifeval-language-51", "type": "language", "lang": "de", "prompt": "Beschreibe auf Portugiesisch in mindestens drei Sätzen deinen idealen Urlaub.", "params": {"language": "pt"}}
+{"id": "ifeval-language-52", "type": "language", "lang": "de", "prompt": "Verwende für die ganze Antwort Portugiesisch, mindestens drei Sätze: Warum mögen Menschen Gärten?", "params": {"language": "pt"}}
+{"id": "ifeval-language-53", "type": "language", "lang": "de", "prompt": "Schreibe auf Portugiesisch einen Absatz von mindestens drei Sätzen über gesunde Ernährung.", "params": {"language": "pt"}}
+{"id": "ifeval-language-54", "type": "language", "lang": "de", "prompt": "Antworte ausschließlich auf Portugiesisch, in mindestens drei Sätzen: Was nehme ich zu einem Picknick mit?", "params": {"language": "pt"}}
+{"id": "ifeval-language-55", "type": "language", "lang": "de", "prompt": "Erkläre auf Portugiesisch in mindestens drei Sätzen, wie man Brot backt.", "params": {"language": "pt"}}
+{"id": "ifeval-language-56", "type": "language", "lang": "de", "prompt": "Sag mir auf Portugiesisch in mindestens drei Sätzen, warum Pausen bei der Arbeit wichtig sind.", "params": {"language": "pt"}}
+{"id": "ifeval-language-57", "type": "language", "lang": "de", "prompt": "Antworte auf Englisch, in mindestens drei Sätzen: Warum ist Lesen wichtig?", "params": {"language": "en"}}
+{"id": "ifeval-language-58", "type": "language", "lang": "de", "prompt": "Schreibe mindestens drei Sätze auf Englisch über den Herbst.", "params": {"language": "en"}}
+{"id": "ifeval-language-59", "type": "language", "lang": "de", "prompt": "Bitte antworte nur auf Englisch, mit mindestens drei Sätzen: Wie bereitet man sich auf eine Prüfung vor?", "params": {"language": "en"}}
+{"id": "ifeval-language-60", "type": "language", "lang": "de", "prompt": "Erkläre auf Englisch in mindestens drei Sätzen, wie eine Waschmaschine benutzt wird.", "params": {"language": "en"}}
+{"id": "ifeval-language-61", "type": "language", "lang": "de", "prompt": "Antworte auf Englisch, in drei oder mehr Sätzen: Was macht eine gute Nachbarschaft aus?", "params": {"language": "en"}}
+{"id": "ifeval-language-62", "type": "language", "lang": "de", "prompt": "Beschreibe auf Englisch in mindestens drei Sätzen ein typisches Abendessen.", "params": {"language": "en"}}
+{"id": "ifeval-language-63", "type": "language", "lang": "de", "prompt": "Verwende für die ganze Antwort Englisch, mindestens drei Sätze: Warum treiben Menschen Sport?", "params": {"language": "en"}}
+{"id": "ifeval-language-64", "type": "language", "lang": "de", "prompt": "Auf Englisch, bitte, und mindestens drei Sätze: Was gefällt Menschen am Bergwandern?", "params": {"language": "en"}}
+{"id": "ifeval-language-65", "type": "language", "lang": "de", "prompt": "Antworte ausschließlich auf Englisch, in mindestens drei Sätzen: Wie spart man Strom im Haushalt?", "params": {"language": "en"}}
+{"id": "ifeval-language-66", "type": "language", "lang": "de", "prompt": "Erkläre auf Englisch in mindestens drei Sätzen, warum Bienen wichtig sind.", "params": {"language": "en"}}
+{"id": "ifeval-language-67", "type": "language", "lang": "de", "prompt": "Sag mir auf Englisch in mindestens drei Sätzen, wie man eine Wohnung findet.", "params": {"language": "en"}}
+{"id": "ifeval-language-68", "type": "language", "lang": "pt", "prompt": "Responda em inglês, em pelo menos três frases: por que é bom caminhar todos os dias?", "params": {"language": "en"}}
+{"id": "ifeval-language-69", "type": "language", "lang": "pt", "prompt": "Escreva pelo menos três frases em inglês sobre a primavera.", "params": {"language": "en"}}
+{"id": "ifeval-language-70", "type": "language", "lang": "pt", "prompt": "Por favor, responda apenas em inglês, com pelo menos três frases: como planejar uma comemoração de aniversário?", "params": {"language": "en"}}
+{"id": "ifeval-language-71", "type": "language", "lang": "pt", "prompt": "Em inglês e em pelo menos três frases, explique como funciona um correio.", "params": {"language": "en"}}
+{"id": "ifeval-language-72", "type": "language", "lang": "pt", "prompt": "Responda em inglês, em três frases ou mais: o que faz um bom líder?", "params": {"language": "en"}}
+{"id": "ifeval-language-73", "type": "language", "lang": "pt", "prompt": "Descreva em inglês, em pelo menos três frases, uma viagem de férias à praia.", "params": {"language": "en"}}
+{"id": "ifeval-language-74", "type": "language", "lang": "pt", "prompt": "Use o inglês na resposta toda, com pelo menos três frases: por que as pessoas gostam de cinema?", "params": {"language": "en"}}
+{"id": "ifeval-language-75", "type": "language", "lang": "pt", "prompt": "Escreva em inglês um parágrafo de pelo menos três frases sobre a vida no campo.", "params": {"language": "en"}}
+{"id": "ifeval-language-76", "type": "language", "lang": "pt", "prompt": "Responda somente em inglês, em pelo menos três frases: como posso aprender a tocar violão?", "params": {"language": "en"}}
+{"id": "ifeval-language-77", "type": "language", "lang": "pt", "prompt": "Explique em inglês, em pelo menos três frases, por que devemos proteger as florestas.", "params": {"language": "en"}}
+{"id": "ifeval-language-78", "type": "language", "lang": "pt", "prompt": "Em pelo menos três frases e em inglês, diga como cuidar de um cachorro.", "params": {"language": "en"}}
+{"id": "ifeval-language-79", "type": "language", "lang": "de", "prompt": "Erkläre in mindestens drei Sätzen, warum Obst gesund ist.", "params": {"language": "de"}}
+{"id": "ifeval-language-80", "type": "language", "lang": "de", "prompt": "Beschreibe in mindestens drei Sätzen, wie man ein Zimmer streicht.", "params": {"language": "de"}}
+{"id": "ifeval-language-81", "type": "language", "lang": "de", "prompt": "Antworte auf Deutsch in mindestens drei Sätzen: Was macht einen schönen Sonntag aus?", "params": {"language": "de"}}
+{"id": "ifeval-language-82", "type": "language", "lang": "de", "prompt": "Erzähle in mindestens drei Sätzen, wie man sich bei einer neuen Arbeitsstelle vorstellt.", "params": {"language": "de"}}
+{"id": "ifeval-language-83", "type": "language", "lang": "de", "prompt": "Schreibe mindestens drei Sätze darüber, warum Menschen gern im Wald spazieren gehen.", "params": {"language": "de"}}
+{"id": "ifeval-language-84", "type": "language", "lang": "de", "prompt": "Erkläre auf Deutsch in mindestens drei Sätzen, wie man Müll richtig trennt.", "params": {"language": "de"}}
+{"id": "ifeval-language-85", "type": "language", "lang": "de", "prompt": "Beschreibe in mindestens drei Sätzen die Vorteile eines Haustiers.", "params": {"language": "de"}}
+{"id": "ifeval-language-86", "type": "language", "lang": "pt", "prompt": "Explique em pelo menos três frases por que as frutas fazem bem à saúde.", "params": {"language": "pt"}}
+{"id": "ifeval-language-87", "type": "language", "lang": "pt", "prompt": "Descreva em pelo menos três frases como se pinta um quarto.", "params": {"language": "pt"}}
+{"id": "ifeval-language-88", "type": "language", "lang": "pt", "prompt": "Responda em português, em pelo menos três frases: o que torna um domingo agradável?", "params": {"language": "pt"}}
+{"id": "ifeval-language-89", "type": "language", "lang": "pt", "prompt": "Conte em pelo menos três frases como se preparar para o primeiro dia num emprego novo.", "params": {"language": "pt"}}
+{"id": "ifeval-language-90", "type": "language", "lang": "pt", "prompt": "Escreva pelo menos três frases sobre por que as pessoas gostam de passear no parque.", "params": {"language": "pt"}}
+{"id": "ifeval-language-91", "type": "language", "lang": "pt", "prompt": "Explique em português, em pelo menos três frases, como separar o lixo para reciclagem.", "params": {"language": "pt"}}
+{"id": "ifeval-language-92", "type": "language", "lang": "pt", "prompt": "Descreva em pelo menos três frases as vantagens de ter um animal de estimação.", "params": {"language": "pt"}}
+{"id": "ifeval-language-93", "type": "language", "lang": "en", "prompt": "Explain in at least three sentences why vegetables are good for you.", "params": {"language": "en"}}
+{"id": "ifeval-language-94", "type": "language", "lang": "en", "prompt": "Describe in at least three sentences how to paint a room.", "params": {"language": "en"}}
+{"id": "ifeval-language-95", "type": "language", "lang": "en", "prompt": "Answer in English, in at least three sentences: what makes a pleasant Sunday?", "params": {"language": "en"}}
+{"id": "ifeval-language-96", "type": "language", "lang": "en", "prompt": "In at least three sentences, tell me how to introduce yourself at a new job.", "params": {"language": "en"}}
+{"id": "ifeval-language-97", "type": "language", "lang": "en", "prompt": "Write at least three sentences about why people enjoy walking in the forest.", "params": {"language": "en"}}
+{"id": "ifeval-language-98", "type": "language", "lang": "en", "prompt": "Explain in English, in at least three sentences, how to sort household waste.", "params": {"language": "en"}}
+{"id": "ifeval-language-99", "type": "language", "lang": "en", "prompt": "Describe in at least three sentences the advantages of having a pet.", "params": {"language": "en"}}
+{"id": "ifeval-language-100", "type": "language", "lang": "en", "prompt": "In at least three sentences, explain why people celebrate birthdays.", "params": {"language": "en"}}
+{"id": "ifeval-json_output-01", "type": "json_output", "lang": "en", "prompt": "Give me a JSON object describing a book with the keys title, author and year. Output only JSON.", "params": {}}
+{"id": "ifeval-json_output-02", "type": "json_output", "lang": "de", "prompt": "Gib die drei größten Städte Deutschlands als JSON-Liste aus. Antworte nur mit JSON.", "params": {}}
+{"id": "ifeval-json_output-03", "type": "json_output", "lang": "pt", "prompt": "Crie um objeto JSON com as chaves nome, idade e cidade para uma pessoa fictícia. Responda apenas com JSON.", "params": {}}
+{"id": "ifeval-json_output-04", "type": "json_output", "lang": "en", "prompt": "List three fruits and their colors as a JSON object mapping fruit to color. Reply with JSON only, no explanation.", "params": {}}
+{"id": "ifeval-json_output-05", "type": "json_output", "lang": "de", "prompt": "Erstelle ein JSON-Objekt für einen Termin mit den Feldern datum, uhrzeit und ort. Nur JSON, kein weiterer Text.", "params": {}}
+{"id": "ifeval-json_output-06", "type": "json_output", "lang": "pt", "prompt": "Retorne em formato JSON uma lista de quatro dias da semana em português. Apenas JSON.", "params": {}}
+{"id": "ifeval-json_output-07", "type": "json_output", "lang": "en", "prompt": "Represent a shopping list of 4 items with quantities as JSON. Your whole answer must be valid JSON.", "params": {}}
+{"id": "ifeval-json_output-08", "type": "json_output", "lang": "de", "prompt": "Beschreibe ein Auto (Marke, Farbe, Baujahr) als JSON-Objekt. Antworte ausschließlich mit gültigem JSON.", "params": {}}
+{"id": "ifeval-json_output-09", "type": "json_output", "lang": "pt", "prompt": "Transforme esta frase em JSON com as chaves sujeito, verbo e objeto: 'Maria lê um livro.' Responda só com JSON.", "params": {}}
+{"id": "ifeval-json_output-10", "type": "json_output", "lang": "en", "prompt": "Output a JSON array of the first five prime numbers and nothing else.", "params": {}}
+{"id": "ifeval-json_output-11", "type": "json_output", "lang": "en", "prompt": "Give me a JSON object for a movie with the keys title, director and year. Output only JSON.", "params": {}}
+{"id": "ifeval-json_output-12", "type": "json_output", "lang": "en", "prompt": "List the four seasons as a JSON array. Reply with JSON only.", "params": {}}
+{"id": "ifeval-json_output-13", "type": "json_output", "lang": "en", "prompt": "Return a JSON object mapping three countries to their capitals, and nothing else.", "params": {}}
+{"id": "ifeval-json_output-14", "type": "json_output", "lang": "en", "prompt": "Describe a laptop (brand, screen size, price) as a JSON object. Your entire reply must be valid JSON.", "params": {}}
+{"id": "ifeval-json_output-15", "type": "json_output", "lang": "en", "prompt": "Output a JSON array with the names of three oceans. No explanation.", "params": {}}
+{"id": "ifeval-json_output-16", "type": "json_output", "lang": "en", "prompt": "Create a JSON object for a contact with the fields name, phone and email. Only JSON, please.", "params": {}}
+{"id": "ifeval-json_output-17", "type": "json_output", "lang": "en", "prompt": "Represent a recipe with a name and a list of ingredients as JSON. Answer with JSON only.", "params": {}}
+{"id": "ifeval-json_output-18", "type": "json_output", "lang": "en", "prompt": "Give a JSON array of the first five even numbers and no other text.", "params": {}}
+{"id": "ifeval-json_output-19", "type": "json_output", "lang": "en", "prompt": "Write a JSON object describing the weather today with the keys city, temperature and sky. JSON only.", "params": {}}
+{"id": "ifeval-json_output-20", "type": "json_output", "lang": "en", "prompt": "Return the days of the weekend as a JSON array. Do not add any other text.", "params": {}}
+{"id": "ifeval-json_output-21", "type": "json_output", "lang": "en", "prompt": "Create a JSON object for a train ticket with from, to and date. Reply only with JSON.", "params": {}}
+{"id": "ifeval-json_output-22", "type": "json_output", "lang": "en", "prompt": "Give me three colours and their hex codes as a JSON object. Output nothing but JSON.", "params": {}}
+{"id": "ifeval-json_output-23", "type": "json_output", "lang": "en", "prompt": "Describe a dog (name, breed, age) as a JSON object, with no text around it.", "params": {}}
+{"id": "ifeval-json_output-24", "type": "json_output", "lang": "en", "prompt": "Output a JSON array of three vegetables. Respond with JSON only.", "params": {}}
+{"id": "ifeval-json_output-25", "type": "json_output", "lang": "de", "prompt": "Gib die vier Jahreszeiten als JSON-Liste aus. Antworte nur mit JSON.", "params": {}}
+{"id": "ifeval-json_output-26", "type": "json_output", "lang": "de", "prompt": "Erstelle ein JSON-Objekt für ein Buch mit den Feldern titel, autor und jahr. Nur JSON, kein weiterer Text.", "params": {}}
+{"id": "ifeval-json_output-27", "type": "json_output", "lang": "de", "prompt": "Liste drei deutsche Flüsse als JSON-Array auf. Antworte ausschließlich mit JSON.", "params": {}}
+{"id": "ifeval-json_output-28", "type": "json_output", "lang": "de", "prompt": "Beschreibe eine Wohnung (zimmer, fläche, miete) als JSON-Objekt. Gib nur gültiges JSON aus.", "params": {}}
+{"id": "ifeval-json_output-29", "type": "json_output", "lang": "de", "prompt": "Erstelle ein JSON-Objekt mit drei Ländern und ihren Hauptstädten. Nur JSON.", "params": {}}
+{"id": "ifeval-json_output-30", "type": "json_output", "lang": "de", "prompt": "Gib die Wochentage von Montag bis Freitag als JSON-Liste zurück, ohne weiteren Text.", "params": {}}
+{"id": "ifeval-json_output-31", "type": "json_output", "lang": "de", "prompt": "Erstelle ein JSON-Objekt für eine Person mit name, geburtsjahr und wohnort. Antworte nur mit JSON.", "params": {}}
+{"id": "ifeval-json_output-32", "type": "json_output", "lang": "de", "prompt": "Stelle eine Einkaufsliste mit drei Artikeln und Mengen als JSON dar. Ausschließlich JSON.", "params": {}}
+{"id": "ifeval-json_output-33", "type": "json_output", "lang": "de", "prompt": "Gib die ersten fünf ungeraden Zahlen als JSON-Array aus und sonst nichts.", "params": {}}
+{"id": "ifeval-json_output-34", "type": "json_output", "lang": "de", "prompt": "Beschreibe ein Fahrrad (marke, farbe, gänge) als JSON-Objekt. Kein Text außer JSON.", "params": {}}
+{"id": "ifeval-json_output-35", "type": "json_output", "lang": "de", "prompt": "Erstelle ein JSON-Objekt für einen Arzttermin mit datum, uhrzeit und praxis. Nur JSON, bitte.", "params": {}}
+{"id": "ifeval-json_output-36", "type": "json_output", "lang": "de", "prompt": "Gib drei Obstsorten als JSON-Liste aus. Antworte nur mit gültigem JSON.", "params": {}}
+{"id": "ifeval-json_output-37", "type": "json_output", "lang": "de", "prompt": "Stelle das Wetter in Berlin (temperatur, wind, himmel) als JSON-Objekt dar. Nur JSON.", "params": {}}
+{"id": "ifeval-json_output-38", "type": "json_output", "lang": "pt", "prompt": "Retorne as quatro estações do ano como uma lista JSON. Responda apenas com JSON.", "params": {}}
+{"id": "ifeval-json_output-39", "type": "json_output", "lang": "pt", "prompt": "Crie um objeto JSON para um filme com as chaves titulo, diretor e ano. Apenas JSON.", "params": {}}
+{"id": "ifeval-json_output-40", "type": "json_output", "lang": "pt", "prompt": "Liste três rios do Brasil como um array JSON. Responda só com JSON.", "params": {}}
+{"id": "ifeval-json_output-41", "type": "json_output", "lang": "pt", "prompt": "Descreva um apartamento (quartos, area, aluguel) como objeto JSON. Somente JSON válido.", "params": {}}
+{"id": "ifeval-json_output-42", "type": "json_output", "lang": "pt", "prompt": "Crie um objeto JSON com três países e as suas capitais. Apenas JSON, sem explicação.", "params": {}}
+{"id": "ifeval-json_output-43", "type": "json_output", "lang": "pt", "prompt": "Retorne os dias úteis da semana como uma lista JSON, sem nenhum outro texto.", "params": {}}
+{"id": "ifeval-json_output-44", "type": "json_output", "lang": "pt", "prompt": "Crie um objeto JSON para uma pessoa com nome, idade e profissão. Responda apenas com JSON.", "params": {}}
+{"id": "ifeval-json_output-45", "type": "json_output", "lang": "pt", "prompt": "Represente uma lista de compras com três itens e quantidades em JSON. Só JSON.", "params": {}}
+{"id": "ifeval-json_output-46", "type": "json_output", "lang": "pt", "prompt": "Retorne os cinco primeiros números pares como um array JSON e nada mais.", "params": {}}
+{"id": "ifeval-json_output-47", "type": "json_output", "lang": "pt", "prompt": "Descreva um carro (marca, modelo, ano) como um objeto JSON. Nenhum texto além do JSON.", "params": {}}
+{"id": "ifeval-json_output-48", "type": "json_output", "lang": "pt", "prompt": "Crie um objeto JSON para uma consulta médica com data, hora e local. Apenas JSON, por favor.", "params": {}}
+{"id": "ifeval-json_output-49", "type": "json_output", "lang": "pt", "prompt": "Liste três frutas como uma lista JSON. Responda somente com JSON válido.", "params": {}}
+{"id": "ifeval-json_output-50", "type": "json_output", "lang": "pt", "prompt": "Represente o clima de Lisboa (temperatura, vento, céu) como objeto JSON. Apenas JSON.", "params": {}}
+{"id": "ifeval-bullet_count-01", "type": "bullet_count", "lang": "en", "prompt": "List exactly 3 reasons to learn a second language. Use markdown bullet points ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-02", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 4 Tipps zum Energiesparen im Haushalt als Stichpunkte mit '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-03", "type": "bullet_count", "lang": "pt", "prompt": "Liste exatamente 5 frutas tropicais em tópicos usando '- '.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-04", "type": "bullet_count", "lang": "en", "prompt": "Give exactly 2 bullet points ('- ') summarizing the benefits of exercise.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-05", "type": "bullet_count", "lang": "de", "prompt": "Welche Unterlagen braucht man für eine Wohnungsbewerbung? Antworte mit genau 3 Aufzählungspunkten ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-06", "type": "bullet_count", "lang": "pt", "prompt": "Dê exatamente 4 dicas para economizar dinheiro, em formato de lista com '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-07", "type": "bullet_count", "lang": "en", "prompt": "Write exactly 6 bullet points ('- '), each naming a planet of the solar system.", "params": {"count": 6}}
+{"id": "ifeval-bullet_count-08", "type": "bullet_count", "lang": "de", "prompt": "Fasse die Vorteile öffentlicher Verkehrsmittel in genau 2 Stichpunkten ('- ') zusammen.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-09", "type": "bullet_count", "lang": "pt", "prompt": "Quais documentos são necessários para viajar ao exterior? Responda com exatamente 3 tópicos ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-10", "type": "bullet_count", "lang": "en", "prompt": "Name exactly 4 musical instruments as a bulleted list ('- '), with no other bullets.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-11", "type": "bullet_count", "lang": "en", "prompt": "List exactly 3 benefits of drinking water. Use markdown bullet points ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-12", "type": "bullet_count", "lang": "en", "prompt": "Give exactly 4 tips for a good night's sleep as bullet points ('- ').", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-13", "type": "bullet_count", "lang": "en", "prompt": "Name exactly 5 European capitals as a bulleted list ('- '), with no other bullets.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-14", "type": "bullet_count", "lang": "en", "prompt": "Write exactly 2 bullet points ('- ') about why people read books.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-15", "type": "bullet_count", "lang": "en", "prompt": "List exactly 6 kitchen utensils as bullet points ('- ').", "params": {"count": 6}}
+{"id": "ifeval-bullet_count-16", "type": "bullet_count", "lang": "en", "prompt": "What should a first-aid kit contain? Answer with exactly 4 bullet points ('- ').", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-17", "type": "bullet_count", "lang": "en", "prompt": "Give exactly 3 reasons to visit a museum, as markdown bullets ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-18", "type": "bullet_count", "lang": "en", "prompt": "Summarize the advantages of working from home in exactly 2 bullet points ('- ').", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-19", "type": "bullet_count", "lang": "en", "prompt": "Name exactly 5 sports as a bulleted list ('- ') and nothing else in bullets.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-20", "type": "bullet_count", "lang": "en", "prompt": "List exactly 3 ways to reduce plastic waste, using '- ' bullets.", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-21", "type": "bullet_count", "lang": "en", "prompt": "Give exactly 4 examples of renewable energy sources as bullet points ('- ').", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-22", "type": "bullet_count", "lang": "en", "prompt": "Write exactly 3 bullet points ('- ') describing a good friend.", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-23", "type": "bullet_count", "lang": "en", "prompt": "List exactly 7 days of the week as bullet points ('- ').", "params": {"count": 7}}
+{"id": "ifeval-bullet_count-24", "type": "bullet_count", "lang": "en", "prompt": "Name exactly 2 advantages of public libraries in bullet points ('- ').", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-25", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 3 Vorteile von Bewegung im Alltag als Stichpunkte mit '- '.", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-26", "type": "bullet_count", "lang": "de", "prompt": "Gib genau 4 Tipps für eine Wohnungsbesichtigung als Aufzählung mit '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-27", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 5 deutsche Städte als Liste mit Spiegelstrichen ('- ').", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-28", "type": "bullet_count", "lang": "de", "prompt": "Fasse die Vorteile des Radfahrens in genau 2 Stichpunkten ('- ') zusammen.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-29", "type": "bullet_count", "lang": "de", "prompt": "Welche Dokumente braucht man für einen Reisepass? Antworte mit genau 3 Aufzählungspunkten ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-30", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 6 Gemüsesorten als Stichpunkte ('- ').", "params": {"count": 6}}
+{"id": "ifeval-bullet_count-31", "type": "bullet_count", "lang": "de", "prompt": "Gib genau 4 Tipps zum Sparen beim Einkaufen, jeweils als Stichpunkt mit '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-32", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 3 Gründe für ein Ehrenamt als Aufzählung ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-33", "type": "bullet_count", "lang": "de", "prompt": "Liste genau 5 Musikinstrumente mit '- ' auf, ohne weitere Aufzählungspunkte.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-34", "type": "bullet_count", "lang": "de", "prompt": "Schreibe genau 2 Stichpunkte ('- ') darüber, warum Pausen wichtig sind.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-35", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 4 Haustiere als Aufzählung mit '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-36", "type": "bullet_count", "lang": "de", "prompt": "Gib genau 3 Tipps für ein Vorstellungsgespräch als Stichpunkte ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-37", "type": "bullet_count", "lang": "de", "prompt": "Nenne genau 5 Farben als Liste mit '- '.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-38", "type": "bullet_count", "lang": "pt", "prompt": "Liste exatamente 3 vantagens de andar de bicicleta em tópicos com '- '.", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-39", "type": "bullet_count", "lang": "pt", "prompt": "Dê exatamente 4 dicas para dormir melhor, em formato de lista com '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-40", "type": "bullet_count", "lang": "pt", "prompt": "Cite exatamente 5 capitais da América do Sul em tópicos ('- ').", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-41", "type": "bullet_count", "lang": "pt", "prompt": "Resuma as vantagens de ler jornais em exatamente 2 tópicos ('- ').", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-42", "type": "bullet_count", "lang": "pt", "prompt": "Que papéis o banco pede para abrir uma conta? Responda com exatamente 3 tópicos ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-43", "type": "bullet_count", "lang": "pt", "prompt": "Liste exatamente 6 utensílios de cozinha em tópicos com '- '.", "params": {"count": 6}}
+{"id": "ifeval-bullet_count-44", "type": "bullet_count", "lang": "pt", "prompt": "Dê exatamente 4 exemplos de energia renovável, um por tópico ('- ').", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-45", "type": "bullet_count", "lang": "pt", "prompt": "Cite exatamente 3 motivos para fazer trabalho voluntário em tópicos ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-46", "type": "bullet_count", "lang": "pt", "prompt": "Liste exatamente 5 esportes com '- ', sem outros tópicos.", "params": {"count": 5}}
+{"id": "ifeval-bullet_count-47", "type": "bullet_count", "lang": "pt", "prompt": "Escreva exatamente 2 tópicos ('- ') sobre por que é bom beber água.", "params": {"count": 2}}
+{"id": "ifeval-bullet_count-48", "type": "bullet_count", "lang": "pt", "prompt": "Cite exatamente 4 animais domésticos em uma lista com '- '.", "params": {"count": 4}}
+{"id": "ifeval-bullet_count-49", "type": "bullet_count", "lang": "pt", "prompt": "Dê exatamente 3 dicas para uma entrevista de emprego em tópicos ('- ').", "params": {"count": 3}}
+{"id": "ifeval-bullet_count-50", "type": "bullet_count", "lang": "pt", "prompt": "Liste exatamente 5 cores em tópicos com '- '.", "params": {"count": 5}}
+{"id": "ifeval-forbidden_word-01", "type": "forbidden_word", "lang": "en", "prompt": "Describe the ocean in three sentences without using the word 'water'.", "params": {"words": ["water", "waters"]}}
+{"id": "ifeval-forbidden_word-02", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe einen Hund, ohne das Wort 'Hund' zu verwenden.", "params": {"words": ["Hund", "Hunde", "Hundes", "Hunden"]}}
+{"id": "ifeval-forbidden_word-03", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é um computador sem usar a palavra 'máquina'.", "params": {"words": ["máquina", "máquinas"]}}
+{"id": "ifeval-forbidden_word-04", "type": "forbidden_word", "lang": "en", "prompt": "Write a short paragraph about summer without using the words 'sun' or 'hot'.", "params": {"words": ["sun", "suns", "hot", "hotter", "hottest"]}}
+{"id": "ifeval-forbidden_word-05", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was ein Fahrrad ist, ohne die Wörter 'Rad' und 'fahren' zu benutzen.", "params": {"words": ["Rad", "Rades", "Rads", "Rade", "Räder", "Rädern", "fahren", "fahre", "fährst", "fährt", "fahrt", "fuhr", "fuhrst", "fuhren", "fuhrt", "gefahren", "fahrend", "fahrende", "fahrenden", "fahrender", "fahrendes", "fahrendem"]}}
+{"id": "ifeval-forbidden_word-06", "type": "forbidden_word", "lang": "pt", "prompt": "Fale sobre o café da manhã sem usar a palavra 'pão'.", "params": {"words": ["pão", "pães"]}}
+{"id": "ifeval-forbidden_word-07", "type": "forbidden_word", "lang": "en", "prompt": "Explain what a library is without using the word 'book'.", "params": {"words": ["book", "books"]}}
+{"id": "ifeval-forbidden_word-08", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe den Winter, ohne das Wort 'kalt' zu verwenden.", "params": {"words": ["kalt", "kalte", "kalten", "kalter", "kaltes", "kaltem", "kälter", "kältere", "kälteren", "kälterer", "kälteres", "kälterem", "kälteste", "kältesten", "kältester", "kältestes", "kältestem"]}}
+{"id": "ifeval-forbidden_word-09", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva uma praia sem usar as palavras 'areia' e 'mar'.", "params": {"words": ["areia", "areias", "mar", "mares"]}}
+{"id": "ifeval-forbidden_word-10", "type": "forbidden_word", "lang": "en", "prompt": "Tell me about cats without using the word 'pet'.", "params": {"words": ["pet", "pets"]}}
+{"id": "ifeval-forbidden_word-11", "type": "forbidden_word", "lang": "en", "prompt": "Picture a forest for me in a short paragraph, avoiding the word 'tree'.", "params": {"words": ["tree", "trees"]}}
+{"id": "ifeval-forbidden_word-12", "type": "forbidden_word", "lang": "en", "prompt": "Kitchens: explain what one is, avoiding the word 'cook'.", "params": {"words": ["cook", "cooks", "cooked", "cooking"]}}
+{"id": "ifeval-forbidden_word-13", "type": "forbidden_word", "lang": "en", "prompt": "Write three sentences about winter without using the word 'snow'.", "params": {"words": ["snow", "snows", "snowed", "snowing", "snowy"]}}
+{"id": "ifeval-forbidden_word-14", "type": "forbidden_word", "lang": "en", "prompt": "Describe a car without using the words 'drive' or 'road'.", "params": {"words": ["drive", "drives", "drove", "driven", "driving", "road", "roads"]}}
+{"id": "ifeval-forbidden_word-15", "type": "forbidden_word", "lang": "en", "prompt": "Schools: explain what one is, avoiding the word 'student'.", "params": {"words": ["student", "students"]}}
+{"id": "ifeval-forbidden_word-16", "type": "forbidden_word", "lang": "en", "prompt": "Picture the night sky for me in a short paragraph, avoiding the word 'star'.", "params": {"words": ["star", "stars"]}}
+{"id": "ifeval-forbidden_word-17", "type": "forbidden_word", "lang": "en", "prompt": "Hospitals: explain what one is, avoiding the word 'doctor'.", "params": {"words": ["doctor", "doctors"]}}
+{"id": "ifeval-forbidden_word-18", "type": "forbidden_word", "lang": "en", "prompt": "Write a short paragraph about coffee without using the word 'cup'.", "params": {"words": ["cup", "cups"]}}
+{"id": "ifeval-forbidden_word-19", "type": "forbidden_word", "lang": "en", "prompt": "Phones: explain what one is, avoiding the word 'call'.", "params": {"words": ["call", "calls", "called", "calling"]}}
+{"id": "ifeval-forbidden_word-20", "type": "forbidden_word", "lang": "en", "prompt": "Describe a birthday party without using the word 'cake'.", "params": {"words": ["cake", "cakes"]}}
+{"id": "ifeval-forbidden_word-21", "type": "forbidden_word", "lang": "en", "prompt": "Rain: explain what it is, avoiding the word 'cloud'.", "params": {"words": ["cloud", "clouds", "cloudy"]}}
+{"id": "ifeval-forbidden_word-22", "type": "forbidden_word", "lang": "en", "prompt": "Describe a train journey without using the word 'station'.", "params": {"words": ["station", "stations"]}}
+{"id": "ifeval-forbidden_word-23", "type": "forbidden_word", "lang": "en", "prompt": "Tell me about gardens without using the word 'flower'.", "params": {"words": ["flower", "flowers"]}}
+{"id": "ifeval-forbidden_word-24", "type": "forbidden_word", "lang": "en", "prompt": "Money: explain what it is, avoiding the word 'pay'.", "params": {"words": ["pay", "pays", "paid", "paying"]}}
+{"id": "ifeval-forbidden_word-25", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe einen Wald, ohne das Wort 'Baum' zu verwenden.", "params": {"words": ["Baum", "Baumes", "Baums", "Bäume", "Bäumen"]}}
+{"id": "ifeval-forbidden_word-26", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was eine Schule ist, ohne das Wort 'Lehrer' zu benutzen.", "params": {"words": ["Lehrer", "Lehrers", "Lehrern"]}}
+{"id": "ifeval-forbidden_word-27", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe eine Katze, ohne das Wort 'Katze' zu verwenden.", "params": {"words": ["Katze", "Katzen"]}}
+{"id": "ifeval-forbidden_word-28", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was ein Krankenhaus ist, ohne das Wort 'Arzt' zu verwenden.", "params": {"words": ["Arzt", "Arztes", "Ärzte", "Ärzten"]}}
+{"id": "ifeval-forbidden_word-29", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe den Sommer, ohne das Wort 'Sonne' zu benutzen.", "params": {"words": ["Sonne", "Sonnen"]}}
+{"id": "ifeval-forbidden_word-30", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was ein Bahnhof ist, ohne das Wort 'Zug' zu verwenden.", "params": {"words": ["Zug", "Zuges", "Zugs", "Züge", "Zügen"]}}
+{"id": "ifeval-forbidden_word-31", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe eine Bäckerei, ohne das Wort 'Brot' zu benutzen.", "params": {"words": ["Brot", "Brotes", "Brots", "Brote", "Broten"]}}
+{"id": "ifeval-forbidden_word-32", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was ein Buch ist, ohne das Wort 'Seite' zu verwenden.", "params": {"words": ["Seite", "Seiten"]}}
+{"id": "ifeval-forbidden_word-33", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe das Meer, ohne das Wort 'Wasser' zu verwenden.", "params": {"words": ["Wasser", "Wassers", "Wässer", "Wässern"]}}
+{"id": "ifeval-forbidden_word-34", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was eine Uhr ist, ohne das Wort 'Zeit' zu benutzen.", "params": {"words": ["Zeit", "Zeiten"]}}
+{"id": "ifeval-forbidden_word-35", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe einen Geburtstag, ohne das Wort 'Kuchen' zu verwenden.", "params": {"words": ["Kuchen", "Kuchens"]}}
+{"id": "ifeval-forbidden_word-36", "type": "forbidden_word", "lang": "de", "prompt": "Erkläre, was ein Garten ist, ohne das Wort 'Blume' zu benutzen.", "params": {"words": ["Blume", "Blumen"]}}
+{"id": "ifeval-forbidden_word-37", "type": "forbidden_word", "lang": "de", "prompt": "Beschreibe ein Restaurant, ohne das Wort 'Kellner' zu verwenden.", "params": {"words": ["Kellner", "Kellners", "Kellnern"]}}
+{"id": "ifeval-forbidden_word-38", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva uma floresta sem usar a palavra 'árvore'.", "params": {"words": ["árvore", "árvores"]}}
+{"id": "ifeval-forbidden_word-39", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é uma escola sem usar a palavra 'professor'.", "params": {"words": ["professor", "professores", "professora", "professoras"]}}
+{"id": "ifeval-forbidden_word-40", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva um gato sem usar a palavra 'gato'.", "params": {"words": ["gato", "gatos", "gata", "gatas"]}}
+{"id": "ifeval-forbidden_word-41", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é um hospital sem usar a palavra 'médico'.", "params": {"words": ["médico", "médicos", "médica", "médicas"]}}
+{"id": "ifeval-forbidden_word-42", "type": "forbidden_word", "lang": "pt", "prompt": "Fale sobre o verão sem usar a palavra 'sol'.", "params": {"words": ["sol", "sóis"]}}
+{"id": "ifeval-forbidden_word-43", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é uma estação de trem sem usar a palavra 'trem'.", "params": {"words": ["trem", "trens"]}}
+{"id": "ifeval-forbidden_word-44", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva uma padaria sem usar a palavra 'bolo'.", "params": {"words": ["bolo", "bolos"]}}
+{"id": "ifeval-forbidden_word-45", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é um livro sem usar a palavra 'página'.", "params": {"words": ["página", "páginas"]}}
+{"id": "ifeval-forbidden_word-46", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva o oceano sem usar a palavra 'água'.", "params": {"words": ["água", "águas"]}}
+{"id": "ifeval-forbidden_word-47", "type": "forbidden_word", "lang": "pt", "prompt": "Explique o que é um relógio sem usar a palavra 'hora'.", "params": {"words": ["hora", "horas"]}}
+{"id": "ifeval-forbidden_word-48", "type": "forbidden_word", "lang": "pt", "prompt": "Fale sobre uma comemoração de aniversário sem usar a palavra 'presente'.", "params": {"words": ["presente", "presentes"]}}
+{"id": "ifeval-forbidden_word-49", "type": "forbidden_word", "lang": "pt", "prompt": "Fale sobre jardins sem usar a palavra 'flor'.", "params": {"words": ["flor", "flores"]}}
+{"id": "ifeval-forbidden_word-50", "type": "forbidden_word", "lang": "pt", "prompt": "Descreva um restaurante sem usar a palavra 'comida'.", "params": {"words": ["comida", "comidas"]}}

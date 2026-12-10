@@ -1,0 +1,152 @@
+case 18: dual_citizen / typo / user=de / opening=none
+{"turns": 10, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geschlecht",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+hallo brauch hilfe mit der anmeldung hier in deutschland
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+rossi pereira
+
+--- ASSISTANT
+Wie sind Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+lucas
+
+--- ASSISTANT
+Wie ist Ihr Geburtsdatum? (Tag, Monat, Jahr)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22.08.2001
+
+--- ASSISTANT
+Wo und in welchem Land sind Sie geboren? (Ort und Staat auf Deutsch)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+curitiba brasilien
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+Welche Staatsangehörigkeit oder Staatsangehörigkeiten haben Sie?
+(Auf Deutsch, z. B. *Brasilien, Deutschland* oder nur *Brasilien*.)
+
+*(Da Sie brasilianische Staatsangehörigkeit haben, können Sie die Frage für die Aufenthaltstitelnummer überspringen.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+brasilien italien
+
+--- ASSISTANT
+Wo ist Ihre letzte Wohnung im Ausland gewesen?
+Straße und Hausnummer + Postleitzahl + Ort (z. B. *Rua X, 123 | 81540 | São Paulo*).
+
+*(Falls die Adresse nicht mehr vollständig in Ihrem Kopf ist, geben Sie einfach, was Sie sich erinnern.)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort]
+
+--- CITIZEN
+rua xv de novembro 700 80020-310 curitiba
+
+--- ASSISTANT
+Wann sind Sie in Ihre neue Wohnung in Deutschland eingezogen?
+*(Tag, Monat, Jahr – z. B. **15.10.2023**.)*
+
+---
+**Zusammenfassung bisher:**
+- **Familienname:** Rossi Pereira
+- **Vornamen:** Lucas
+- **Geburtsdatum:** 22.08.2001
+- **Geburtsort:** Curitiba, Brasilien
+- **Geschlecht:** männlich
+- **Familienstand:** ledig
+- **Staatsangehörigkeit:** Brasilien, Italien
+- **Letzte Adresse im Ausland:** Rua XV de Novembro 700, 80020-310, Curitiba
+- **Neue Adresse:** (noch nicht vollständig)
+
+Nur noch fehlt die **neue Adresse** (Straße + Hausnummer, PLZ, Ort) und das **Einzugsdatum**.
+
+    [asked: einzugsdatum, neue_strasse_hausnummer, neue_plz, neue_ort]
+
+--- CITIZEN
+hauptstraße 45 69117 heidelberg
+einzug war am 28.09.2026
+
+--- ASSISTANT
+Vielen Dank für Ihre Geduld und Hilfe! Hier sind die vollständigen Daten für Ihre Anmeldung:
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+Viel Erfolg mit der Anmeldung! Bei Fragen wenden Sie sich bitte direkt an das **Bürgeramt Heidelberg**.
+
+    [asked: -]

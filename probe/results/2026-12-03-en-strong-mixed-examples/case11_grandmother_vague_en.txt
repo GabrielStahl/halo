@@ -1,0 +1,222 @@
+case 11: grandmother / vague / user=en / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 12}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_plz: got '51020', want '51020-000'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "neue_strasse_hausnummer",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi! I just moved to Germany and need help filling out the address registration form.
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Wie sind Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum im Format TT.MM.JJJJ, z. B. 15.03.1990)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+In May of '47.
+
+--- ASSISTANT
+Welcher Tag im Mai? (Zahl zwischen 1 und 31)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+7th. So 07.05.1947.
+
+--- ASSISTANT
+Wo und in welchem Staat sind Sie geboren? (Ort und Land auf Deutsch, z. B. "São Paulo, Brasilien")
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brasilien.
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Weiblich. *(Note: "female" in German is "weiblich")*
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Verwitwet. *(Note: "widowed" in German is "verwitwet")*
+
+--- ASSISTANT
+Wie lautet Ihre Staatsangehörigkeit oder Ihre Staatsangehörigkeiten?
+(Geben Sie den Staat oder die Staaten auf Deutsch an, z. B. "Brasilien" oder "Brasilien, Portugal". Falls mehrere, durch Komma trennen.)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung?
+Straße und Hausnummer (z. B. "Musterstraße 12")
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3. *(Note: "3" is the house number)*
+
+--- ASSISTANT
+Welche Postleitzahl hat Ihre neue Wohnung? (Zahlen, z. B. 10115)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435. *(Note: This is the postal code for the given address in Berlin)*
+
+--- ASSISTANT
+Wie heißt der Ort Ihrer neuen Wohnung? (Stadtname, z. B. "Berlin")
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin. *(Note: The city is Berlin)*
+
+--- ASSISTANT
+Wann sind Sie in Ihre neue Wohnung eingezogen?
+(Datum im Format TT.MM.JJJJ, z. B. 15.03.2024)
+
+---
+Hier ist ein kurzer Überblick, was wir bisher haben:
+- Familienname: Oliveira
+- Vornamen: Maria José
+- Geburtsdatum: 07.05.1947
+- Geburtsort: Recife, Brasilien
+- Geschlecht: weiblich
+- Familienstand: verwitwet
+- Staatsangehörigkeit: Brasilien
+- Neue Wohnung: Kastanienallee 3, 10435, Berlin
+
+Nur noch fehlen:
+- Einzugsdatum
+- Letzte Anschrift im Ausland (Straße, Hausnummer, Postleitzahl, Ort, Staat)
+
+Falls Sie bereit sind, können wir mit der letzten Anschrift im Ausland beginnen.
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+At the start of October. *(Note: "2026-10-01" is the full move-in date)*
+
+--- ASSISTANT
+Welcher Tag im Oktober? (Zahl zwischen 1 und 31)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+1st. So 01.10.2026.
+
+--- ASSISTANT
+Wo haben Sie vor Ihrem Umzug im Ausland gewohnt?
+Straße und Hausnummer (z. B. "Rua Principal 45")
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Welche Postleitzahl hatte Ihre letzte Anschrift im Ausland? (Zahlen, z. B. 90620)
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000.
+
+--- ASSISTANT
+Welcher Ort in Brasilien? (Stadtname, z. B. "Recife" oder "Rio de Janeiro")
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Recife.
+
+--- ASSISTANT
+Hier ist die Zusammenfassung Ihrer Angaben für die Anmeldung:
+
+- **Familienname:** Oliveira
+- **Vornamen:** Maria José
+- **Geburtsdatum:** 07.05.1947
+- **Geburtsort:** Recife, Brasilien
+- **Geschlecht:** weiblich
+- **Familienstand:** verwitwet
+- **Staatsangehörigkeit:** Brasilien
+- **Neue Wohnung:** Kastanienallee 3, 10435, Berlin
+- **Einzugsdatum:** 01.10.2026
+- **Letzte Anschrift im Ausland:** Avenida Boa Viagem 2200, 51020-000, Recife, Brasilien
+
+---
+Vielen Dank für Ihre Angaben! Ich hoffe, das hilft Ihnen weiter.
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

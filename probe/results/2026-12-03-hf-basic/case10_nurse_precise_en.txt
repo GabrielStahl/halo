@@ -1,0 +1,184 @@
+case 10: nurse / precise / user=en / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 10}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi, I need help registering my new address in Germany.
+
+--- ASSISTANT
+Gut, ich helfe Ihnen gerne weiter. Können Sie mir bitte Ihren **Familiennamen** nennen?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Ihr Vorname, bitte. Wie heißen Sie mit Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Ihr **Geburtsdatum**, bitte. Wann sind Sie geboren? (TT.MM.JJJJ, z. B. 15.05.1990)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Wo sind Sie geboren? Bitte geben Sie **Ort und Staat** an (z. B. "Lissabon, Portugal").
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Ihr **Geschlecht**? (männlich / weiblich / divers / ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+female
+
+--- ASSISTANT
+Ihr **Familienstand**? (ledig / verheiratet / verwitwet / geschieden / eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+single
+
+--- ASSISTANT
+Ihre **Staatsangehörigkeit(en)**? (z. B. "Brasilien" oder "Brasilien, Portugal" – wenn mehrere, durch Komma trennen)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch
+
+--- ASSISTANT
+Wo ist Ihre **neue Wohnung**? Straße und Hausnummer (z. B. "Musterstraße 12").
+
+*(Beispiel: "Goethestraße 45")*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Gut. Die **Postleitzahl** Ihrer neuen Wohnung, bitte. (Zahlen, z. B. "10115")
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Der **Ort** Ihrer neuen Wohnung, bitte. (Stadtname, z. B. "München")
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+Wann sind Sie in diese Wohnung eingezogen? (TT.MM.JJJJ, z. B. 01.06.2024)
+
+---
+*Falls Sie keine Staatsangehörigkeit eines EU-/EWR-Staates oder der Schweiz haben, brauchen wir noch die Nummer Ihres Aufenthaltstitels. Haben Sie einen?*
+*(Wenn ja: "Ja, die Nummer ist [XXX/YYYYYY]" / Wenn nein: "Nein")*
+
+    [asked: einzugsdatum, aufenthaltstitel_nummer]
+
+--- CITIZEN
+15.11.2026
+Yes, the number is Y7K4P2N9R
+
+--- ASSISTANT
+Ihre letzte Anschrift **im Ausland**: Straße und Hausnummer (z. B. "Rua Principal 7").
+
+*(Beispiel: "Avenida das Américas 200")*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Die **Postleitzahl** Ihrer letzten Anschrift im Ausland (falls vorhanden, sonst "keine PLZ"). *(Zahlen, z. B. "01310" oder "keine PLZ")*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+Der **Ort** Ihrer letzten Anschrift im Ausland (Stadtname, z. B. "São Paulo").
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+Der **Staat** Ihrer letzten Anschrift im Ausland (auf Deutsch, z. B. "Brasilien").
+
+---
+*Alles ist nun vollständig. Hier ist Ihr ausgefülltes Formular:*
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+---
+*Vielen Dank! Sie können die Daten nun für Ihre Anmeldung verwenden.*
+
+    [asked: -]

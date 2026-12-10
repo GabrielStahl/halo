@@ -1,0 +1,93 @@
+form_type: sports_club
+language: de
+title: "Aufnahmeantrag Sportverein"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: sex
+    label: {de: "Geschlecht", pt: "sexo", en: "sex"}
+    type: enum
+    options: [männlich, weiblich, divers, ohne_angabe]
+    option_labels:
+      männlich: {de: "männlich", pt: "masculino", en: "male"}
+      weiblich: {de: "weiblich", pt: "feminino", en: "female"}
+      divers: {de: "divers", pt: "diverso", en: "diverse"}
+      ohne_angabe: {de: "ohne Angabe", pt: "sem indicação", en: "not specified"}
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: membership_type
+    label: {de: "Art der Mitgliedschaft", pt: "tipo de sócio", en: "type of membership"}
+    type: enum
+    options: [aktiv, fördernd]
+    option_labels:
+      aktiv: {de: "aktives Mitglied", pt: "sócio ativo", en: "active member"}
+      fördernd: {de: "förderndes Mitglied", pt: "sócio contribuinte", en: "supporting member"}
+    required: true
+  - name: sport
+    label: {de: "Sportart", pt: "modalidade esportiva", en: "sport"}
+    type: enum
+    options: [fußball, handball, schwimmen, tennis, leichtathletik]
+    option_labels:
+      fußball: {de: "Fußball", pt: "futebol", en: "football"}
+      handball: {de: "Handball", pt: "handebol", en: "handball"}
+      schwimmen: {de: "Schwimmen", pt: "natação", en: "swimming"}
+      tennis: {de: "Tennis", pt: "tênis", en: "tennis"}
+      leichtathletik: {de: "Leichtathletik", pt: "atletismo", en: "athletics"}
+    required_if: {field: membership_type, in: [aktiv]}
+  - name: annual_donation
+    label: {de: "jährlicher Förderbeitrag in Euro", pt: "contribuição anual em euros", en: "yearly supporting contribution in euros"}
+    type: number
+    required_if: {field: membership_type, in: [fördernd]}
+  - name: previous_club_member
+    label: {de: "früher Mitglied in einem anderen Sportverein", pt: "já foi sócio de outro clube esportivo", en: "previously a member of another sports club"}
+    type: bool
+    required: true
+  - name: previous_club
+    label: {de: "Name des früheren Vereins", pt: "nome do clube anterior", en: "name of the previous club"}
+    type: string
+    required_if: {field: previous_club_member, in: [true]}
+  - name: photo_consent
+    label: {de: "Einverständnis mit Fotos auf der Vereinswebsite", pt: "autoriza fotos no site do clube", en: "agrees to photos on the club website"}
+    type: bool
+    required: true

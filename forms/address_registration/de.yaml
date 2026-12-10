@@ -1,0 +1,102 @@
+form_type: address_registration
+language: de
+title: "Anmeldung einer Wohnung"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: birth_city
+    label: {de: "Geburtsort", pt: "cidade de nascimento", en: "city of birth"}
+    type: string
+    group: birthplace
+    required: true
+  - name: birth_country
+    label: {de: "Geburtsstaat", pt: "país de nascimento", en: "country of birth"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    group: birthplace
+    required: true
+  - name: sex
+    label: {de: "Geschlecht", pt: "sexo", en: "sex"}
+    type: enum
+    options: [männlich, weiblich, divers, ohne_angabe]
+    option_labels:
+      männlich: {de: "männlich", pt: "masculino", en: "male"}
+      weiblich: {de: "weiblich", pt: "feminino", en: "female"}
+      divers: {de: "divers", pt: "diverso", en: "diverse"}
+      ohne_angabe: {de: "ohne Angabe", pt: "sem indicação", en: "not specified"}
+    required: true
+  - name: marital_status
+    label: {de: "Familienstand", pt: "estado civil", en: "marital status"}
+    type: enum
+    options: [ledig, verheiratet, verwitwet, geschieden, eingetragene_lebenspartnerschaft]
+    option_labels:
+      ledig: {de: "ledig", pt: "solteiro(a)", en: "single"}
+      verheiratet: {de: "verheiratet", pt: "casado(a)", en: "married"}
+      verwitwet: {de: "verwitwet", pt: "viúvo(a)", en: "widowed"}
+      geschieden: {de: "geschieden", pt: "divorciado(a)", en: "divorced"}
+      eingetragene_lebenspartnerschaft: {de: "eingetragene Lebenspartnerschaft", pt: "união registrada", en: "registered partnership"}
+    required: true
+  - name: nationalities
+    label: {de: "Staatsangehörigkeiten", pt: "nacionalidades", en: "nationalities"}
+    type: list
+    format: "Staatsnamen auf Deutsch"
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: new_address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: new_address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: new_address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: new_address
+    required: true
+  - name: move_in_date
+    label: {de: "Einzugsdatum", pt: "data de mudança", en: "move-in date"}
+    type: date
+    required: true
+  - name: dwelling_type
+    label: {de: "Art der Wohnung", pt: "tipo de moradia", en: "type of residence"}
+    type: enum
+    options: [alleinige_wohnung, hauptwohnung, nebenwohnung]
+    option_labels:
+      alleinige_wohnung: {de: "alleinige Wohnung", pt: "única moradia", en: "only residence"}
+      hauptwohnung: {de: "Hauptwohnung", pt: "residência principal", en: "main residence"}
+      nebenwohnung: {de: "Nebenwohnung", pt: "residência secundária", en: "secondary residence"}
+    required: true
+  - name: moved_from_abroad
+    label: {de: "Zuzug aus dem Ausland", pt: "veio do exterior", en: "moved from abroad"}
+    type: bool
+    required: true
+  - name: previous_country
+    label: {de: "Staat der letzten Wohnung", pt: "país da última moradia", en: "country of last residence"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    required_if: {field: moved_from_abroad, in: [true]}
+  - name: previous_city
+    label: {de: "Ort der letzten Wohnung in Deutschland", pt: "cidade da última moradia na Alemanha", en: "city of last residence in Germany"}
+    type: string
+    required_if: {field: moved_from_abroad, in: [false]}

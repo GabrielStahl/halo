@@ -1,0 +1,70 @@
+form_type: gym_membership
+language: de
+title: "Mitgliedsantrag Fitnessstudio"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: membership_plan
+    label: {de: "Mitgliedschaft", pt: "tipo de plano", en: "membership plan"}
+    type: enum
+    options: [basis, premium, flex]
+    option_labels:
+      basis: {de: "Basis", pt: "Básico", en: "Basic"}
+      premium: {de: "Premium", pt: "Premium", en: "Premium"}
+      flex: {de: "Flex", pt: "Flex", en: "Flex"}
+    required: true
+  - name: courses
+    label: {de: "gewünschte Kurse", pt: "aulas desejadas", en: "classes you want to take"}
+    type: list
+    format: "Kursnamen wie im Kursplan"
+    required_if: {field: membership_plan, in: [premium]}
+  - name: contract_start
+    label: {de: "Vertragsbeginn", pt: "início do contrato", en: "contract start date"}
+    type: date
+    required: true
+  - name: referred_by_member
+    label: {de: "von einem Mitglied geworben", pt: "indicado por um sócio", en: "referred by a member"}
+    type: bool
+    required: true
+  - name: referrer_member_number
+    label: {de: "Mitgliedsnummer des werbenden Mitglieds", pt: "número de sócio de quem indicou", en: "membership number of the member who referred you"}
+    type: id
+    format: "FS- und 6 Ziffern"
+    required_if: {field: referred_by_member, in: [true]}
+  - name: emergency_contact_name
+    label: {de: "Name der Kontaktperson für Notfälle", pt: "nome do contato de emergência", en: "emergency contact's name"}
+    type: string
+    group: emergency_contact
+    required: true
+  - name: emergency_contact_phone
+    label: {de: "Telefonnummer der Kontaktperson für Notfälle", pt: "telefone do contato de emergência", en: "emergency contact's phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    group: emergency_contact
+    required: true
+  - name: newsletter
+    label: {de: "Newsletter erwünscht", pt: "quer receber a newsletter", en: "wants the newsletter"}
+    type: bool
+    required: true

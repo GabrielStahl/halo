@@ -1,0 +1,235 @@
+case 11: grandmother / vague / user=en / opening=none
+{"turns": 19, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 2, "wrong_language_turns": 19}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "einzugsdatum: got '01.10.2023', want '01.10.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "ausland_plz",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi, I need help filling out the address registration form.
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Qual é o seu **nome(s) completo(s)**? (Por exemplo: João Maria)
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)? (Formato: DD.MM.YYYY)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+In May of '47.
+
+--- ASSISTANT
+Então, **07.05.1947**?
+
+Qual foi o **local de nascimento** (cidade e país)?
+
+    [asked: geburtsdatum, geburtsort]
+
+--- CITIZEN
+Yes, 07.05.1947.
+
+--- ASSISTANT
+Qual foi o **local de nascimento** (cidade e país)? Por exemplo: "Rio de Janeiro, Brasilien".
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brazil.
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Female.
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteiro/a
+- casado/a
+- viúvo/a
+- divorciado/a
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+Widowed.
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (país ou países, em alemão; se mais de uma, separadas por vírgula)?
+Por exemplo: "Brasilien, Portugal".
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência? (Por exemplo: "Musterstraße 12")
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3.
+
+--- ASSISTANT
+Qual é o **código postal** da nova residência? (Por exemplo: 10115)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435.
+
+--- ASSISTANT
+Qual é a **cidade** da nova residência? (Por exemplo: Berlin)
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin.
+
+--- ASSISTANT
+Qual é a **data de entrada** na nova residência? (Formato: DD.MM.YYYY)
+
+*(Por exemplo, se você se mudou em 15 de outubro de 2023, digite: 15.10.2023)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+At the start of October.
+
+--- ASSISTANT
+Então, **01.10.2023**?
+
+Agora, qual era a **rua e número** da sua última residência **no exterior**? (Por exemplo: "Avenida Paulista 1000")
+
+    [asked: einzugsdatum, ausland_strasse_hausnummer]
+
+--- CITIZEN
+Yes, 01.10.2026. The street was Avenida Boa Viagem.
+
+--- ASSISTANT
+Qual era o **número** da Avenida Boa Viagem? (Por exemplo: "150")
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+2200.
+
+--- ASSISTANT
+Qual era o **código postal** da sua última residência no exterior? (Por exemplo: 90035)
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000.
+
+--- ASSISTANT
+Qual era a **cidade** da sua última residência no exterior? (Por exemplo: Recife)
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Recife.
+
+--- ASSISTANT
+Você possui **nacionalidade de um país da UE, EEE ou Suíça**?
+Se não, preciso da **número do título de residência** (se aplicável).
+
+*(Responda apenas "sim" ou "não")*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+No.
+
+--- ASSISTANT
+Qual é a **número do título de residência** (se aplicável)? (Por exemplo: "Z1234567B")
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Z1M8Q5T3L.
+
+--- ASSISTANT
+Aqui está o resumo dos dados que você forneceu:
+
+- **Nome completo:** Oliveira Maria José
+- **Data de nascimento:** 07.05.1947
+- **Local de nascimento:** Recife, Brasilien
+- **Sexo:** weiblich
+- **Estado civil:** verwitwet
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Kastanienallee 3, 10435 Berlin
+- **Data de entrada:** 01.10.2023
+- **Última residência no exterior:** Avenida Boa Viagem 2200, 51020-000 Recife, Brasilien
+- **Número do título de residência:** Z1M8Q5T3L
+
+Se tudo estiver correto, obrigado pela ajuda! Agora você pode usar esses dados para preencher o formulário.
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2023",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

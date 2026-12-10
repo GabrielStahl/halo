@@ -1,0 +1,228 @@
+case 18: dual_citizen / typo / user=de / opening=none
+{"turns": 16, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 1, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_plz"
+ ],
+ "missing": [],
+ "wrong": [
+  "einzugsdatum: got '28.09.2024', want '28.09.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "geschlecht",
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+hallo brauch hilfe mit der anmeldung hier in deutschland
+
+--- ASSISTANT
+Natürlich! Lassen Sie uns die Anmeldung Schritt für Schritt machen.
+
+**Familienname:** Wie lautet Ihr Familienname? (z. B. Müller)
+
+    [asked: familienname]
+
+--- CITIZEN
+rossi pereira
+
+--- ASSISTANT
+**Vornamen:** Wie lauten Ihre Vornamen? (z. B. Maria Anna oder einfach "Maria")
+
+    [asked: vornamen]
+
+--- CITIZEN
+lucas
+
+--- ASSISTANT
+**Geburtsdatum:** Wann sind Sie geboren? (z. B. 15.05.1995)
+
+*(Tag, Monat, Jahr)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22082001
+
+--- ASSISTANT
+**Geburtsort:** Wo sind Sie geboren? (Ort + Staat, z. B. "Berlin, Deutschland" oder "Lissabon, Portugal")
+
+*(Nur Ort und Land, wie im Pass/Heimaturkunde)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+curitiba brasilien
+
+--- ASSISTANT
+**Geschlecht:** Wie geben Sie Ihr Geschlecht an?
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Wählen Sie eine Option)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+**Familienstand:** Wie ist Ihr Familienstand?
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+*(Wählen Sie eine Option)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+**Staatsangehörigkeit:** Welche Staatsangehörigkeit(en) haben Sie?
+*(Schreiben Sie den Namen des Landes auf Deutsch, z. B. "Brasilien" oder "Deutschland, Brasilien" wenn mehrere)*
+
+*(Beispiel: "Brasilien, Portugal")*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+brasilien italien
+
+--- ASSISTANT
+**Neue Wohnung: Straße und Hausnummer:**
+Wo ist Ihre neue Adresse in Deutschland?
+*(Schreiben Sie z. B. "Musterstraße 12" oder "Hauptstraße 4a")*
+
+*(Nur Straße + Hausnummer, keine PLZ oder Ort noch!)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+hauptstraße 45
+
+--- ASSISTANT
+**Neue Wohnung: Postleitzahl:**
+Welche Postleitzahl hat Ihre neue Wohnung?
+*(Zahlen nur, z. B. 10115 oder 80331)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+69117
+
+--- ASSISTANT
+**Neue Wohnung: Ort:**
+Wie heißt der Ort Ihrer neuen Wohnung?
+*(Z. B. "Heidelberg" oder "Berlin")*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+heidelberg
+
+--- ASSISTANT
+**Einzugsdatum:**
+Wann sind Sie in Ihre neue Wohnung eingezogen?
+*(TT.MM.JJJJ, z. B. 01.09.2024)*
+
+*(Heute oder der Tag, an dem Sie hierhergezogen sind)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+28092026
+
+--- ASSISTANT
+Das Datum muss **vor heute** liegen. Wann sind Sie **wirklich** in Ihre neue Wohnung eingezogen?
+*(TT.MM.JJJJ, z. B. 15.09.2024)*
+
+*(Bitte korrigieren Sie das Jahr – 2026 ist noch nicht möglich!)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+oh sorry 28092024
+
+--- ASSISTANT
+**Letzte Anschrift im Ausland: Straße und Hausnummer:**
+Wie lautete die genaue Adresse Ihrer letzten Wohnung in Brasilien?
+*(Z. B. "Rua das Flores 10, 80010-120")*
+
+*(Nur Straße + Hausnummer + ggf. Zusatz wie Stockwerk)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+rua xv de novembro 700
+
+--- ASSISTANT
+**Letzte Anschrift im Ausland: Postleitzahl:**
+Welche Postleitzahl hatte Ihre letzte Adresse in Brasilien?
+*(Zahlen nur, z. B. 80010-120 oder 90690-000)*
+
+*(Oft mit Bindestrich, z. B. "80010-120")*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+80020-310
+
+--- ASSISTANT
+**Aufenthaltstitel-Nummer:**
+Haben Sie einen Aufenthaltstitel (z. B. Aufenthaltserlaubnis, Niederlassungserlaubnis)?
+*(Wenn ja: Schreiben Sie die **vollständige Nummer** wie im Dokument, z. B. "A1234567B" oder "N1234567C".)*
+
+*(Falls nein, schreiben Sie einfach "nein".)*
+
+---
+*Hinweis: Da Sie die Staatsangehörigkeit Brasilien/Italien haben, ist diese Frage nur relevant, wenn Sie **keine EU-/EWR-Staatsangehörigkeit** besitzen. Sie haben beide genannt – bitte bestätigen Sie kurz:*
+**Soll ich die Frage überspringen?** *(Antwort: "ja" oder "nein")*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+ja
+
+--- ASSISTANT
+Alles erledigt! Hier ist Ihre ausgefüllte Anmeldung:
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2024",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

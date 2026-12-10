@@ -1,0 +1,211 @@
+case 15: engineer / non_native / user=en / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 14}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geburtsort",
+  "neue_ort"
+ ]
+}
+
+--- CITIZEN
+Hi! I need help with the form for new address here. Anmeldung, right?
+
+--- ASSISTANT
+Sim!
+
+Qual é o seu **nome de família** (sobrenome)?
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Ah, yes! My family name is Santos.
+
+--- ASSISTANT
+Qual é o seu(s) **nome(s) de solteiro** (nome(s) dado(s))?
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Rafael Augusto. That's my name.
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)? Por exemplo: 15.03.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+03.12.1988. Is correct?
+
+--- ASSISTANT
+Qual foi o **lugar de nascimento** (cidade e país)? Por exemplo: São Paulo, Brasilien.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+I don't know how to write this in German. Porto Alegre, Brazil?
+
+--- ASSISTANT
+Porto Alegre, Brasilien.
+
+Qual é o seu **sexo**?
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Masculino.
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+- solteiro/a
+- casado/a
+- viúvo/a
+- divorciado/a
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Married. Casado.
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (país ou países)? Por exemplo: Brasilien, Portugal.
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Brasilian. Only Brasil. No other.
+
+--- ASSISTANT
+Qual é a **rua e número** do seu novo endereço? Por exemplo: *Musterstraße 12*.
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Königsallee 8. Düsseldorf.
+
+--- ASSISTANT
+Qual é o **CEP** (código postal) do seu novo endereço? Por exemplo: 40210.
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+40212. Yes, this one.
+
+--- ASSISTANT
+Qual foi a **data de entrada** no novo endereço (dia, mês, ano)? Por exemplo: 15.05.2024.
+
+*(Exemplo: se você se mudou recentemente, use a data de hoje ou a data em que chegou.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+01.11.2026. Future date, but is correct.
+
+--- ASSISTANT
+Qual era a **rua e número** do seu último endereço **no exterior**? Por exemplo: *Avenida Paulista 1000, São Paulo*.
+
+*(Se você não tem mais esse endereço, por favor, diga onde estava registrado oficialmente.)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Rua dos Andradas 1234, 90020-008 Porto Alegre, Brazil. Before come here.
+
+--- ASSISTANT
+Qual é o **país** do seu último endereço no exterior? (Em alemão: *Brasilien* ou outro, se diferente.)
+
+*(Já tenho o CEP e cidade, só preciso confirmar o país.)*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+---
+Brasilien. Yes, same.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo do que você forneceu:
+
+- **Nome de família:** Santos
+- **Nome(s):** Rafael Augusto
+- **Data de nascimento:** 03.12.1988
+- **Lugar de nascimento:** Porto Alegre, Brasilien
+- **Sexo:** männlich
+- **Estado civil:** verheiratet
+- **Nacionalidade:** Brasilien
+- **Novo endereço:** Königsallee 8, 40212 Düsseldorf
+- **Data de entrada:** 01.11.2026
+- **Último endereço no exterior:** Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien
+
+Porque você não tem nacionalidade da UE/EEE/Suíça, preciso apenas confirmar: **possui número de título de residência (Aufenthaltstitel)?** (Se sim, me diga o número; se não, deixe em branco.)
+
+---
+Quando pronto, envio os dados no formato correto!
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+Yes, I have. Number is X3B6W1K8D.
+
+--- ASSISTANT
+Entendido. Vou finalizar os dados no formato da anotação.
+
+---
+Fique à vontade para verificar! Aqui está o resumo finalizado:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,28 @@
+# Blank form definition. Copy to forms/<form_type>/de.yaml, fill in, then run: python -m eval.validate
+form_type: my_form                       # same as the folder name
+language: de
+title: "Titel des Formulars"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name                    # snake_case key used in the JSON
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}   # all three languages
+    type: string                         # string | date | enum | number | list | phone | email | bool | postcode | id | integer
+    group: name                          # optional; fields of one group sit next to each other
+    required: true
+  - name: has_something
+    label: {de: "…", pt: "…", en: "…"}
+    type: bool
+    required: true
+  - name: something_number
+    label: {de: "…", pt: "…", en: "…"}
+    type: id
+    format: "optional hint shown in the prompt"
+    required_if: {field: has_something, in: [true]}   # instead of `required`; refers to an earlier enum or bool
+  - name: choice
+    label: {de: "…", pt: "…", en: "…"}
+    type: enum
+    options: [erste_option, zweite_option]           # the value written in the JSON
+    option_labels:
+      erste_option: {de: "…", pt: "…", en: "…"}
+      zweite_option: {de: "…", pt: "…", en: "…"}
+    required: true

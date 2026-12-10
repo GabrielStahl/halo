@@ -1,0 +1,33 @@
+form_type: postal_vote
+language: de
+title: "Antrag auf Briefwahlunterlagen"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: voter_number
+    label: {de: "Nummer im Wählerverzeichnis", pt: "número no registro de eleitores", en: "number in the electoral register"}
+    type: id
+    format: "von der Wahlbenachrichtigung"
+    required: true
+  - name: send_to_home_address
+    label: {de: "Versand an die Wohnanschrift", pt: "envio para o endereço de casa", en: "send to your home address"}
+    type: bool
+    required: true
+  - name: mailing_address
+    label: {de: "abweichende Versandanschrift", pt: "outro endereço para o envio", en: "other address to send it to"}
+    type: string
+    format: "Straße Hausnummer, Postleitzahl Ort"
+    required_if: {field: send_to_home_address, in: [false]}

@@ -1,0 +1,304 @@
+case 1: grandmother / vague / user=pt / opening=none
+{"turns": 24, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geburtsort",
+  "neue_plz"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra preencher o formulário de registro de endereço aqui na Alemanha.
+
+--- ASSISTANT
+Entendido! Vamos começar.
+
+Qual é o seu **sobrenome** (Familienname)?
+
+*(Responda apenas com o sobrenome, por favor.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira
+
+--- ASSISTANT
+Qual é o seu **nome de batismo** (Vornamen)?
+
+*(Por exemplo: João, Maria, Carlos, etc.)*
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (Geburtsdatum) no formato **DD.MM.YYYY**?
+
+*(Exemplo: 15.05.1990)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Em maio de 47.
+
+--- ASSISTANT
+Qual é o dia exato do seu nascimento? (Por exemplo, **15** de maio)
+
+*(Responda apenas com o dia, como um número.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+7
+
+--- ASSISTANT
+Então, seu nascimento foi em **07.05.1947**. Está correto?
+
+*(Responda apenas "sim" ou "não".)*
+
+    [asked: -]
+
+--- CITIZEN
+Sim.
+
+--- ASSISTANT
+Onde você nasceu? Me diga o **nome da cidade** e o **país** (em alemão).
+
+*(Exemplo: "Rio de Janeiro, Brasilien" ou "Lisboa, Portugal")*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brasil.
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Escolha uma opção:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Responda apenas com uma das opções acima.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich
+
+--- ASSISTANT
+Qual é o seu **estado civil** (Familienstand)?
+Escolha uma opção:
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+*(Responda apenas com uma das opções acima.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+verwitwet
+
+--- ASSISTANT
+Quais são as **estados de nacionalidade** que você possui? (Por exemplo: "Brasilien" ou "Brasilien, Portugal")
+
+*(Responda apenas com os países, separados por vírgula se tiver mais de um.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência na Alemanha? (Exemplo: "Musterstraße 12")
+
+*(Responda apenas com a rua e número.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3
+
+--- ASSISTANT
+Qual é o **código postal** (Postleitzahl) da sua nova residência?
+
+*(Exponha apenas os números, por exemplo: 10115)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435, acho. Não tenho certeza.
+
+--- ASSISTANT
+Qual é o **nome do município** (Ort) da sua nova residência?
+
+*(Exemplo: "Berlin", "Hamburg", "Munich")*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin. É isso mesmo. 10435 Berlin. *(Agora confirmei!)*﴾ASKED: neue_plz
+GAVE: neue_plz
+---
+---
+10435.
+
+--- ASSISTANT
+Qual é a **data do seu chegada** (Einzugsdatum) na nova residência no formato **TT.MM.JJJJ**?
+
+*(Exemplo: 01.06.2024)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+No começo de outubro.
+
+--- ASSISTANT
+Qual é o dia exato da sua chegada? (Por exemplo: **01** de outubro)
+
+*(Responda apenas com o dia, como um número.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+1
+
+--- ASSISTANT
+Então, sua chegada foi em **01.10.2024**. Está correto?
+
+*(Responda apenas "sim" ou "não".)*
+
+    [asked: -]
+
+--- CITIZEN
+Não, foi em 2026.
+
+--- ASSISTANT
+Qual é o ano exato da sua chegada? (Por exemplo: **2026**)
+
+*(Responda apenas com o ano.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+2026. *(Desculpe, me confundi antes.)*
+
+--- ASSISTANT
+Então, sua chegada foi em **01.10.2026**. Está correto?
+
+*(Responda apenas "sim" ou "não".)*
+
+    [asked: -]
+
+--- CITIZEN
+Sim.
+
+--- ASSISTANT
+Qual era a **rua e número** da sua última residência no exterior?
+
+*(Exemplo: "Av. Paulista 1000")*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Qual era o **código postal** (Postleitzahl) da sua última residência no exterior?
+
+*(Exponda apenas os números, se houver. Caso contrário, responda "não se aplica".)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000
+
+--- ASSISTANT
+Qual é o **nome do município** (Ort) da sua última residência no exterior?
+
+*(Exemplo: "Recife")*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Recife.
+
+--- ASSISTANT
+Qual era o **país** (Staat) da sua última residência no exterior?
+
+*(Responda apenas o nome do país em alemão, por exemplo: "Brasilien")*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Você possui um **título de residência** (Aufenthaltstitel) na Alemanha?
+
+*(Responda apenas "sim" ou "não".)*
+
+    [asked: -]
+
+--- CITIZEN
+Sim.
+
+--- ASSISTANT
+Qual é o **número do seu título de residência** (Aufenthaltstitel Nummer)?
+
+*(Exemplo: "ABC123456X")*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Z1M8Q5T3L
+
+--- ASSISTANT
+Tudo está preenchido corretamente!
+
+---
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,180 @@
+case 17: grandmother / vague / user=de / opening=none
+{"turns": 12, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe, um meine neue Adresse anzumelden.
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Wie sind Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum im Format TT.MM.JJJJ, z. B. 15.07.1980)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Im Mai von '47.
+
+--- ASSISTANT
+Welcher Tag im Mai? (Zahl zwischen 1 und 31)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+07.05.1947.
+
+--- ASSISTANT
+Wo und in welchem Land sind Sie geboren? (Ort und Staat auf Deutsch, z. B. "São Paulo, Brasilien")
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brasilien.
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Weiblich.
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Verwitwet.
+
+--- ASSISTANT
+Welche Staatsangehörigkeit(en) haben Sie?
+(Geben Sie den Staat oder die Staaten auf Deutsch an, z. B. "Deutschland, Brasilien". Falls mehrere, durch Komma trennen.)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch.
+
+--- ASSISTANT
+Wie lautet Ihre neue Straße und Hausnummer? (z. B. "Musterstraße 12")
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3. Die Postleitzahl ist 10435, und der Ort ist Berlin. Und ich bin Anfang Oktober eingezogen.
+
+--- ASSISTANT
+Wann genau sind Sie eingezogen? (Datum im Format TT.MM.JJJJ, z. B. 05.10.2023)
+
+---
+**Zusammenfassung der bekannten Daten:**
+- Familienname: Oliveira
+- Vornamen: Maria José
+- Geburtsdatum: 07.05.1947
+- Geburtsort: Recife, Brasilien
+- Geschlecht: weiblich
+- Familienstand: verwitwet
+- Staatsangehörigkeit: Brasilien
+- Neue Adresse: Kastanienallee 3, 10435 Berlin
+- Einzugsdatum: (noch fehlend)
+
+---
+Welche Straße und Hausnummer hatten Sie zuletzt im Ausland? (z. B. "Rua Principal 45")
+
+    [asked: einzugsdatum, ausland_strasse_hausnummer]
+
+--- CITIZEN
+01.10.2026.
+
+Und die letzte Adresse im Ausland war Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Welche Postleitzahl und welcher Ort gehörten zu dieser Adresse in Brasilien? (z. B. "50030-970, Recife")
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+51020-000, Recife.
+
+--- ASSISTANT
+Hier ist die Zusammenfassung Ihrer Angaben für die Anmeldung:
+
+---
+**Zusammenfassung:**
+- Familienname: Oliveira
+- Vornamen: Maria José
+- Geburtsdatum: 07.05.1947
+- Geburtsort: Recife, Brasilien
+- Geschlecht: weiblich
+- Familienstand: verwitwet
+- Staatsangehörigkeit: Brasilien
+- Neue Adresse: Kastanienallee 3, 10435 Berlin
+- Einzugsdatum: 01.10.2026
+- Letzte Adresse im Ausland: Avenida Boa Viagem 2200, 51020-000, Recife, Brasilien
+
+---
+Vielen Dank für Ihre Geduld! Hier ist die fertige Eingabe für das Formular:
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

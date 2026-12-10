@@ -1,0 +1,186 @@
+case 15: engineer / non_native / user=en / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 14}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "neue_ort",
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi! I need help with Anmeldung form for new address. Not sure how to fill. Can you guide? Obrigado!
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ah, yes! My family name is Santos.
+
+--- ASSISTANT
+Qual é o seu **nome(s) completo(s)**? Por exemplo, se for "João Maria", basta colocar "João Maria".
+
+    [asked: vornamen]
+
+--- CITIZEN
+My given names are Rafael Augusto.
+
+--- ASSISTANT
+Qual é a **data de nascimento** (dia, mês, ano)? Por exemplo: 15.10.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+My birth date is 03.12.1988.
+
+--- ASSISTANT
+Em qual **local de nascimento** você nasceu? Inclua o **cidade** e o **país** (em alemão). Por exemplo: "São Paulo, Brasilien".
+
+    [asked: geburtsort, ausland_staat]
+
+--- CITIZEN
+I born in Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+Qual é o seu **estado civil** atualmente?
+Opções:
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+    [asked: familienstand]
+
+--- CITIZEN
+verheiratet
+
+--- ASSISTANT
+Quais são as **nacionalidades** que você possui? (Exemplo: "Brasilien, Deutschland" ou apenas uma se for só uma).
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Only Brasilien. No other.
+
+--- ASSISTANT
+Qual é a **data de entrada** na nova residência? (Dia, mês, ano). Por exemplo: 15.10.2023.
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Move-in date is 01.11.2026. Future, but contract start then.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência? Por exemplo: "Musterstraße 12".
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8. Big street, nice!
+
+--- ASSISTANT
+Qual é o **código postal** da nova residência? Por exemplo: 10115.
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212. Düsseldorf.
+
+--- ASSISTANT
+Qual era a **rua e número** da sua última residência **no exterior**? Por exemplo: "Rua das Flores 45, São Paulo".
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234. In Porto Alegre.
+
+--- ASSISTANT
+Qual era o **código postal** da sua última residência no exterior? Por exemplo: 90010-120.
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008. Centro of city.
+
+--- ASSISTANT
+Qual era o **estado** da sua última residência no exterior? (Somente o nome do país em alemão: "Brasilien").
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+(Already said before, but okay) Brasilien.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados que você forneceu:
+
+- **Nome completo:** Rafael Augusto Santos
+- **Data de nascimento:** 03.12.1988
+- **Local de nascimento:** Porto Alegre, Brasilien
+- **Sexo:** männlich
+- **Estado civil:** verheiratet
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Königsallee 8, 40212, Düsseldorf
+- **Data de entrada:** 01.11.2026
+- **Última residência no exterior:** Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+
+Vou finalizar o preenchimento do formulário.
+
+---
+Vielen Dank für Ihre Geduld! Hier ist die Zusammenfassung für Ihre Anmeldung:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

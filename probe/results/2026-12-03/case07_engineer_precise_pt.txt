@@ -1,0 +1,115 @@
+case 7: engineer / precise / user=pt / opening=most
+{"turns": 7, "finished": true, "json_valid": true, "fully_correct": true, "clean": false, "asked_again": 2, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Meu nome completo é Rafael Augusto Santos, nasci em 03/12/1988, sou brasileiro e vou me registrar no endereço Königsallee 8, 40212 Düsseldorf, com data de mudança em 01/11/2026.
+
+--- ASSISTANT
+Qual é o seu gênero? (männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino.
+
+--- ASSISTANT
+Qual é o seu estado civil? (ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Casado.
+
+--- ASSISTANT
+Qual era a sua última moradia no exterior?
+
+(Exemplo: Rua, número, cidade, país)
+
+*(Apenas o país já foi informado como Brasil.)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort]
+
+--- CITIZEN
+Rua dos Andradas, 1234, Porto Alegre, CEP 90020-008.
+
+--- ASSISTANT
+Qual era o **país** da última moradia no exterior? *(Você já disse Brasil, mas preciso confirmar o formato completo.)*
+
+*(Se "Brasil" está correto, digite apenas: **Brasilien**.)*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Qual é o número do seu **Aufenthaltstitel** (se você não é cidadão de um país da UE/EWR ou da Suíça)?
+
+*(Se não tem, responda apenas: **kein Aufenthaltstitel**.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+X3B6W1K8D
+
+--- ASSISTANT
+Faltando apenas o **familienstand** (estado civil) e **staatsangehoerigkeit** (estados de nacionalidade, se mais de um).
+
+Você disse que é casado, mas precisa confirmar se é **verheiratet** ou outra opção? *(Ou se tem outra nacionalidade além do Brasil?)*
+
+*(Responda apenas o que ainda falta.)*
+
+    [asked: familienstand, staatsangehoerigkeit]
+
+--- CITIZEN
+Verheiratet. Só tenho nacionalidade brasileira.
+
+--- ASSISTANT
+Tudo está completo! Aqui está o preenchimento da sua anmeldung:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,273 @@
+case 4: grandmother / typo / user=pt / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "einzugsdatum: got '01.10.2023', want '01.10.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "geburtsort"
+ ]
+}
+
+--- CITIZEN
+oi preciso de ajuda pra registrar meu endereço novo aqui
+
+--- ASSISTANT
+Entendido! Vamos começar.
+
+Qual é o seu **sobrenome** (familienname)?
+
+*(Por favor, responda apenas com o que for pedido. Se precisar de ajuda com o termo, posso traduzir.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+oliveira
+
+--- ASSISTANT
+Obrigado.
+
+E quais são os seus **nomes** (vornamen)? Por exemplo: João, Maria, Carlos etc.
+
+    [asked: vornamen]
+
+--- CITIZEN
+maria josé
+
+--- ASSISTANT
+Perfeito.
+
+Quando você nasceu? Me diga o **dia, mês e ano** (por exemplo: **25.12.1990**).
+
+*(Se preferir, posso ajudar a converter uma data diferente.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+07 05 1947
+
+--- ASSISTANT
+Obrigado.
+
+Onde você nasceu? Me diga o **nome da cidade** e o **país** (em alemão, por exemplo: *Rio de Janeiro, Brasilien*).
+
+*(Se não souber o nome exato da cidade, diga o que tem em mente.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+não lembro como escreve recife em alemão mas é no brasil
+
+--- ASSISTANT
+Então, o **país** é *Brasilien*.
+
+Para o **nome da cidade**, você pode escrever assim: *Recife* (é o mesmo em alemão).
+
+Vamos continuar: qual é o seu **sexo**?
+Escolha uma opção:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Você é Maria José, então "weiblich" ou "divers" são as mais prováveis.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich
+
+--- ASSISTANT
+Obrigado.
+
+Qual é o seu **estado civil** (familienstand)?
+Escolha uma opção:
+- ledig (solteira)
+- verheiratet (casada)
+- verwitwet (viúva)
+- geschieden (divorciada)
+- eingetragene Lebenspartnerschaft (parceria registrada)
+
+    [asked: familienstand]
+
+--- CITIZEN
+viuva
+
+--- ASSISTANT
+Entendido.
+
+Quais são as suas **nacionalidades** (stataangehörigkeit)?
+Por exemplo: *Brasilien* ou *Brasilien, Portugal*.
+*(Se só tem uma, basta dizer uma; se tiver mais, separa por vírgula.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+só brasil
+
+--- ASSISTANT
+Perfeito.
+
+Agora, o seu **novo endereço** (neue Wohnung):
+Qual é a **rua e número**? Por exemplo: *Hauptstraße 12* ou *Avenida Paulista 500*.
+
+*(Se precisar traduzir o nome da rua, posso ajudar.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+kastanienallee 3
+
+--- ASSISTANT
+Obrigado.
+
+Qual é o **código postal** (PLZ) do novo endereço?
+Por exemplo: *10115* (para Berlim).
+
+*(Se não souber, pode ser que precise procurar no Google Maps.)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435
+
+--- ASSISTANT
+Obrigado.
+
+E o **nome do município ou cidade** (neue Ort)?
+Por exemplo: *Berlin* ou *Hamburg*.
+
+*(Se o código postal 10435 for de Berlim, pode ser *Berlin*, mas diga se for outro lugar.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+berlim
+
+--- ASSISTANT
+Obrigado.
+
+Quando você se mudou para este novo endereço?
+Diga o **dia, mês e ano** (por exemplo: **15.10.2023**).
+
+*(Se ainda não sabe a data exata, pode estimar o mês ou ano.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01 10 2026
+
+--- ASSISTANT
+Espera um momento! A data que você informou (**01.10.2026**) é no futuro.
+
+Por favor, me diga a **data real** em que você se mudou para o novo endereço (dia, mês e ano, por exemplo: **01.10.2023**).
+
+*(Se ainda não sabe a data exata, diga pelo menos o mês ou ano aproximado.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+ah desculpa foi agora dia 1 de outubro de 2023
+
+--- ASSISTANT
+Entendido, obrigado!
+
+Agora, sobre a **última moradia no exterior** (ausland):
+Qual era a **rua e número** da casa que você morava antes?
+Por exemplo: *Rua das Flores 123* (você pode escrever em português ou traduzir).
+
+*(Se não lembra o número exato, pode ser só a rua.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+avenida boa viagem 2200
+
+--- ASSISTANT
+Obrigado.
+
+Qual era o **código postal** (PLZ) da última moradia no exterior?
+Por exemplo: *50011* (se for Recife).
+
+*(Se não souber, pode ser que precise procurar.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000
+
+--- ASSISTANT
+Obrigado.
+
+E o **nome do município ou cidade** (ausland Ort)?
+Por exemplo: *Recife* ou *São Paulo*.
+
+*(Se o código postal 51020-000 for de Recife, pode ser *Recife*, mas diga se for outro lugar.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+recife
+
+--- ASSISTANT
+Obrigado.
+
+E o **país** (ausland Staat) da última moradia?
+Você já disse *Brasilien*, então confirmo: é *Brasilien*.
+
+---
+Agora, uma última pergunta:
+Você tem **algum tipo de visto ou permissão de residência** (Aufenthaltstitel) na Alemanha?
+Se sim, me diga o **número** (por exemplo: *A1234567B*).
+
+*(Se não tiver, pode responder "Nein" ou não precisar informar.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+tenho o numero é Z1M8Q5T3L
+
+--- ASSISTANT
+Tudo pronto! Sua anmeldung está completa.
+
+---
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2023",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

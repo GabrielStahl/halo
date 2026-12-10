@@ -1,0 +1,11 @@
+# Which split sees which form type, so held-out forms never reach training. Training data uses `seen` and `train_only`.
+seen: [address_registration, tax_id_request, health_insurance, bank_account]
+heldout_test: [child_benefit, broadcast_fee]      # in test's held-out slice and in fresh
+heldout_fresh: [electricity_contract]             # in fresh only
+heldout_dev: [rental_application]                 # in dev_unseen only: dev's check on a form no split trains on
+heldout_dev2: [daycare_registration]              # in dev_unseen2 only: a second such check
+# In training data only, never in an eval split: forms that vary structure beyond the seen four (`gen.form_overlap`
+# keeps them apart from every held-out form).
+train_only: [gym_membership, library_card, blood_donation, sports_club, parking_permit, dentist_intake,
+             internship_application, language_course, coworking_membership, music_school, car_sharing,
+             hotel_registration, driving_school, postal_vote]

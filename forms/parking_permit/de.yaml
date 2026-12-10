@@ -1,0 +1,75 @@
+form_type: parking_permit
+language: de
+title: "Antrag auf einen Bewohnerparkausweis"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: license_plate
+    label: {de: "amtliches Kennzeichen", pt: "placa do carro", en: "licence plate"}
+    type: id
+    format: "wie auf dem Schild, z. B. B-XY 1234"
+    required: true
+  - name: vehicle_make
+    label: {de: "Fahrzeugmarke", pt: "marca do carro", en: "car make"}
+    type: string
+    required: true
+  - name: registered_to_applicant
+    label: {de: "Fahrzeug auf Sie zugelassen", pt: "o carro está registrado no seu nome", en: "car registered in your name"}
+    type: bool
+    required: true
+  - name: vehicle_keeper_name
+    label: {de: "Name der Person, auf die das Fahrzeug zugelassen ist", pt: "nome da pessoa em cujo nome o carro está registrado", en: "name of the person the car is registered to"}
+    type: string
+    required_if: {field: registered_to_applicant, in: [false]}
+  - name: vehicle_keeper_relation
+    label: {de: "Beziehung zur Fahrzeughalterin oder zum Fahrzeughalter", pt: "relação com o dono do carro", en: "relationship to the car's keeper"}
+    type: enum
+    options: [ehepartner, elternteil, arbeitgeber, sonstige]
+    option_labels:
+      ehepartner: {de: "Ehe- oder Lebenspartner", pt: "cônjuge ou companheiro(a)", en: "spouse or partner"}
+      elternteil: {de: "Mutter oder Vater", pt: "mãe ou pai", en: "mother or father"}
+      arbeitgeber: {de: "Arbeitgeber", pt: "empregador", en: "employer"}
+      sonstige: {de: "andere Person", pt: "outra pessoa", en: "someone else"}
+    required_if: {field: registered_to_applicant, in: [false]}
+  - name: permit_period
+    label: {de: "Gültigkeitsdauer des Ausweises", pt: "validade da autorização", en: "how long the permit is valid"}
+    type: enum
+    options: [halbjahr, jahr, zwei_jahre]
+    option_labels:
+      halbjahr: {de: "6 Monate", pt: "6 meses", en: "6 months"}
+      jahr: {de: "1 Jahr", pt: "1 ano", en: "1 year"}
+      zwei_jahre: {de: "2 Jahre", pt: "2 anos", en: "2 years"}
+    required: true

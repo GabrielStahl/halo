@@ -1,0 +1,230 @@
+case 1: grandmother / vague / user=pt / opening=none
+{"turns": 16, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "geburtsdatum",
+  "familienstand",
+  "neue_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "neue_plz",
+  "neue_ort"
+ ],
+ "wrong": [
+  "einzugsdatum: got '01.10.2024', want '01.10.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "familienname",
+  "vornamen",
+  "geburtsort",
+  "geschlecht",
+  "staatsangehoerigkeit",
+  "ausland_strasse_hausnummer",
+  "aufenthaltstitel_nummer"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra preencher o formulário de registro de endereço aqui na Alemanha. Por onde começo?
+
+--- ASSISTANT
+Você é **homem, mulher ou diversão**? (Escolha uma opção: *männlich* | *weiblich* | *divers*)
+
+*(Se você não quiser responder, pode escolher *ohne Angabe*)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+weiblich
+
+--- ASSISTANT
+Qual é o seu **nome completo** (sobrenome primeiro)?
+
+Exemplo: *Maria Clara Silva*
+
+    [asked: familienname, vornamen]
+
+--- CITIZEN
+---
+Oliveira, Maria José
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)?
+
+Exemplo: *25.05.1990*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+Nasci em maio de 47.
+
+--- ASSISTANT
+Qual é o **dia** do seu nascimento? (Número, entre 1 e 31)
+
+Exemplo: *15* (se for 15 de maio)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+7
+
+--- ASSISTANT
+O seu **local de nascimento** (cidade e país) é qual?
+
+Exemplo: *Rio de Janeiro, Brasilien*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Recife, Brasil.
+
+--- ASSISTANT
+Qual é o seu **estado civil**? (Escolha uma opção: *ledig* | *verheiratet* | *verwitwet* | *geschieden* | *eingetragene Lebenspartnerschaft*)
+
+*(Se você não se encaixa em nenhuma, pode responder "ledig")*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Viúva. (É *verwitwet*, né?)
+
+--- ASSISTANT
+Sim, *verwitwet* está correto.
+
+Qual é a sua **nacionalidade** (país ou países)? (Escreva o nome em alemão, separados por vírgula se mais de um)
+
+Exemplo: *Brasilien* ou *Brasilien, Portugal*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Brasilien.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua **nova moradia** na Alemanha?
+
+Exemplo: *Musterstraße 12*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Kastanienallee 3. Me mudei no comecinho de outubro.
+
+--- ASSISTANT
+Qual é a **data exata** do seu **mudança** (dia e mês, ano atual)?
+
+Exemplo: *01.10.2024* (se foi no início de outubro)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+01.10.2026. (É isso mesmo, né? Ano que vem?)
+
+--- ASSISTANT
+O ano atual é **2024**. Confirma que você se mudou em **1 de outubro de 2024**?
+
+*(Se não for isso, me diga o ano correto.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Ah, desculpa! É 01.10.2024 mesmo.
+
+--- ASSISTANT
+Qual era a **rua e número** da sua **última moradia no exterior** (no Brasil)?
+
+Exemplo: *Rua das Flores 45*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+---
+Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Qual era a **cidade** da sua última moradia no Brasil?
+
+Exemplo: *Recife*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+---
+Recife.
+
+--- ASSISTANT
+Qual era a **cidade** da sua última moradia no Brasil? (Já disse *Recife*, mas preciso confirmar o **código postal** e o **país** para completar.)
+
+Primeiro: **Código postal** (número, exemplo: *50070-900*).
+
+Depois: **País** (já confirmado: *Brasilien*).
+
+*(Se não lembra o código postal, pode me dizer a região ou bairro para ajudar.)*
+
+    [asked: ausland_plz, ausland_staat]
+
+--- CITIZEN
+---
+O CEP é 51020-000. O país é Brasil mesmo.
+
+--- ASSISTANT
+Você possui **número de título de residência** (como *Aufenthaltstitel*)?
+
+*(Responda apenas "sim" ou "não". Se não tiver, não precisa informar.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+Sim.
+
+--- ASSISTANT
+Qual é o **número do seu título de residência**?
+
+*(Exemplo: *A1234567B* ou *EU-Familienangehörige*)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+Z1M8Q5T3L
+
+--- ASSISTANT
+Tudo pronto! Enviamos seu registro com sucesso.
+
+---
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": null,
+  "neue_ort": null,
+  "einzugsdatum": "01.10.2024",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

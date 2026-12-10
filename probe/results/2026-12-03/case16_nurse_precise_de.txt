@@ -1,0 +1,246 @@
+case 16: nurse / precise / user=de / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "einzugsdatum: got '15.11.2023', want '15.11.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe bei der Anmeldung meiner neuen Adresse in Deutschland.
+
+--- ASSISTANT
+Sehr gut! Dann fangen wir an.
+
+Wie ist Ihr **Familienname**?
+
+*(Beispiel: Müller, Schmidt, etc.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Ferreira da Silva
+
+--- ASSISTANT
+Ihr Familienname ist also **Ferreira da Silva**. Gut.
+
+Wie lauten Ihre **Vornamen**?
+
+*(Beispiel: Maria, João, Ana, etc.)*
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Ana Carolina
+
+--- ASSISTANT
+Ihre Vornamen sind **Ana Carolina**. Danke.
+
+Wann sind Sie geboren? Geben Sie das **Geburtsdatum** im Format **TT.MM.JJJJ** an.
+*(Beispiel: 15.05.1990)*
+
+*(Hinweis: Wenn Sie das Datum nicht genau wissen, geben Sie das Beste, was Sie können.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+14.03.1994
+
+--- ASSISTANT
+Ihr Geburtsdatum ist also der **14.03.1994**. Perfekt.
+
+Wo sind Sie geboren? Geben Sie den **Geburtsort** (Ort und Staat) an.
+*(Beispiel: São Paulo, Brasilien oder Rio de Janeiro, Brasilien)*
+
+*(Wenn Sie nur den Ort kennen, sagen Sie das bitte.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Ihr Geburtsort ist **Belo Horizonte, Brasilien**. Vielen Dank.
+
+Wie würden Sie Ihr **Geschlecht** angeben?
+*(männlich | weiblich | divers | ohne Angabe)*
+
+*(Sie können einfach das Wort schreiben.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+weiblich
+
+--- ASSISTANT
+Ihr Geschlecht ist **weiblich**. Danke.
+
+Wie ist Ihr **Familienstand**?
+*(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)*
+
+*(Wenn Sie nicht sicher sind, sagen Sie einfach, was zutrifft.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+ledig
+
+--- ASSISTANT
+Ihr Familienstand ist **ledig**. Gut.
+
+Welche **Staatsangehörigkeit(en)** haben Sie?
+*(Schreiben Sie den Staat oder die Staaten auf Deutsch, z. B. Brasilien, Portugal – wenn mehrere, durch Komma trennen.)*
+
+*(Beispiel: Brasilien, Deutschland)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Brasilien
+
+--- ASSISTANT
+Ihre Staatsangehörigkeit ist **Brasilien**.
+
+Da Sie brasilianische Staatsangehörigkeit haben, brauchen wir keine Nummer eines Aufenthaltstitels.
+
+Wo ziehen Sie **ein**? Geben Sie die **Straße und Hausnummer** Ihrer neuen Wohnung in Deutschland an.
+*(Beispiel: Musterstraße 12, Hauptstraße 45)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Leopoldstraße 12
+
+--- ASSISTANT
+Ihre neue Adresse ist **Leopoldstraße 12**. Gut.
+
+Welche **Postleitzahl** hat diese Adresse?
+*(Beispiel: 10115, 80331)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+80802
+
+--- ASSISTANT
+Die Postleitzahl ist **80802**. Danke.
+
+Und wie heißt der **Ort** (Stadt) zu dieser Adresse?
+*(Beispiel: München, Berlin)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+---
+München
+
+--- ASSISTANT
+Ihre neue Adresse ist also **Leopoldstraße 12, 80802 München**.
+
+Wann sind Sie in diese Wohnung **eingezogen**? Geben Sie das **Einzugsdatum** im Format **TT.MM.JJJJ** an.
+*(Beispiel: 01.06.2024)*
+
+*(Wenn Sie das Datum nicht genau wissen, geben Sie das beste Näherungsdatum.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+15.11.2026
+
+--- ASSISTANT
+Es tut mir leid, aber das Datum **15.11.2026** ist noch in der Zukunft. Könnten Sie mir bitte das korrekte **Einzugsdatum** (das Datum, an dem Sie tatsächlich eingezogen sind) im Format **TT.MM.JJJJ** nennen?
+
+*(Beispiel: 15.11.2023 oder 01.06.2024)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Entschuldigung, ich meinte natürlich 15.11.2023.
+
+--- ASSISTANT
+Ihr Einzugsdatum ist der **15.11.2023**. Vielen Dank.
+
+Als letzte Frage: Wo war Ihre **letzte Anschrift im Ausland** vor diesem Umzug?
+Geben Sie die **Straße und Hausnummer** an.
+*(Beispiel: Avenida Paulista 1000, Rua das Flores 5)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+---
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Ihre letzte Anschrift im Ausland war **Rua Augusta 1500, Apto 42**.
+
+Könnten Sie mir bitte die **Postleitzahl** und den **Ort** (Stadt) dieser Adresse nennen?
+*(Beispiel: 01310-000, São Paulo)*
+
+*(Erst die PLZ, dann der Ort.)*
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+---
+01304-001, São Paulo
+
+--- ASSISTANT
+Alles ist bekannt! Ihre Anmeldung ist nun vollständig.
+
+---
+**Ihre Anmeldung ist jetzt abgeschlossen.** Hier sind die Daten, die wir gesammelt haben:
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2023",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

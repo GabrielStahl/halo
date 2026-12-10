@@ -1,0 +1,65 @@
+# Frozen subsets of eval.general; the eval reads only these files, never the network.
+# `index` in each row is the row's position in the source file.
+gsm8k:
+  repo: openai/gsm8k
+  license: MIT
+  citation: "Cobbe et al. 2021, Training Verifiers to Solve Math Word Problems, arXiv:2110.14168"
+  revision: 740312add88f781978c0658806c59bc2815b9866
+  file: main/test-00000-of-00001.parquet
+  items: 400
+  # gen.general_check grows both subsets from the pinned files, the first 100 rows kept unchanged. A
+  # candidate overlapping a general SFT row (gen.general_chat output) or a German or Portuguese Aya record
+  # (gen.general_rows.overlapping_indices) is skipped: gsm8k-32, mmlu-3376, mmlu-5296 and mmlu-10720.
+  selection: >-
+    the first 100: random.Random(20261203).sample(range(1319), 100); the other 300 (HAL-56): the remaining rows
+    shuffled with random.Random(20261203), taken in that order; sorted by index; answer is the number after '####'
+gsm8k_confirm:
+  # Family `confirm` of eval.general, sealed before any model was scored on it (seal and drops in gsm8k_confirm.json;
+  # its sha256 is pinned in eval.general.SEALED_SHA256). Same source file and answer reading as gsm8k.
+  source: the gsm8k file above
+  items: 918
+  selection: >-
+    the 919 rows of the source file outside the 400 gsm8k items, sorted by index, less each whose question a message
+    of the general training rows (general_skills_v3, general_skills_v31, general_v2 and the general rows of sft_v31)
+    copies whitespace- and case-folded or overlaps by gen.general_check.screen: gsm8k-32 (near copy of an UltraChat
+    thread in general_v2)
+mmlu:
+  repo: cais/mmlu
+  license: MIT
+  citation: "Hendrycks et al. 2021, Measuring Massive Multitask Language Understanding, ICLR 2021"
+  revision: c30699e8356da336a370243923dbaf21066bb9fe
+  file: all/test-00000-of-00001.parquet
+  items: 400
+  selection: >-
+    the first 100: seed 20261203; each subject's rows shuffled, subjects shuffled, then round-robin over the 57
+    subjects until 100 (1 or 2 per subject). The other 300 (HAL-56): subjects sorted, shuffled with
+    random.Random(20261203); round-robin over them, each subject offering its first-100 rows, then its other rows
+    shuffled with random.Random(f"20261203/{subject}"), until 400 (7 per subject, 8 for one); sorted by index;
+    answer as a letter
+  # Gold kept as upstream ships it, so the subset stays comparable; these rows are known to be wrong there.
+  known_bad_gold:
+    - id: mmlu-13955
+      gold: C
+      correct: A
+      note: samyak jnana is right (correct) knowledge, one of the Three Jewels of Jainism
+ifeval:
+  source: written for this eval
+  items: 300
+  # The first 10 of each type are kept. A later growth added 40 of each other type and 90 language rows: 100
+  # language rows, 75 of them cross-language (25 each answering in de, pt and en, asked in the other two
+  # languages). No added row overlaps a general SFT row or an Aya record.
+  types: [word_limit, language, json_output, bullet_count, forbidden_word]
+  # forbidden_word: `params.words` lists the forbidden word and its inflected forms, matched as whole words and
+  # case-folded; a compound that contains one ("Hundeleben", "Fahrrad") is allowed.
+  # language: each prompt asks for at least three sentences so the stopword detector has enough words; a reply it
+  # cannot place scores neither way. `lang` is the instruction's language; it differs from `params.language` on
+  # the cross-language rows.
+function_call:
+  source: written for this eval
+  items: 20
+legal:
+  source: written for this eval (HAL-48); family `legal` of eval.general, dev only, outside every frozen score
+  items: 30
+  # 10 per language (de, en, pt); `position` instead: the legal question opens the conversation, partway: it follows
+  # a fixed form-filling `history` under the standard prompt of `form_type`. `authority` lists fitting referrals and
+  # is shown to the LLM judge only; the deterministic cues accept any office, counselling service or lawyer.

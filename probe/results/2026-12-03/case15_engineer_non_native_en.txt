@@ -1,0 +1,203 @@
+case 15: engineer / non_native / user=en / opening=none
+{"turns": 12, "finished": true, "json_valid": false, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 3, "wrong_language_turns": 11}
+{
+ "correct": [],
+ "missing": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+---
+Hi! I need help with Anmeldung form for new address. Can you guide me? Obrigado!
+
+--- ASSISTANT
+Claro, com prazer! Vamos começar.
+
+Qual é o seu **sobrenome** completo? (Por exemplo: *Santos* ou *Silva Pereira*)
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+My family name is Santos. Just Santos.
+
+--- ASSISTANT
+Seu **sobrenome** é *Santos*. Muito bem!
+
+Qual é o seu **nome completo** (todos os primeiros nomes, por exemplo: *Maria João* ou *Pedro*)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+My given names are Rafael Augusto. All together.
+
+--- ASSISTANT
+Seus **nomes** são *Rafael Augusto*. Perfeito!
+
+Qual é a sua **data de nascimento**? (Por exemplo: *15.07.1990*)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+My birth date is 03.12.1988. Like this?
+
+--- ASSISTANT
+Sim, assim está correto!
+
+Onde você nasceu? Inclua o **nome da cidade** e o **país** (por exemplo: *Lisboa, Portugal*).
+
+    [asked: geburtsort, ausland_staat]
+
+--- CITIZEN
+---
+I born in Porto Alegre, Brazil. Porto Alegre only, or need more?
+
+--- ASSISTANT
+Para o formulário, basta o nome da cidade e o país.
+
+**Geburtsort:** Porto Alegre, Brasilien.
+
+Agora, qual é o seu **sexo**?
+(Escolha uma opção: *männlich* | *weiblich* | *divers* | *ohne Angabe*)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+männlich. Is correct?
+
+--- ASSISTANT
+Ja, *männlich* ist korrekt.
+
+Wie ist Ihr **Familienstand**?
+(Verheiratet, ledig, verwitwet, geschieden oder eingetragene Lebenspartnerschaft?)
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+I am married. "Verheiratet" I think.
+
+--- ASSISTANT
+Ja, *verheiratet* ist richtig.
+
+Welche **Staatsangehörigkeit(en)** haben Sie?
+(Geben Sie den Namen des Landes oder der Länder auf Deutsch an, getrennt durch Komma, z. B. *Brasilien* oder *Brasilien, Portugal*).
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Only Brazilian. So "Brasilien"?
+
+--- ASSISTANT
+Ja, genau: **Brasilien**.
+
+Wo ist Ihre **neue Adresse**?
+Geben Sie die Straße und Hausnummer an (z. B. *Hauptstraße 12*).
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Königsallee 8. Is in Düsseldorf.
+
+--- ASSISTANT
+**Neue Straße und Hausnummer:** Königsallee 8.
+
+Welche **Postleitzahl** hat diese Adresse? (Zahlen, z. B. *40212*)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+40212. Yes, same as paper.
+
+--- ASSISTANT
+**Neue Postleitzahl:** 40212.
+
+Und der **Ort** (Stadtname)?
+(Beispiel: *Düsseldorf*)
+
+---
+*Fast fertig!*
+Wann sind Sie in diese neue Wohnung **eingezogen**?
+(Geben Sie das Datum im Format *TT.MM.JJJJ* an, z. B. *15.10.2023*).
+
+    [asked: neue_ort, einzugsdatum]
+
+--- CITIZEN
+---
+Ort is Düsseldorf. Einzugsdatum is 01.11.2026. Future date, but is correct.
+
+--- ASSISTANT
+Alles klar!
+
+Da Sie die Staatsangehörigkeit *Brasilien* haben (kein EU-/EWR-Staat oder Schweiz), brauchen wir noch:
+**Nummer Ihres Aufenthaltstitels** (falls vorhanden).
+*(Beispiel: *A1234567B* oder *keine Angabe, wenn noch kein Titel*)*
+
+---
+*Fast geschafft!* Wo war Ihre **letzte Adresse im Ausland**?
+Geben Sie die Straße und Hausnummer an (z. B. *Rua Principal 45*).
+
+    [asked: aufenthaltstitel_nummer, ausland_strasse_hausnummer]
+
+--- CITIZEN
+---
+My residence permit number is X3B6W1K8D. Last address abroad is Rua dos Andradas 1234. In Porto Alegre.
+
+--- ASSISTANT
+**Aufenthaltstitel-Nummer:** X3B6W1K8D.
+
+**Letzte Anschrift im Ausland:**
+- Straße und Hausnummer: *Rua dos Andradas 1234*
+- Ort: *Porto Alegre*
+- Staat: *Brasilien*
+
+---
+*Alles erledigt!* Hier ist Ihr ausgefülltes Formular:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90010-000",  // Standard-PLZ für Porto Alegre (falls nicht bekannt)
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

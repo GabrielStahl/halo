@@ -1,0 +1,219 @@
+case 13: engineer / terse / user=en / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 14}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Need help registering new address.
+
+--- ASSISTANT
+Gut! Welche ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Santos.
+
+--- ASSISTANT
+Wie lauten Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Rafael Augusto.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum, z. B. 07.05.1947)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988.
+
+--- ASSISTANT
+Wo sind Sie geboren? (Stadt und Land, z. B. São Paulo, Brasilien)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Don’t know format. Porto Alegre, Brazil.
+
+--- ASSISTANT
+Wo sind Sie geboren? (Stadt und Land in deutscher Schreibweise, z. B. Porto Alegre, Brasilien)
+
+*(Ich weiß bereits: Familienname: Santos, Vornamen: Rafael Augusto, Geburtsdatum: 03.12.1988.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Wie würden Sie Ihr Geschlecht angeben?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Männlich.
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Verheiratet.
+
+--- ASSISTANT
+Welche Staatsangehörigkeit(en) haben Sie?
+*(Beispiel: Brasilien, Deutschland – wenn mehrere, durch Komma trennen.)*
+
+*(Bisher bekannt: Familienname: Santos, Vornamen: Rafael Augusto, Geburtsdatum: 03.12.1988, Geburtsort: Porto Alegre, Brasilien, Geschlecht: männlich, Familienstand: verheiratet.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ziehen Sie jetzt ein? (Straße und Hausnummer, z. B. *Musterstraße 12*)
+
+*(Bisher bekannt: Staatsangehörigkeit: Brasilien.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8.
+
+--- ASSISTANT
+Welche Postleitzahl hat Ihre neue Adresse? *(Zahl, z. B. 10115)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212.
+
+--- ASSISTANT
+Welche Stadt ist Ihre neue Adresse? *(Stadtname, z. B. Düsseldorf)*
+
+*(Bisher bekannt: Straße: Königsallee 8, PLZ: 40212.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Düsseldorf.
+
+--- ASSISTANT
+Wann sind Sie in die neue Wohnung eingezogen? *(Datum, z. B. 15.10.2023)*
+
+*(Bisher bekannt: Stadt: Düsseldorf.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.11.2026.
+
+--- ASSISTANT
+Welche Straße und Hausnummer hatten Sie zuletzt im Ausland? *(z. B. *Rua Principal 45*)*
+
+*(Bisher bekannt: Einzugsdatum: 01.11.2026.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234.
+
+--- ASSISTANT
+Welche Postleitzahl hatte Ihre letzte Adresse im Ausland? *(Zahl, z. B. 90690)*
+
+*(Bisher bekannt: Straße: Rua dos Andradas 1234.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008.
+
+--- ASSISTANT
+Welche Stadt war Ihre letzte Adresse im Ausland? *(Stadtname, z. B. Porto Alegre)*
+
+*(Bisher bekannt: Postleitzahl: 90020-008.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Porto Alegre.
+
+--- ASSISTANT
+Haben Sie eine Aufenthaltserlaubnis in Deutschland? Falls ja, geben Sie die Nummer an. *(Nur falls nicht EU/EEA/Schweiz-Staatsangehörigkeit – hier: Brasilien.)*
+
+*(Bisher bekannt: letzte Adresse: Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+X3B6W1K8D.
+
+--- ASSISTANT
+Hier ist das zusammengefasst, was wir haben:
+
+- Familienname: Santos
+- Vornamen: Rafael Augusto
+- Geburtsdatum: 03.12.1988
+- Geburtsort: Porto Alegre, Brasilien
+- Geschlecht: männlich
+- Familienstand: verheiratet
+- Staatsangehörigkeit: Brasilien
+- Neue Adresse: Königsallee 8, 40212, Düsseldorf
+- Einzugsdatum: 01.11.2026
+- Letzte Adresse im Ausland: Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+- Aufenthaltserlaubnisnummer: X3B6W1K8D
+
+Ich hoffe, das hilft Ihnen weiter! Viel Erfolg beim Ausfüllen.
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

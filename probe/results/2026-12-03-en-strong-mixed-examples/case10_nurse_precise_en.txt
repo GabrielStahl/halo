@@ -1,0 +1,246 @@
+case 10: nurse / precise / user=en / opening=none
+{"turns": 19, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 3, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 19}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "geschlecht: got 'ohne Angabe', want 'weiblich'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi, I need help registering my new address in Germany.
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Wie sind Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Wie ist Ihr Geburtsdatum? (Tag, Monat, Jahr)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Wo und in welchem Staat sind Sie geboren? (Ort und Land auf Deutsch)
+
+Beispiel: "São Paulo, Brasilien"
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+I don’t know what to choose from that list.
+
+--- ASSISTANT
+In diesem Fall können Sie **"ohne Angabe"** wählen.
+
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+Welche Staatsangehörigkeit oder Staatsangehörigkeiten haben Sie?
+(Geben Sie den Staat oder die Staaten auf Deutsch an, z. B. "Brasilien" oder "Brasilien, Portugal".)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung?
+(Geben Sie Straße und Hausnummer zusammen an, z. B. "Musterstraße 123")
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Welche Postleitzahl hat Ihre neue Wohnung? (Nur die Zahlen, z. B. 10115)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Wie heißt der Ort Ihrer neuen Wohnung? (Nur der Name der Stadt, z. B. "München")
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+Wann sind Sie in Ihre neue Wohnung eingezogen? (Tag, Monat, Jahr, z. B. 01.01.2024)
+
+*(Falls Sie noch nicht eingezogen sind, geben Sie das Datum des geplanten Einzugs an.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Da Sie noch nicht eingezogen sind, bitte ich Sie, das **tatsächliche Einzugsdatum** oder das Datum der **Anmeldung** (falls Sie bereits einen Termin haben) anzugeben.
+
+Geben Sie bitte das korrekte Datum an, an dem Sie in die Wohnung ziehen oder sich anmelden werden (z. B. **15.11.2023** oder das aktuelle Datum, falls Sie heute einziehen).
+
+---
+*Hinweis: Die Anmeldung muss in der Regel **vor** dem Einzug erfolgen. Falls Sie noch nicht eingezogen sind, können Sie stattdessen das Datum der Anmeldung angeben.*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+I don’t know the exact date yet. Should I use today’s date instead?
+
+--- ASSISTANT
+Ja, Sie können **heute** als Einzugsdatum angeben, wenn Sie sich noch nicht sicher sind.
+
+Wann ist heute? (Tag, Monat, Jahr, z. B. **15.10.2023**)
+
+---
+*Falls Sie später noch korrigieren müssen, können Sie das beim Bürgeramt nachholen.*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+I don’t know today’s date in that format.
+
+--- ASSISTANT
+Geben Sie mir einfach das heutige Datum in der Form, die Sie kennen (z. B. "15. Oktober 2023" oder "10/15/2023"), und ich formatiere es für Sie.
+
+Oder möchten Sie stattdessen ein anderes Datum verwenden?
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+I’ll use 15.11.2026 as planned. That’s the move-in date I have.
+
+--- ASSISTANT
+Geben Sie bitte die Straße und Hausnummer Ihrer letzten Wohnung **im Ausland** an (z. B. "Rua Principal 45").
+
+*(Falls Sie keine feste Adresse hatten, sagen Sie Bescheid.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Welche Postleitzahl hatte Ihre letzte Wohnung in Brasilien? (Nur die Zahlen, z. B. 30150-000)
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+Wie heißt der Ort Ihrer letzten Wohnung in Brasilien? (Nur der Name der Stadt, z. B. "Belo Horizonte")
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+Da Sie die Staatsangehörigkeit **Brasilien** haben, benötigen wir **keine Aufenthaltstitelnummer**.
+
+---
+**Zusammenfassung der bekannten Daten:**
+- Familienname: Ferreira da Silva
+- Vornamen: Ana Carolina
+- Geburtsdatum: 14.03.1994
+- Geburtsort: Belo Horizonte, Brasilien
+- Geschlecht: ohne Angabe
+- Familienstand: ledig
+- Staatsangehörigkeit: Brasilien
+- Neue Wohnung: Leopoldstraße 12, 80802 München
+- Einzugsdatum: 15.11.2026
+- Letzte Anschrift: Rua Augusta 1500, Apto 42, 01304-001 São Paulo, Brasilien
+
+Falls alles korrekt ist, sende ich Ihnen die Daten im richtigen Format.
+
+Können Sie mir noch bestätigen, ob die Daten vollständig und richtig sind?
+
+    [asked: -]
+
+--- CITIZEN
+The data is correct, but I do have a residence permit number: Y7K4P2N9R.
+
+--- ASSISTANT
+Danke für die Information!
+
+Hier sind die Daten im korrekten Format für die Anmeldung:
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "ohne Angabe",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+Viel Erfolg bei der Anmeldung! Falls Sie noch Fragen haben, können Sie sich direkt an das Bürgeramt wenden.
+
+    [asked: -]

@@ -1,0 +1,206 @@
+case 12: dual_citizen / rambling / user=en / opening=none
+{"turns": 12, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 12}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geschlecht",
+  "neue_ort",
+  "ausland_plz"
+ ]
+}
+
+--- CITIZEN
+Hey! So, I just moved to Heidelberg and I need to register my new address here. My mom keeps calling me to ask if I've done it yet, but I have no idea where to start. Can you help me with the form?
+
+--- ASSISTANT
+Claro! Vamos começar. Qual é o seu **nome de família** (sobrenome)?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oh, right! My last name is Rossi Pereira—it’s a mouthful, I know. My dad’s Italian side is Rossi, and my mom’s Brazilian side is Pereira. They always joke that I got the longest possible combo. So yeah, Rossi Pereira.
+
+--- ASSISTANT
+Seu **nome de família** é então **"Rossi Pereira"**?
+
+Agora, quais são seus **nomes de batismo** (primeiro e meio, se houver)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Oh, just Lucas! No middle name—my parents thought it was too complicated already with the double last name, haha. So yeah, Lucas Rossi Pereira.
+
+--- ASSISTANT
+Entendido. Seu nome completo é então **"Lucas Rossi Pereira"**.
+
+Qual é a sua **data de nascimento** (dia, mês, ano)? Por exemplo: 15.03.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+Oh, right! I was born on August 22, 2001. My mom always says I was her little summer baby, even though it’s winter in Brazil then—she loves that kind of stuff. So yeah, 22.08.2001.
+
+--- ASSISTANT
+Seu **data de nascimento** é então **"22.08.2001"**.
+
+Onde você nasceu? Me diga a **cidade** e o **país** (por exemplo: "São Paulo, Brasilien").
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Oh, I was born in Curitiba, Brazil! My whole family’s from there—well, except my dad’s side, who’s from Italy. It’s freezing there right now, by the way, but I’m already missing the pão de queijo. Anyway, Curitiba, Brazil.
+
+--- ASSISTANT
+Seu **lugar de nascimento** é então **"Curitiba, Brasilien"**.
+
+Qual é o seu **sexo**? Escolha uma opção:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Oh, male! So, "männlich," right? My cousin always jokes that I have to pick the "default" option, haha.
+
+--- ASSISTANT
+Seu **sexo** é **"männlich"**.
+
+Qual é o seu **estado civil**? Escolha uma opção:
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh, single! "Ledig," I think? My grandma keeps asking when I’ll bring someone home, but for now, it’s just me and my plants. So yeah, ledig.
+
+--- ASSISTANT
+Seu **estado civil** é **"ledig"**.
+
+Qual é a sua **nacionalidade**? (Por exemplo: "Brasilien, Italien" se você tem dupla nacionalidade).
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Oh, I have both Brazilian and Italian citizenship! My dad’s from Italy, so I got his passport too. It’s handy for traveling, but now I have to figure out taxes in two countries—fun, right? So yeah, Brasilien, Italien.
+
+--- ASSISTANT
+Sua **nacionalidade** é então **"Brasilien, Italien"**.
+
+Qual é a **data de entrada** (quando você se mudou para Heidelberg)? Por exemplo: 10.10.2023.
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Oh, I moved in on September 28, 2026! The place was a mess at first—still unpacking boxes, honestly. My mom sent me a care package with brigadeiros to "celebrate," but I think she just wanted an excuse to check if I’m eating properly. So yeah, 28.09.2026.
+
+--- ASSISTANT
+Seu **data de entrada** é **"28.09.2026"**.
+
+Agora, qual é o **endereço novo** (rua e número) onde você mora em Heidelberg? Por exemplo: "Hauptstraße 42".
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Oh, it’s Hauptstraße 45! The building’s super old but charming—my landlord says it’s from the 1800s. I keep getting lost in the stairwell, though. Also, the bakery downstairs smells amazing in the mornings. So yeah, Hauptstraße 45.
+
+--- ASSISTANT
+Seu **endereço novo** é então **"Hauptstraße 45"**.
+
+Qual é o **código postal** (PLZ) de Heidelberg? (Por exemplo: 69120).
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+Oh, the postal code is 69117! I had to memorize it for all the online forms—Amazon deliveries were a nightmare at first. My first package got sent to the wrong building, and the neighbor still gives me side-eye.
+
+--- ASSISTANT
+Seu **código postal novo** é **"69117"**.
+
+Qual é a **cidade** do seu novo endereço? (Você já disse Heidelberg, mas confirmo: **"Heidelberg"**).
+
+---
+Agora, qual era o seu **endereço anterior no exterior** (rua e número)? Por exemplo: "Rua das Flores 123, São Paulo, Brasilien".
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Oh, my old address was Rua XV de Novembro 700, Curitiba, Brazil! It’s this big avenue downtown—my grandma lives nearby, and she’d always send me to buy groceries for her. The postcode was 80020-310, by the way.
+
+--- ASSISTANT
+Seu **endereço anterior no exterior** é então:
+- Rua: **"Rua XV de Novembro 700"**
+- Código postal: **"80020-310"**
+- Cidade: **"Curitiba"**
+- País: **"Brasilien"** (já confirmado).
+
+---
+Como você possui **dupla nacionalidade (Brasilien, Italien)**, **não é necessário** informar o número do título de residência.
+
+---
+Resumo dos dados:
+- Nome completo: Lucas Rossi Pereira
+- Data de nascimento: 22.08.2001
+- Local de nascimento: Curitiba, Brasilien
+- Sexo: männlich
+- Estado civil: ledig
+- Nacionalidade: Brasilien, Italien
+- Novo endereço: Hauptstraße 45, 69117, Heidelberg
+- Data de entrada: 28.09.2026
+- Último endereço: Rua XV de Novembro 700, 80020-310, Curitiba, Brasilien
+
+---
+Ficou tudo claro? Vou fechar os dados agora. Obrigado pela paciência! 😊
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

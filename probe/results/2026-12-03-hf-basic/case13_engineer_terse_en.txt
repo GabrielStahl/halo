@@ -1,0 +1,235 @@
+case 13: engineer / terse / user=en / opening=none
+{"turns": 18, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 18}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geburtsort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Need help registering my new address.
+
+--- ASSISTANT
+Gut, ich helfe Ihnen gerne dabei. Lassen Sie uns starten:
+
+Wie ist Ihr **Familienname**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Santos.
+
+--- ASSISTANT
+Wie lauten Ihre **Vornamen**? (z. B. "Maria", "Juan Carlos")
+
+    [asked: vornamen]
+
+--- CITIZEN
+Rafael Augusto.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Tag, Monat, Jahr – z. B. **05.03.1990**)
+
+*(Beispiel: Wenn Ihr Geburtstag der 12. Oktober 1985 war, schreiben Sie **12.10.1985**.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988.
+
+--- ASSISTANT
+Wo sind Sie geboren? (Ort + Staat, z. B. **"Berlin, Deutschland"** oder **"Lima, Peru"**)
+
+*(Wenn Sie nur den Ort kennen, sagen Sie das bitte.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Don’t know the German name for the state. Born in Porto Alegre, Brazil.
+
+--- ASSISTANT
+In welchem **Geschlecht** möchten Sie sich eintragen lassen?
+(männlich | weiblich | divers | ohne Angabe)
+
+*(Sie können einfach die Zahl der Option wählen, z. B. "1" für männlich.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+1.
+
+--- ASSISTANT
+Wie ist Ihr **Familienstand**?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+*(Wählen Sie bitte die passende Zahl: 1 = ledig, 2 = verheiratet, etc.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+2.
+
+--- ASSISTANT
+Wie lautet Ihre **Staatsangehörigkeit**?
+*(Schreiben Sie den Namen des Landes auf Deutsch, z. B. "Brasilien". Falls Sie mehrere haben, trennen Sie sie mit einem Komma, z. B. "Brasilien, Deutschland".)*
+
+*(Sie haben bereits Brasilien als Geburtsland genannt – ist das auch Ihre Staatsangehörigkeit?)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ist Ihre **neue Wohnung**?
+*(Straße + Hausnummer, z. B. "Musterstraße 12A")*
+
+*(Falls Sie noch nicht genau wissen, welche Adresse Sie angeben sollen, sagen Sie es mir.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8.
+
+--- ASSISTANT
+Wie lautet die **Postleitzahl** Ihrer neuen Wohnung? (z. B. **40212** für Köln)
+
+*(Wenn Sie die PLZ noch nicht kennen, sagen Sie es mir.)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212.
+
+--- ASSISTANT
+Wie heißt der **Ort** Ihrer neuen Wohnung?
+*(z. B. "Köln", "Hamburg")*
+
+*(Sie haben bereits "Königsallee" genannt – jetzt fehlt der Name der Stadt.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Düsseldorf.
+
+--- ASSISTANT
+Wann sind Sie in die neue Wohnung eingezogen?
+*(Datum im Format **TT.MM.JJJJ**, z. B. **15.10.2023**)
+
+*(Falls Sie noch nicht genau wissen, wann Sie eingezogen sind, geben Sie das früheste mögliche Datum an.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.11.2026.
+
+--- ASSISTANT
+Ihre letzte Anschrift **im Ausland** – welche Straße und Hausnummer hatten Sie dort?
+*(z. B. "Rua das Flores 45")*
+
+*(Falls Sie die genaue Adresse nicht mehr wissen, sagen Sie es mir.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234.
+
+--- ASSISTANT
+Wie lautet die **Postleitzahl** Ihrer letzten Anschrift im Ausland?
+*(z. B. **90010-000** für Porto Alegre, Brasilien)*
+
+*(Falls Sie sie nicht mehr wissen, sagen Sie es mir.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008.
+
+--- ASSISTANT
+Wie heißt der **Ort** Ihrer letzten Anschrift im Ausland?
+*(z. B. "Porto Alegre")*
+
+*(Sie haben bereits "Rua dos Andradas" genannt – jetzt fehlt der Name der Stadt.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Porto Alegre.
+
+--- ASSISTANT
+Ihre letzte Anschrift war in **Brasilien** – stimmt das?
+
+*(Falls ja, fehlt nur noch die Frage nach Ihrem Aufenthaltstitel, falls zutreffend.)*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Yes.
+
+--- ASSISTANT
+Haben Sie **keine Staatsangehörigkeit eines EU-/EWR-Staates oder der Schweiz**?
+*(Antwort: ja oder nein)*
+
+*(Falls ja, brauchen wir die Nummer Ihres Aufenthaltstitels.)*
+
+    [asked: -]
+
+--- CITIZEN
+Yes.
+
+--- ASSISTANT
+Wie lautet die **Nummer Ihres Aufenthaltstitels**?
+*(z. B. "A1234567B" oder "EU-Bluecard 123456789")*
+
+*(Falls Sie keinen Aufenthaltstitel haben, sagen Sie es mir.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+X3B6W1K8D.
+
+--- ASSISTANT
+Alles ist erfasst! Hier ist Ihr ausgefülltes Formular:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

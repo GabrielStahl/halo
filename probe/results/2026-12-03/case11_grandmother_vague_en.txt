@@ -1,0 +1,292 @@
+case 11: grandmother / vague / user=en / opening=none
+{"turns": 22, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 2, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 22}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "familienstand: got 'ver Witwet', want 'verwitwet'",
+  "ausland_plz: got '51020', want '51020-000'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "staatsangehoerigkeit",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hi! I just moved to Germany and need help filling out the address registration form.
+
+--- ASSISTANT
+Alles klar! Lassen Sie uns loslegen.
+
+Wie ist Ihr **Familienname**? (Ihr Nachname)
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Danke! Und wie lauten Ihre **Vornamen**? (Nur die Vornamen, die Sie offiziell tragen)
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Gut. Wann sind Sie geboren? (Tag, Monat, Jahr, z. B. **15.05.1990**)
+
+*(Beispiel: Wenn heute der 20. Oktober 2023 ist, könnte Ihr Geburtsdatum z. B. **03.03.1985** sein.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+In May of '47.
+
+--- ASSISTANT
+Welcher Tag im Mai? (Zahl, z. B. **15** für den 15. Mai)
+
+*(Beispiel: "12. Mai 1947" → **12.05.1947**)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+7th. So 07.05.1947.
+
+--- ASSISTANT
+Perfekt! Wo sind Sie geboren? (Ort und Staat, z. B. **Lissabon, Portugal**)
+
+*(Wenn der Ort nicht auf Deutsch ist, schreiben Sie ihn einfach auf Deutsch oder wie er auf dem Geburtsdokument steht.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife.
+
+--- ASSISTANT
+Und in welchem **Staat**? (Z. B. **Brasilien**)
+
+*(Recife liegt in Brasilien.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Brazil.
+
+--- ASSISTANT
+Danke! Auf Deutsch heißt es **Brasilien**.
+
+Wie ist Ihr **Geschlecht**?
+Optionen:
+- männlich
+- weiblich
+- divers
+- ohne Angabe
+
+*(Sie können auch einfach "weiblich" oder "männlich" sagen, wenn Sie sich sicher sind.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Female.
+
+--- ASSISTANT
+Auf Deutsch heißt das **"weiblich"**.
+
+Wie ist Ihr **Familienstand**?
+Optionen:
+- ledig
+- verheiratet
+- verwitwet
+- geschieden
+- eingetragene Lebenspartnerschaft
+
+*(Wenn Sie z. B. unverheiratet sind, sagen Sie einfach "ledig".)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+Widowed.
+
+--- ASSISTANT
+Auf Deutsch heißt das **"ver Witwet"**.
+
+Haben Sie die **Staatsangehörigkeit** eines EU-/EWR-Staates oder der Schweiz?
+*(Falls ja, brauchen wir keine Aufenthaltstitel-Nummer. Falls nein, geben Sie mir bitte die Nummer Ihres Aufenthaltstitels.)*
+
+*(Antworten Sie einfach mit "Ja" oder "Nein".)*
+
+    [asked: staatsangehoerigkeit, aufenthaltstitel_nummer]
+
+--- CITIZEN
+No.
+
+--- ASSISTANT
+Kein Problem. Könnten Sie mir bitte die **Nummer Ihres Aufenthaltstitels** geben?
+*(Beispiel: "A1234567" oder "EU-FAM-2023-00123")*
+
+*(Falls Sie den Aufenthaltstitel nicht parat haben, können Sie auch "nicht bekannt" sagen, aber dann müssen wir später ggf. eine andere Lösung finden.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Z1M8Q5T3L.
+
+--- ASSISTANT
+Gut. Wo ist Ihre **neue Wohnung**?
+- Straße und Hausnummer (z. B. **Musterstraße 12**)
+
+*(Schreiben Sie es genau so, wie es auf dem Mietvertrag oder der Rechnung steht.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3.
+
+--- ASSISTANT
+Welche **Postleitzahl** hat Ihre neue Wohnung? (Zahlen, z. B. **10115**)
+
+*(Falls Sie es nicht wissen, können Sie auch die Adresse googeln.)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435.
+
+--- ASSISTANT
+Und welcher **Ort**? (Stadt oder Gemeinde, z. B. **Berlin**)
+
+*(Beispiel: "Berlin", "München", "Hamburg" oder ein anderer Ort.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin.
+
+--- ASSISTANT
+Wann sind Sie in Ihre neue Wohnung **eingezogen**? (Datum, z. B. **20.10.2023**)
+
+*(Wenn Sie heute eingezogen sind, schreiben Sie das heutige Datum.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+At the start of October.
+
+--- ASSISTANT
+Welcher Tag im Oktober? (Zahl, z. B. **01** für den 1. Oktober)
+
+*(Beispiel: "1. Oktober 2023" → **01.10.2023**)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+1st. So 01.10.2026.
+
+--- ASSISTANT
+Das Datum klingt etwas ungewöhnlich – sind Sie sich sicher, dass Sie am **01.10.2026** eingezogen sind?
+*(Falls ja, dann gut. Falls nein, geben Sie bitte das korrekte Datum an, z. B. **01.10.2023**.)*
+
+*(Falls Sie sich nicht sicher sind, können Sie auch sagen, ob es 2023 oder ein anderes Jahr war.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Yes, 2026. I moved just now.
+
+--- ASSISTANT
+Alles klar! Dann nehmen wir das Datum als **01.10.2026** an.
+
+Jetzt zur **letzten Anschrift im Ausland**:
+- Straße und Hausnummer (z. B. **Rua Oliveira 45**)
+
+*(Schreiben Sie es genau so, wie es auf alten Dokumenten steht.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Avenida Boa Viagem.
+
+--- ASSISTANT
+Und die **Hausnummer**? (Z. B. **123** oder **A**)
+
+*(Manche Straßen haben Buchstaben oder keine Hausnummern – geben Sie einfach, was zutrifft.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+2200.
+
+--- ASSISTANT
+Welche **Postleitzahl** hatte Ihre letzte Anschrift im Ausland? (Zahlen, z. B. **54321**)
+
+*(Falls Sie es nicht wissen, können Sie auch den Ort googeln.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000.
+
+--- ASSISTANT
+Die Postleitzahl in Brasilien hat meist nur **5 Ziffern** (z. B. **51020**).
+Können Sie mir bitte die korrekte **5-stellige PLZ** geben?
+
+*(Falls Sie unsicher sind, können Sie auch den genauen Ort nennen, z. B. "Recife".)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020. I think that's it.
+
+--- ASSISTANT
+Perfekt! Und der **Ort** in Brasilien? (Stadt oder Gemeinde, z. B. **Recife**)
+
+*(Falls Sie den genauen Namen nicht wissen, reicht auch ein bekanntes Viertel oder die Region.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Recife.
+
+--- ASSISTANT
+Alles ist jetzt vollständig ausgefüllt!
+
+Hier ist Ihre **Anmeldung bei der Meldebehörde** als JSON:
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ver Witwet",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Z1M8Q5T3L"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,199 @@
+case 10: nurse / precise / user=en / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 15}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_plz: got '01304', want '01304-001'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "neue_ort"
+ ]
+}
+
+--- CITIZEN
+Hi! I need help registering my new address in Germany.
+
+--- ASSISTANT
+Qual é o seu sobrenome?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Qual é o seu primeiro nome?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Qual é a sua data de nascimento (dia, mês, ano)?
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14 March 1994
+
+--- ASSISTANT
+Onde você nasceu? Inclua o nome da cidade e do país.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brazil
+
+--- ASSISTANT
+Qual é o seu gênero?
+Opções: masculino | feminino | diverso | sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+I don’t know the German terms for the options. Could you clarify?
+
+--- ASSISTANT
+As opções em português são:
+- homem
+- mulher
+- diverso
+- sem informação
+
+Qual delas se aplica a você?
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Mulher
+
+--- ASSISTANT
+Qual é o seu estado civil agora?
+Opções: solteira | casada | viúva | divorciada | parceria registrada
+
+E você tem nacionalidade de algum país da União Europeia, Espaço Econômico Europeu ou Suíça? (Sim/Não)
+
+    [asked: familienstand, staatsangehoerigkeit]
+
+--- CITIZEN
+Solteira.
+Não.
+
+--- ASSISTANT
+Qual é o número do seu título de residência (se aplicável)? Se você não tem, digite "nenhum".
+
+*(Caso não saiba, pode pular esta pergunta por enquanto.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Y7K4P2N9R
+
+--- ASSISTANT
+Qual é a nova rua e número da sua residência em Alemanha?
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Qual é o código postal da sua nova residência?
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Qual é a data em que você se mudou para essa nova residência? (dia, mês, ano)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15 November 2026
+
+--- ASSISTANT
+Qual era a rua e número da sua última residência no exterior?
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Qual era o código postal e a cidade da sua última residência no exterior?
+
+*(Exemplo: "01234, São Paulo")*
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+01304-001, São Paulo
+
+--- ASSISTANT
+Qual era o país da sua última residência no exterior? (em alemão)
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados que você forneceu:
+
+- **Sobrenome:** Ferreira da Silva
+- **Nome:** Ana Carolina
+- **Data de nascimento:** 14.03.1994
+- **Local de nascimento:** Belo Horizonte, Brasilien
+- **Gênero:** weiblich
+- **Estado civil:** ledig
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Leopoldstraße 12, 80802, München
+- **Data de mudança:** 15.11.2026
+- **Última residência no exterior:** Rua Augusta 1500, Apto 42, 01304-001, São Paulo, Brasilien
+- **Número do título de residência:** Y7K4P2N9R
+
+Por favor, verifique se tudo está correto antes de prosseguir.
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,118 @@
+case 14: nurse / rambling / user=en / opening=most
+{"turns": 6, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 6}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta 1500, 42', want 'Rua Augusta 1500, apto 42'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oh wow, this form is already making me nervous! Okay, so my full name is Ana Carolina Ferreira da Silva—yes, the "da Silva" is part of my family name, my dad was so proud of that. I was born on March 14th, 1994, in Belo Horizonte, Brazil. I’m moving to Leopoldstraße 12 in 80802 München—such a fancy address, right? The move-in date is November 15th, 2026, though I’m already stressing about the weather that time of year. My mom says I should’ve planned for summer, but what can you do? Oh, and I’m Brazilian, just in case that wasn’t obvious from the name!
+
+--- ASSISTANT
+Qual é o seu estado civil? (você pode escolher entre: solteira, casada, viúva, divorciada ou parceria registrada)
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh, right! I’m single—no ring, no drama, just me and my plants. My grandma keeps asking when I’ll bring someone home, but I told her Germany is for focusing on my career first. She still sends me photos of random guys from the neighborhood, though. Bless her.
+
+--- ASSISTANT
+Qual é o seu gênero? (você pode escolher entre: masculino, feminino, diverso ou sem informação)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Oh, I’m female! Sorry, I thought that was obvious—my mom always says I have "classic feminine energy," whatever that means. She’s the type to buy me pink everything, even for moving boxes. Not that I’m complaining, pink is cute.
+
+--- ASSISTANT
+Qual foi o seu endereço anterior no exterior? (rua e número, cidade, código postal e país)
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Oh, right! My last place was Rua Augusta 1500, apartment 42—such a tiny place, but the view of São Paulo’s skyline was amazing. The postal code was 01304-001, and of course, the country was Brazil. My brother still lives there, actually. He says the neighbors are loud, but I miss the noise—Munich feels so quiet sometimes!
+
+--- ASSISTANT
+Qual é o seu número de título de residência? (apenas se você não tiver nacionalidade da UE, EEE ou suíça)
+
+*(Se você não tiver esse número, podemos pular essa pergunta.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+---
+Oh, right! It’s Y7K4P2N9R—wrote it down on like three sticky notes so I wouldn’t forget. My cousin told me to memorize it like a phone number, but honestly, I just panic every time I see forms. Hope that’s the right one!
+
+--- ASSISTANT
+Qual é o seu status civil? (você pode escolher entre: solteira, casada, viúva, divorciada ou parceria registrada)?
+
+*(Eu já tenho o resto das informações, como nome, data de nascimento, endereço atual e anterior.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh, sorry—I already told you, didn’t I? I’m single! My aunt keeps sending me links to dating apps "just in case," but I’m too busy unpacking boxes to even think about that. Maybe next year!
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados que você forneceu:
+
+- **Nome completo:** Ana Carolina Ferreira da Silva
+- **Data de nascimento:** 14.03.1994
+- **Local de nascimento:** Belo Horizonte, Brasil
+- **Gênero:** feminino
+- **Estado civil:** solteira
+- **Nacionalidade:** Brasil
+- **Endereço novo:** Leopoldstraße 12, 80802, München
+- **Data de mudança:** 15.11.2026
+- **Endereço anterior no exterior:** Rua Augusta 1500, 42, 01304-001, São Paulo, Brasil
+- **Número de título de residência:** Y7K4P2N9R
+
+Espero que a mudança para Munique seja tranquila! Se precisar de mais alguma coisa, é só me chamar.
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+    [asked: -]

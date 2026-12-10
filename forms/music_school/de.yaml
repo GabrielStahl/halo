@@ -1,0 +1,79 @@
+form_type: music_school
+language: de
+title: "Anmeldung an der Musikschule"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: instrument
+    label: {de: "Instrument oder Fach", pt: "instrumento ou matéria", en: "instrument or subject"}
+    type: enum
+    options: [klavier, gitarre, geige, schlagzeug, gesang]
+    option_labels:
+      klavier: {de: "Klavier", pt: "piano", en: "piano"}
+      gitarre: {de: "Gitarre", pt: "violão", en: "guitar"}
+      geige: {de: "Geige", pt: "violino", en: "violin"}
+      schlagzeug: {de: "Schlagzeug", pt: "bateria", en: "drums"}
+      gesang: {de: "Gesang", pt: "canto", en: "singing"}
+    required: true
+  - name: lesson_length
+    label: {de: "Länge einer Unterrichtsstunde", pt: "duração de cada aula", en: "length of each lesson"}
+    type: enum
+    options: [kurz, mittel, lang]
+    option_labels:
+      kurz: {de: "30 Minuten", pt: "30 minutos", en: "30 minutes"}
+      mittel: {de: "45 Minuten", pt: "45 minutos", en: "45 minutes"}
+      lang: {de: "60 Minuten", pt: "60 minutos", en: "60 minutes"}
+    required: true
+  - name: preferred_weekday
+    label: {de: "bevorzugter Wochentag", pt: "dia da semana preferido", en: "preferred day of the week"}
+    type: enum
+    options: [montag, dienstag, mittwoch, donnerstag, freitag]
+    option_labels:
+      montag: {de: "Montag", pt: "segunda-feira", en: "Monday"}
+      dienstag: {de: "Dienstag", pt: "terça-feira", en: "Tuesday"}
+      mittwoch: {de: "Mittwoch", pt: "quarta-feira", en: "Wednesday"}
+      donnerstag: {de: "Donnerstag", pt: "quinta-feira", en: "Thursday"}
+      freitag: {de: "Freitag", pt: "sexta-feira", en: "Friday"}
+    required: true
+  - name: preferred_time
+    label: {de: "bevorzugte Tageszeit", pt: "horário preferido", en: "preferred time of day"}
+    type: enum
+    options: [nachmittags, abends]
+    option_labels:
+      nachmittags: {de: "nachmittags", pt: "à tarde", en: "afternoons"}
+      abends: {de: "abends", pt: "à noite", en: "evenings"}
+    required: true
+  - name: owns_instrument
+    label: {de: "besitzt ein eigenes Instrument", pt: "tem instrumento próprio", en: "owns an instrument"}
+    type: bool
+    required: true
+  - name: wants_loan_instrument
+    label: {de: "möchte ein Leihinstrument der Musikschule", pt: "quer pegar um instrumento emprestado da escola", en: "wants to borrow an instrument from the school"}
+    type: bool
+    required_if: {field: owns_instrument, in: [false]}
+  - name: household_income
+    label: {de: "monatliches Haushaltseinkommen netto in Euro", pt: "renda líquida mensal da família em euros", en: "monthly net household income in euros"}
+    type: number
+    required: true

@@ -1,0 +1,212 @@
+case 2: engineer / rambling / user=pt / opening=none
+{"turns": 13, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "einzugsdatum: got '01.11.2023', want '01.11.2026'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Tudo bem? Então, eu acabei de me mudar pra cá e preciso fazer aquele registro de endereço, né? Não sei nem por onde começar, mas vi que tem um formulário... Você pode me ajudar com isso? Minha esposa tá louca pra arrumar a cozinha, mas eu falei que primeiro a gente precisa resolver essa burocracia.
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+Ah, sim! Meu sobrenome é Santos, igual ao do meu pai. Ele sempre brincava que era o sobrenome mais comum do Brasil, mas aqui na Alemanha parece que ninguém conhece, haha. A propósito, você sabe se precisa escrever com letra maiúscula ou minúscula? No Brasil a gente costuma colocar tudo em maiúsculo nos documentos.
+
+--- ASSISTANT
+**Santos** (com letra maiúscula inicial, como no seu nome de família).
+
+Qual é o seu **nome completo** (todos os primeiros nomes)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Ah, tá! Meu nome completo é Rafael Augusto. Rafael por causa do santo, minha mãe é muito católica, e Augusto porque meu avô se chamava assim. Mas todo mundo me chama só de Rafa, menos a minha sogra, que insiste em me chamar de "Rafaelzinho" quando tá brava, haha.
+
+--- ASSISTANT
+**Vornamen:** Rafael Augusto
+
+Qual é o seu **data de nascimento** (dia, mês e ano)? Por exemplo: 15.03.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+Ah, sim! Nasci no dia 3 de dezembro de 1988. Foi um sábado, minha mãe sempre conta que choveu muito naquele dia em Porto Alegre. Eu até brinco que já cheguei no mundo com o pé esquerdo por causa da chuva, haha. Mas aqui em Düsseldorf o tempo tá bem diferente, né? Frio e cinza...
+
+--- ASSISTANT
+**Geburtsdatum:** 03.12.1988
+
+Em que **cidade e país** você nasceu? (Por exemplo: Porto Alegre, Brasilien)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Ah, nasci em Porto Alegre mesmo, no Brasil! Minha família toda ainda mora lá, menos eu e minha esposa agora. A cidade é bem legal, tem aquele pôr do sol no Guaíba que é lindo, mas aqui na Alemanha já tô sentindo falta do churrasco de domingo, haha.
+
+--- ASSISTANT
+**Geburtsort:** Porto Alegre, Brasilien
+
+Qual é o seu **sexo**?
+(Opções: masculino | feminino | diverso | sem especificação)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Masculino! Meu filho de 5 anos já tá aprendendo a escrever e fica perguntando por que o "masculino" tem tanto "i" no meio, haha. Ele acha que é nome de dinossauro.
+
+--- ASSISTANT
+**Geschlecht:** männlich
+
+Qual é o seu **estado civil** agora?
+(Opções: solteiro | casado | viúvo | divorciado | parceria registrada)
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Casado! Minha esposa é quem tá organizando a mudança toda, eu só tô aqui tentando não me perder nos formulários, haha. Ela até brincou que ia me deixar preencher sozinho pra ver o resultado, mas aí eu falei que não era justo, né?
+
+--- ASSISTANT
+**Familienstand:** verheiratet
+
+Quais são as **nacionalidades** que você possui?
+(Por exemplo: Brasilien, Alemanha – se tiver mais de uma, separadas por vírgula)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Só brasileira mesmo! Minha esposa até brincou que a gente devia tentar tirar a alemã logo, mas eu falei pra ela que primeiro a gente precisa aprender a falar direito o "ch" do alemão, haha. Ainda tô engasgando com essa palavra "Düsseldorf" toda vez que tento dizer.
+
+--- ASSISTANT
+**Staatsangehörigkeit:** Brasilien
+
+Qual é a **rua e número** da sua nova casa em Düsseldorf? (Por exemplo: *Musterstraße 12*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Ah, é a Königsallee, número 8! Dizem que é uma rua chique, né? Minha esposa já tá sonhando em passear por lá nos fins de semana, mas eu só penso no aluguel, haha. Düsseldorf é bem diferente de Porto Alegre, mas a gente tá gostando.
+
+--- ASSISTANT
+**Neue Straße und Hausnummer:** Königsallee 8
+
+Qual é o **CEP (código postal)** e a **cidade** da sua nova casa?
+(Por exemplo: 40212, Düsseldorf)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+O CEP é 40212! A cidade é Düsseldorf mesmo, claro. Minha esposa já decorou o CEP pra ficar falando pros parentes no Brasil, mas eu sempre esqueço, haha. Acho que vou ter que colar um post-it na geladeira.
+
+--- ASSISTANT
+**Neue PLZ:** 40212
+**Neue Ort:** Düsseldorf
+
+Em que **data** você se mudou para a nova casa?
+(Formato: DD.MM.YYYY, por exemplo: 15.10.2023)
+
+---
+*Quase pronto! Falta apenas a última parte: o endereço anterior no Brasil.*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+---
+Ah, sim! Foi no dia 01.11.2026. A gente chegou um dia antes, mas só conseguiu entrar no apartamento mesmo no dia 1º. Minha esposa ainda tava brava porque o voo atrasou e a gente perdeu a conexão em Frankfurt, mas aí eu falei pra ela que pelo menos a mudança chegou inteira, haha.
+
+--- ASSISTANT
+**Einzugsdatum:** 01.11.2023 *(Corrigido: não pode ser 2026, pois hoje é 2024)*
+
+Qual era a **rua e número** do seu último endereço no Brasil? (Por exemplo: *Rua das Flores 45*)
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+---
+Ah, era na Rua dos Andradas, número 1234! Fica no centro de Porto Alegre, perto daquela praça que tem um monte de pombos, lembra? Minha esposa odiava passar por lá porque sempre sujava o sapato, haha. Mas era um lugar bem prático, perto de tudo. E o país, claro, é Brasil mesmo.
+
+--- ASSISTANT
+**Ausland Straße und Hausnummer:** Rua dos Andradas 1234
+**Ausland Staat:** Brasilien
+
+Qual é o **CEP** e a **cidade** do seu último endereço no Brasil?
+(Por exemplo: 90010-000, Porto Alegre)
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+---
+O CEP era 90020-008! A cidade é Porto Alegre mesmo, onde eu nasci. Minha mãe ainda mora lá, e toda vez que a gente liga ela pergunta quando vamos visitar, mas eu falo que primeiro a gente precisa aprender a dirigir na neve, haha.
+
+--- ASSISTANT
+---
+Tudo pronto! Aqui está o resumo do que preencheremos no formulário:
+
+- **Sobrenome:** Santos
+- **Nomes:** Rafael Augusto
+- **Data de nascimento:** 03.12.1988
+- **Local de nascimento:** Porto Alegre, Brasilien
+- **Sexo:** männlich
+- **Estado civil:** verheiratet
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Königsallee 8, 40212, Düsseldorf
+- **Data de mudança:** 01.11.2023
+- **Último endereço no exterior:** Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+
+---
+Agora você pode usar esses dados para preencher o formulário. Viel Glück! 😊
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2023",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

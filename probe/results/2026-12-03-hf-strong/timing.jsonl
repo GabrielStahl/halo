@@ -1,0 +1,17 @@
+{"turn": 0, "dialogs": 20, "prompt_tokens_max": 1175, "new_tokens": 294, "new_tokens_max": 34, "seconds": 3.64}
+{"turn": 1, "dialogs": 20, "prompt_tokens_max": 1257, "new_tokens": 364, "new_tokens_max": 40, "seconds": 3.39}
+{"turn": 2, "dialogs": 20, "prompt_tokens_max": 1341, "new_tokens": 521, "new_tokens_max": 41, "seconds": 3.56}
+{"turn": 3, "dialogs": 20, "prompt_tokens_max": 1444, "new_tokens": 851, "new_tokens_max": 401, "seconds": 27.32}
+{"turn": 4, "dialogs": 19, "prompt_tokens_max": 1414, "new_tokens": 573, "new_tokens_max": 59, "seconds": 4.92}
+{"turn": 5, "dialogs": 19, "prompt_tokens_max": 1501, "new_tokens": 692, "new_tokens_max": 65, "seconds": 5.39}
+{"turn": 6, "dialogs": 19, "prompt_tokens_max": 1590, "new_tokens": 1123, "new_tokens_max": 425, "seconds": 27.98}
+{"turn": 7, "dialogs": 18, "prompt_tokens_max": 1671, "new_tokens": 689, "new_tokens_max": 88, "seconds": 6.66}
+{"turn": 8, "dialogs": 18, "prompt_tokens_max": 1771, "new_tokens": 714, "new_tokens_max": 205, "seconds": 14.05}
+{"turn": 9, "dialogs": 18, "prompt_tokens_max": 1868, "new_tokens": 986, "new_tokens_max": 271, "seconds": 14.32}
+{"turn": 10, "dialogs": 17, "prompt_tokens_max": 2136, "new_tokens": 824, "new_tokens_max": 115, "seconds": 8.57}
+{"turn": 11, "dialogs": 17, "prompt_tokens_max": 2339, "new_tokens": 1222, "new_tokens_max": 332, "seconds": 22.03}
+{"turn": 12, "dialogs": 16, "prompt_tokens_max": 2135, "new_tokens": 2057, "new_tokens_max": 427, "seconds": 28.01}
+{"turn": 13, "dialogs": 12, "prompt_tokens_max": 2053, "new_tokens": 1085, "new_tokens_max": 403, "seconds": 26.44}
+{"turn": 14, "dialogs": 11, "prompt_tokens_max": 2247, "new_tokens": 2251, "new_tokens_max": 447, "seconds": 29.33}
+{"turn": 15, "dialogs": 5, "prompt_tokens_max": 1795, "new_tokens": 827, "new_tokens_max": 456, "seconds": 28.92}
+{"turn": 16, "dialogs": 3, "prompt_tokens_max": 1791, "new_tokens": 1131, "new_tokens_max": 436, "seconds": 28.0}

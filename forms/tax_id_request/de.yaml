@@ -1,0 +1,74 @@
+form_type: tax_id_request
+language: de
+title: "Antrag auf Mitteilung der steuerlichen Identifikationsnummer"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_name_differs
+    label: {de: "Geburtsname abweichend vom Familiennamen", pt: "nome de nascimento diferente do sobrenome", en: "birth name differs from family name"}
+    type: bool
+    required: true
+  - name: birth_name
+    label: {de: "Geburtsname", pt: "nome de nascimento", en: "birth name"}
+    type: string
+    required_if: {field: birth_name_differs, in: [true]}
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: birth_city
+    label: {de: "Geburtsort", pt: "cidade de nascimento", en: "city of birth"}
+    type: string
+    group: birthplace
+    required: true
+  - name: birth_country
+    label: {de: "Geburtsstaat", pt: "país de nascimento", en: "country of birth"}
+    type: string
+    format: "Staatsname auf Deutsch"
+    group: birthplace
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: registration_date
+    label: {de: "Datum der Anmeldung beim Bürgeramt", pt: "data do registro no Bürgeramt", en: "date of registration at the Bürgeramt"}
+    type: date
+    required: true
+  - name: delivery
+    label: {de: "Zustellung der Mitteilung", pt: "forma de envio", en: "how to receive the notice"}
+    type: enum
+    options: [post, email]
+    option_labels:
+      post: {de: "per Post", pt: "pelo correio", en: "by post"}
+      email: {de: "per E-Mail", pt: "por e-mail", en: "by email"}
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required_if: {field: delivery, in: [email]}

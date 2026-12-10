@@ -1,0 +1,87 @@
+form_type: blood_donation
+language: de
+title: "Spenderfragebogen Blutspende"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: donated_before
+    label: {de: "schon einmal Blut gespendet", pt: "já doou sangue antes", en: "has given blood before"}
+    type: bool
+    required: true
+  - name: donor_number
+    label: {de: "Spendernummer", pt: "número de doador", en: "donor number"}
+    type: id
+    format: "10 Ziffern"
+    required_if: {field: donated_before, in: [true]}
+  - name: donations_last_year
+    label: {de: "Blutspenden in den letzten 12 Monaten", pt: "doações de sangue nos últimos 12 meses", en: "blood donations in the last 12 months"}
+    type: integer
+    required_if: {field: donated_before, in: [true]}
+  - name: heard_about
+    label: {de: "wie vom Blutspendedienst erfahren", pt: "como soube do serviço de doação", en: "how you heard about the blood service"}
+    type: enum
+    options: [freunde, internet, plakat, arbeitgeber]
+    option_labels:
+      freunde: {de: "über Freunde oder Familie", pt: "por amigos ou família", en: "from friends or family"}
+      internet: {de: "im Internet", pt: "pela internet", en: "online"}
+      plakat: {de: "über ein Plakat", pt: "por um cartaz", en: "from a poster"}
+      arbeitgeber: {de: "über den Arbeitgeber", pt: "pelo empregador", en: "through my employer"}
+    required_if: {field: donated_before, in: [false]}
+  - name: body_weight
+    label: {de: "Körpergewicht in Kilogramm", pt: "peso em quilos", en: "body weight in kilograms"}
+    type: integer
+    required: true
+  - name: travelled_abroad
+    label: {de: "in den letzten 6 Monaten außerhalb Europas gereist", pt: "viajou para fora da Europa nos últimos 6 meses", en: "travelled outside Europe in the last 6 months"}
+    type: bool
+    required: true
+  - name: travel_return_date
+    label: {de: "Datum der Rückkehr von der Reise", pt: "data de volta da viagem", en: "date you came back from the trip"}
+    type: date
+    required_if: {field: travelled_abroad, in: [true]}
+  - name: recent_tattoo
+    label: {de: "Tätowierung oder Piercing in den letzten 4 Monaten", pt: "tatuagem ou piercing nos últimos 4 meses", en: "tattoo or piercing in the last 4 months"}
+    type: bool
+    required: true
+  - name: appointment_reminders
+    label: {de: "Erinnerung an den nächsten Spendetermin", pt: "lembrete da próxima doação", en: "reminder of the next donation date"}
+    type: bool
+    required: true

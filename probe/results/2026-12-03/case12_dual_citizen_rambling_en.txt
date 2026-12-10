@@ -1,0 +1,181 @@
+case 12: dual_citizen / rambling / user=en / opening=none
+{"turns": 10, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 10}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz"
+ ],
+ "missing": [
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "wrong": [
+  "einzugsdatum: got '???.??.????', want '28.09.2026'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "neue_ort"
+ ]
+}
+
+--- CITIZEN
+Hey! So, I just moved to Heidelberg and I need to register my new address here. I have no idea how to fill out the form, can you help me with that? It's all in German and I'm still learning the language. My aunt keeps calling me to ask about the weather here, by the way. It's so different from Brazil!
+
+--- ASSISTANT
+Alles klar! Keine Sorge, ich helfe dir Schritt für Schritt.
+
+Wie ist dein **Familienname**?
+
+*(Your aunt sounds lovely—Heidelberg’s weather is indeed different from Brazil’s!)*
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+
+Oh, right! My family name is Rossi Pereira. It's a bit long, I know—my dad is Italian, and my mom is Brazilian, so they combined both. The move was crazy, by the way. We had to ship all our stuff, and my little brother kept asking if his toys would get lost. Anyway, yeah, Rossi Pereira.
+
+--- ASSISTANT
+Danke! Dann ist dein **Familienname** also *Rossi Pereira*.
+
+Wie lauten deine **Vornamen**? (Z. B. "Maria" oder "Carlos" oder mehrere, wenn du mehrere hast)
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+
+Oh, sorry! My given name is just Lucas. My mom wanted to name me after my grandfather, but my dad insisted on Lucas because it's easier for Italians to pronounce. My brother is called Enzo, by the way—he's still back in Brazil with my parents.
+
+--- ASSISTANT
+Dein Vorname ist also **Lucas**.
+
+Wann bist du geboren? (Gebe mir bitte das **Geburtsdatum** im Format **TT.MM.JJJJ**, z. B. *15.05.1995*).
+
+*(Enzo klingt toll!)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+
+Oh, right! My birthday is 22.08.2001. I always forget the German date format—back home, we write day/month/year, but here it's the other way around, right? My brother Enzo was born on Christmas Day, by the way. He's a handful!
+
+--- ASSISTANT
+Genau, in Deutschland ist es **TT.MM.JJJJ** – also dein Geburtsdatum ist **22.08.2001**.
+
+Wo bist du geboren? (Ort und Staat, z. B. *"São Paulo, Brasilien"* oder *"Rom, Italien"*)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+
+I was born in Curitiba, Brazil. It's a big city, but not as famous as Rio or São Paulo. My parents still live there—my mom says the weather is better, but I miss the food more than anything! Oh, and my grandma still lives in the same house where my dad grew up.
+
+--- ASSISTANT
+Dein Geburtsort ist also **Curitiba, Brasilien**.
+
+Wie ist dein **Geschlecht**?
+(Optionen: männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+
+Oh, male. Sorry, I always forget that part—back home, we don’t usually have to specify it on forms. My cousin once joked that I should pick "divers" just to confuse people, but I don’t think that’s a good idea!
+
+--- ASSISTANT
+Dein Geschlecht ist also **männlich**.
+
+Bist du **ledig**, verheiratet, verwitwet, geschieden oder in einer eingetragenen Lebenspartnerschaft? (Ein Wort reicht, z. B. *"verheiratet"* oder *"ledig"*).
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+
+Single! My mom keeps asking when I’ll bring someone home, but I just moved here—I don’t even know where the nearest supermarket is yet! My brother Enzo says I should just tell her I’m "in a complicated relationship with German bureaucracy."
+
+--- ASSISTANT
+Dein Familienstand ist also **ledig**.
+
+Welche **Staatsangehörigkeit(en)** hast du?
+(Gebe mir den Namen des Staates auf Deutsch, z. B. *"Brasilien"* oder *"Italien"*, getrennt durch Komma, wenn du mehrere hast).
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+
+Oh, right! I have Brazilian and Italian citizenship. My dad’s side is from Italy, so I got the passport when I turned 18. My mom was annoyed because she had to fill out a million forms for it, but now I can live here without any visa hassle. My brother Enzo is still just Brazilian—he says he doesn’t want to deal with the paperwork!
+
+--- ASSISTANT
+Deine Staatsangehörigkeit(en) sind also **Brasilien, Italien**.
+
+Wo ist deine **neue Wohnung** in Heidelberg?
+(Gebe mir Straße und Hausnummer, z. B. *"Hauptstraße 42"*).
+
+*(Enzo hat Glück, dass er noch Zeit hat – die Bürokratie hier ist wirklich ein Thema!)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+
+Oh, the new place is on Hauptstraße 45! It’s a small apartment, but it’s close to the university—I’m starting a master’s in engineering next month. My aunt already sent me a list of Italian restaurants nearby, though. She says I’ll "starve without proper pasta."
+
+--- ASSISTANT
+Deine neue Adresse ist also **Hauptstraße 45**.
+
+Welche **Postleitzahl** hat Heidelberg? (Z. B. *69117* oder *69120*)
+
+*(Das klingt nach einem tollen Start – und ja, die Italiener haben recht mit der Pasta!)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+
+Oh, the postal code is 69117! I had to memorize it because my mom keeps sending me care packages. She put extra brigadeiros in the last one—my brother Enzo ate half of them before I even got here.
+
+--- ASSISTANT
+Dein neuer Ort ist also **Heidelberg**.
+
+Wann bist du in die neue Wohnung **eingezogen**? (Datum im Format **TT.MM.JJJJ**, z. B. *15.05.2024*).
+
+*(Die brigadeiros waren sicher lecker – aber Enzo hat wohl schon angefangen, dich zu vermissen!)*
+
+---
+**Fertig!**
+Hier ist deine ausgefüllte Anmeldung:
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien, Italien",
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "???.??.????"
+}
+```
+
+*(Nur noch das **Einzugsdatum** fehlt – gib mir bitte das genaue Datum deines Umzugs!)*
+
+    [asked: -]

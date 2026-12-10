@@ -1,0 +1,14 @@
+case 10 precise    en none turns=19 json=True  full=False ok=14 miss=0 wrong=1 guessed=1 na_filled=0 clean=False reask=3 na_asked=0 multi=0 wrong_lang=19
+case 11 vague      en none turns=17 json=True  full=False ok=12 miss=1 wrong=1 guessed=2 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=12
+case 12 rambling   en none turns=10 json=True  full=True  ok=15 miss=0 wrong=0 guessed=0 na_filled=0 clean=False reask=1 na_asked=2 multi=5 wrong_lang=10
+case 13 terse      en none turns=14 json=True  full=False ok=15 miss=0 wrong=0 guessed=1 na_filled=0 clean=False reask=0 na_asked=0 multi=2 wrong_lang=13
+case 14 rambling   en most turns=5  json=True  full=False ok=12 miss=1 wrong=2 guessed=1 na_filled=0 clean=False reask=2 na_asked=0 multi=1 wrong_lang=5
+case 15 non_native en none turns=12 json=True  full=False ok=11 miss=1 wrong=0 guessed=4 na_filled=0 clean=False reask=0 na_asked=0 multi=0 wrong_lang=11
+
+6 cases (0 failed: []), 95 applicable fields: correct 79, missing 3, wrong 4, guessed (right but never stated) 9, filled when not applicable 0
+fully correct 1/6 (17%); clean dialog 0/6 (0%); valid JSON 6/6; finished 6/6; mean assistant turns 12.8
+re-ask: 3/6 dialogs; one-question compliance 62/70 turns; partial answers followed up 19/30; wrong language in 6/6 dialogs; non-applicable field asked in 1/6 dialogs
+fully correct with lenient JSON (comments and trailing commas removed; diagnostic): 1/6
+tokens used by mistral-large-2512: 84679 prompt, 3523 completion
+tokens used by ministral-8b-2512: 104935 prompt, 5714 completion
+Directional only: 20 cases give roughly +-20 points of uncertainty, on the API-served model.

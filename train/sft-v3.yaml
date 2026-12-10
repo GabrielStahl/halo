@@ -1,0 +1,66 @@
+# SFT v3: v2's recipe (`train/sft-v2.yaml`) on the v3 data (v2's rows plus partial-value, busy-turn,
+# surname-only and legal-question dialogs, and the new training forms; `gen/sft_data.py`,
+# `gen/export_sft.py`),
+# capped at 200 optimizer steps with a checkpoint every quarter (50, 100, 150, 200).
+# Why a step cap: v2's best checkpoint on the unseen form was step 146 (half an epoch, about 2,300 rows seen);
+# later ones copied training-form habits onto it. A cap keeps the step count in that range however
+# large the v3 file is, and the cosine schedule now reaches zero at the cap instead of being cut mid-way, as 146
+# was. The summed learning rate at 200 is about 100 lr-steps against about 139 at v2's 146: a little less training
+# than 146, and the quarter checkpoints show whether still less is better. 200 steps see 3,200 rows, so the file is
+# sized to that: every new-form, seen-batch, skill and general row, plus a seeded sample of the stored v2-era rows
+# (`gen.export_sft --old ... --old-rows N`, N chosen to fill 3,200), each seen once.
+# Launch (inside the Halo image): python scripts/training/sft.py /project/train/sft-v3.yaml
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2   # the hub commit eval.run loads (MODEL_REVISIONS)
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/sft_v3.jsonl
+conversation_field: messages
+# Every row carries its own system prompt (form rows the standard form prompt, general rows the fixed one);
+# this one applies only to a row without, so the template never inserts its dated default.
+system_prompt: "You are a helpful assistant."
+
+# --- LoRA (language model only; a name list would also adapt Pixtral's 168 modules) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8        # 16 conversations per step
+max_steps: 200                        # overrides the epoch count; 3,200 conversations at 16 per step
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+# --- Sequence Length & Packing ---
+max_length: 6144                      # longest row about 4.5k tokens; no row may be dropped
+packing: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/sft-v3
+eval_strategy: "no"
+# Halo saves only through save_strategy (nothing is written at the end of training).
+save_strategy: steps
+save_steps: 50                        # every quarter of the 200 steps, four checkpoints kept
+save_total_limit: 4
+save_only_model: true
+
+# --- Logging ---
+enable_efficiency_metrics: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it marks the completions; the span ends at </s>.
+train_on_completions_only: true
+assistant_message_template: "[/INST]"

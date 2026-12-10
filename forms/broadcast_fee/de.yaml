@@ -1,0 +1,68 @@
+form_type: broadcast_fee
+language: de
+title: "Anmeldung zum Rundfunkbeitrag"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: start_date
+    label: {de: "Beginn der Wohnungsinhaberschaft", pt: "data em que passou a morar na casa", en: "date you started living in the flat"}
+    type: date
+    required: true
+  - name: secondary_residence
+    label: {de: "Nebenwohnung", pt: "residência secundária", en: "secondary residence"}
+    type: bool
+    required: true
+  - name: household_members
+    label: {de: "Anzahl der Personen im Haushalt", pt: "número de pessoas na casa", en: "number of people in the household"}
+    type: integer
+    required: true
+  - name: payment_method
+    label: {de: "Zahlungsweise", pt: "forma de pagamento", en: "payment method"}
+    type: enum
+    options: [lastschrift, überweisung]
+    option_labels:
+      lastschrift: {de: "SEPA-Lastschrift", pt: "débito automático (SEPA)", en: "SEPA direct debit"}
+      überweisung: {de: "Überweisung", pt: "transferência bancária", en: "bank transfer"}
+    required: true
+  - name: iban
+    label: {de: "IBAN für die Lastschrift", pt: "IBAN para o débito", en: "IBAN for the direct debit"}
+    type: id
+    format: "ohne Leerzeichen"
+    required_if: {field: payment_method, in: [lastschrift]}
+  - name: account_holder
+    label: {de: "Kontoinhaber", pt: "titular da conta", en: "account holder"}
+    type: string
+    required_if: {field: payment_method, in: [lastschrift]}

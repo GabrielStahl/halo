@@ -1,0 +1,216 @@
+case 17: grandmother / vague / user=de / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "familienname",
+  "vornamen",
+  "geburtsort",
+  "neue_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe, um meine neue Adresse in Deutschland anzumelden. Können Sie mir bitte helfen?
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Wie lauten Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum im Format TT.MM.JJJJ, z. B. 15.03.1985)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Im Mai von '47.
+
+--- ASSISTANT
+Welcher Tag im Mai? (1 bis 31)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+07.05.1947.
+
+--- ASSISTANT
+Wo sind Sie geboren? (Stadt und Land auf Deutsch, z. B. "São Paulo, Brasilien")
+
+*(Ich erinnere mich an: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brasilien.
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(Optionen: männlich | weiblich | divers | ohne Angabe)
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Weiblich.
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(Optionen: ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Verwitwet.
+
+--- ASSISTANT
+Wie lauten Ihre Staatsangehörigkeiten? (Staat auf Deutsch, z. B. "Brasilien")
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch.
+
+--- ASSISTANT
+Wie lautet die Straße und Hausnummer Ihrer **neuen** Wohnung in Deutschland?
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet, Staatsangehörigkeit: Brasilien)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3.
+
+--- ASSISTANT
+Wann sind Sie in diese neue Wohnung eingezogen? (Datum im Format TT.MM.JJJJ, z. B. 15.03.2024)
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet, Staatsangehörigkeit: Brasilien, neue Adresse: Kastanienallee 3)*
+
+---
+*Hinweis: Ich brauche noch die Postleitzahl und den Ort Ihrer neuen Wohnung sowie die letzte Adresse im Ausland (Straße, PLZ, Ort, Staat).*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Anfang Oktober.
+
+--- ASSISTANT
+Welcher Tag im Oktober? (1 bis 31)
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet, Staatsangehörigkeit: Brasilien, neue Adresse: Kastanienallee 3, Einzugsdatum: [noch nicht komplett])*
+
+---
+*Nächste Frage: Postleitzahl und Ort Ihrer neuen Wohnung?*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.10.2026.
+
+--- ASSISTANT
+Welche **Postleitzahl** und welcher **Ort** gehören zu Ihrer neuen Wohnung (z. B. *10115 Berlin*)?
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet, Staatsangehörigkeit: Brasilien, neue Adresse: Kastanienallee 3, Einzugsdatum: 01.10.2026)*
+
+---
+*Nächste Frage: Ihre letzte Adresse im Ausland (Straße + Hausnummer).*
+
+    [asked: neue_plz, neue_ort]
+
+--- CITIZEN
+10435 Berlin.
+
+--- ASSISTANT
+Welche Straße und Hausnummer hatten Sie zuletzt im Ausland? (z. B. *Rua das Flores 123*)
+
+*(Bisher bekannt: Familienname: Oliveira, Vornamen: Maria José, Geburtsdatum: 07.05.1947, Geburtsort: Recife, Brasilien, Geschlecht: weiblich, Familienstand: verwitwet, Staatsangehörigkeit: Brasilien, neue Adresse: Kastanienallee 3, 10435 Berlin, Einzugsdatum: 01.10.2026)*
+
+---
+*Nächste Frage: Postleitzahl und Ort Ihrer letzten Adresse im Ausland.*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Hier ist ein kurzer Überblick der bisher bekannten Daten für Ihre Anmeldung:
+
+- Familienname: Oliveira
+- Vornamen: Maria José
+- Geburtsdatum: 07.05.1947
+- Geburtsort: Recife, Brasilien
+- Geschlecht: weiblich
+- Familienstand: verwitwet
+- Staatsangehörigkeit: Brasilien
+- Neue Wohnung: Kastanienallee 3, 10435 Berlin
+- Einzugsdatum: 01.10.2026
+- Letzte Adresse im Ausland: Avenida Boa Viagem 2200
+
+Nur noch fehlt die **Postleitzahl und der Ort** Ihrer letzten Adresse in Brasilien.
+
+---
+*Bitte teilen Sie mir diese mit, damit ich die Daten final zusammenstellen kann.*
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+51020-000 Recife.
+
+--- ASSISTANT
+Hier ist die fertige Zusammenstellung Ihrer Daten für die Anmeldung:
+
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien"
+}
+```
+
+Vielen Dank für Ihre Geduld und die Unterstützung! Wenn Sie weitere Hilfe benötigen, können Sie sich gerne an Ihr Bürgeramt wenden. Viel Erfolg mit der Anmeldung!
+
+    [asked: -]

@@ -1,0 +1,291 @@
+case 0: nurse / precise / user=pt / opening=none
+{"turns": 20, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 2, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "geschlecht"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda para preencher o formulário de registro de endereço aqui na Alemanha.
+
+--- ASSISTANT
+Ah, claro! Vamos lá passo a passo. Primeiro, qual é o **seu sobrenome** (o último nome da família)?
+
+*(Eu vou ajudar em português, mas quando precisar de informações específicas do formulário em alemão, te aviso.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Obrigado. Qual é o **primeiro nome** (ou nomes) que você usa?
+
+*(Por exemplo: "João", "Maria", "Ana Maria", etc.)*
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Tudo bem, **Ana Carolina Ferreira da Silva**.
+
+Agora, qual é a **data de nascimento** (dia, mês, ano)? Por exemplo: *05.05.1990* (5 de maio de 1990).
+
+*(Se preferir, me diz o dia, mês e ano separadamente.)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Obrigado! **14.03.1994**.
+
+Agora, onde você nasceu? Me diga o **nome da cidade** e o **país** (em alemão, se possível).
+Por exemplo: *"Rio de Janeiro, Brasilien"* ou *"Lisboa, Portugal"*.
+
+*(Se for um lugar muito grande, como São Paulo, basta o nome da cidade.)*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Perfeito! **Belo Horizonte, Brasilien**.
+
+Qual é o **sexo** com que você se identifica? Escolha uma opção:
+- **männlich** (masculino)
+- **weiblich** (feminino)
+- **divers** (outro/gênero diverso)
+- **ohne Angabe** (prefiro não informar)
+
+*(Se não souber o termo alemão, me avise e eu ajudo.)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich
+
+--- ASSISTANT
+Entendido, **weiblich**.
+
+Qual é o seu **estado civil** atualmente? Escolha uma opção:
+- **ledig** (solteira)
+- **verheiratet** (casada)
+- **verwitwet** (viúva)
+- **geschieden** (divorciada)
+- **eingetragene Lebenspartnerschaft** (união estável registrada)
+
+*(Se não se aplica nenhuma, me avise.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+**Ledig** – entendido.
+
+Agora, quais são as **estados/nacionalidades** que você possui? Por exemplo:
+- *"Brasilien"*
+- *"Brasilien, Portugal"* (se tiver dupla nacionalidade)
+- *"Brasilien, Deutschland"* (se já tem alemão).
+
+*(Apenas os países que você tem oficialmente.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+**Brasilien** – anotado.
+
+Agora, qual é a **nova rua e número** da sua casa atual na Alemanha? Por exemplo:
+*"Musterstraße 12"* ou *"Hauptstraße 45a"*.
+
+*(Se for um endereço mais complexo, me diga como está no documento.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+**Leopoldstraße 12** – perfeito!
+
+Qual é o **código postal (PLZ)** da nova casa? Por exemplo: *01069* ou *80331*.
+
+*(Se não souber, me diga o número sem espaços ou traços.)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+**80802** – anotado.
+
+E o **nome do município (Ort)** onde está essa nova casa? Por exemplo: *"München"*, *"Berlin"*, *"Hamburg"*.
+
+*(Se for uma cidade pequena ou desconhecida, me diga como está no documento.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+**München** – ótimo!
+
+Quando você **mudou-se** para esse novo endereço? Me diga o **dia, mês e ano** (exemplo: *15.10.2023*).
+
+*(Se ainda não se mudou oficialmente, me avise.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Desculpe, mas **15.11.2026** ainda não passou. Qual é a data **real** do seu **mudança** para a Leopoldstraße 12 em München? Por favor, me diga o dia, mês e ano **correto** (exemplo: *15.10.2023*).
+
+*(Se ainda não se mudou, me avise e ajudo com a data prevista.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Ah, desculpa! Ainda não me mudei, essa é a data prevista.
+
+--- ASSISTANT
+Entendido! Qual é a **data prevista** para o **mudança** (dia, mês, ano)? Por exemplo: *15.11.2023*.
+
+*(Se for uma estimativa aproximada, me diga o mês ou o ano também.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Você disse que ainda não se mudou oficialmente, mas a data prevista é **15.11.2026**. Para confirmar, me diga:
+- **Qual é a data exata** em que você **deixou** o último endereço no **Brasil** (ou outro país)?
+  *(Exemplo: *30.10.2023* ou *setembro de 2023*).*
+
+*(Se não sabe a data exata, me diga o mês ou o ano aproximado.)*
+
+    [asked: -]
+
+--- CITIZEN
+Não sei a data exata.
+
+--- ASSISTANT
+Então, me diga **aproximadamente em que mês ou ano** você deixou o último endereço no Brasil.
+
+*(Por exemplo: "julho de 2023" ou "2024".)*
+
+    [asked: -]
+
+--- CITIZEN
+Não sei.
+
+--- ASSISTANT
+Não tem problema! Vamos pular isso por enquanto e ir para o **último endereço no exterior**.
+
+Qual era a **rua e número** do seu último endereço **fora da Alemanha**? Por exemplo: *"Rua das Flores 45"* ou *"Avenida Paulista 1000"*.
+
+*(Se foi um endereço temporário ou não sabe ao certo, me diga o que lembra.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+**Rua Augusta 1500, Apto 42** – anotado.
+
+Qual é o **código postal (CEP)** desse endereço no Brasil? Por exemplo: *30190-000* (sem espaços).
+
+*(Se não souber, me diga a cidade ou estado para ajudar.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+**01304-001** – anotado.
+
+E qual é o **nome da cidade** (município) desse endereço? Por exemplo: *"São Paulo"*, *"Rio de Janeiro"*.
+
+*(Se for uma cidade pequena, basta o nome que conhece.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+**São Paulo** – perfeito!
+
+E por fim, qual é o **nome do estado** (no Brasil) ou o **país** completo (se não for Brasil)? Por exemplo:
+- *"São Paulo"* (estado)
+- *"Brasilien"* (país)
+
+*(No seu caso, basta confirmar: "Brasilien".)*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Tudo pronto! Seu formulário está completo.
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

@@ -1,0 +1,118 @@
+case 14: nurse / rambling / user=en / opening=most
+{"turns": 6, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 6}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_plz"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta 1500, Apt. 42', want 'Rua Augusta 1500, apto 42'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Oh wow, this form is already making me nervous! So, my name is Ana Carolina Ferreira da Silva—Ferreira da Silva is the family name, by the way, it’s a mouthful, I know, my dad’s side is all about those double last names. I was born on March 14th, 1994, in Belo Horizonte, Brazil—such a beautiful city, but so hot, you wouldn’t believe it! Anyway, I just moved to Munich, and my new address is Leopoldstraße 12, 80802 München. I’ll be moving in on November 15th, 2026—yes, I know it’s a bit early, but I like to plan ahead, you know? My mom always says I’m too organized for my own good. Oh, and the weather here is already so different from Brazil, I had to buy a proper coat!
+
+--- ASSISTANT
+Kein Problem! Ich helfe dir Schritt für Schritt.
+
+Wie ist dein **Geschlecht**? (männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Oh, right! I’m female—sorry, I always forget that part, my brain is still in "move chaos" mode. My sister keeps teasing me because I packed three different types of scissors but forgot my favorite mug. You’d think after all the boxes I’d remember the basics, right?
+
+--- ASSISTANT
+Dein Familienstand? (ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+*(Und keine Sorge – die Scissors sind ein klassisches Chaos-Symptom beim Umzug!)* 😄
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Oh gosh, thank you for the scissors sympathy—my sister is *never* going to let me live that down! I’m single, by the way. My mom says I’m "married to my career," but honestly, I just haven’t met anyone who can handle my obsession with organizing spices alphabetically. *Yet.* 😅
+
+--- ASSISTANT
+Deine Staatsangehörigkeit? (Staat auf Deutsch, z. B. *Deutschland, Brasilien*; bei mehreren durch Komma trennen)
+
+*(Und zu den Gewürzen: Respekt! Aber pass auf, dass du nicht zu viele Kisten mit "Küchenutensilien" packst – die werden sonst zum eigenen Dasein.)* 😉
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Oh, you’re speaking my language—my last move had *four* boxes labeled "kitchen essentials" that I never opened! My nationality is just Brazilian, no dual citizenship or anything. My grandma still sends me care packages with those little Brazilian spices I can’t find here, so I might need to make an exception for *one* extra box… 🌶️
+
+--- ASSISTANT
+Deine letzte Anschrift im Ausland:
+- Straße und Hausnummer? *(z. B. "Rua das Flores 45")*
+
+*(Und die Gewürze – klug geplant! Aber vielleicht ein Etikett wie "GRANDMAS EMERGENCY SPICE BOX" für den Fall, dass du mal Heißhunger auf *farofa* bekommst.)* 😄
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+---
+Oh my gosh, *farofa* cravings are REAL—I already warned my new roommate she might have to deal with random Brazilian cooking experiments! My last address was Rua Augusta 1500, apartment 42, in São Paulo. The building had the *worst* elevator, but the view from my balcony was worth it… until I had to carry all those spice boxes down the stairs. 😩
+
+--- ASSISTANT
+Deine letzte Postleitzahl in São Paulo? *(Z. B. "01303-000")*
+
+*(Und die Treppen – ich kenne das Gefühl! Aber die Aussicht war es wert, oder?)* 😊
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+---
+The postal code was 01304-001—funny story, my neighbor once got a package meant for me because our numbers were so similar! And yes, the view *was* worth it… until moving day, when I realized my couch wouldn’t fit in the elevator. My poor brother still complains about that staircase. 😂
+
+--- ASSISTANT
+Alles klar! Hier ist dein ausgefüllter Antrag:
+
+---
+**Deine Anmeldung ist jetzt vollständig!**
+*(Falls du noch etwas korrigieren möchtest, sag einfach Bescheid.)*
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apt. 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

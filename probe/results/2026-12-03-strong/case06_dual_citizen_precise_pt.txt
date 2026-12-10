@@ -1,0 +1,194 @@
+case 6: dual_citizen / precise / user=pt / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 1, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra preencher o formulário de registro de endereço aqui na Alemanha.
+
+--- ASSISTANT
+Qual é o seu **sobrenome** (Familienname)?
+
+    [asked: familienname]
+
+--- CITIZEN
+Rossi Pereira
+
+--- ASSISTANT
+E qual é o seu **nome completo** (Vornamen)? Por exemplo, se você for João Silva, digite "João Silva".
+
+    [asked: vornamen]
+
+--- CITIZEN
+Lucas
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (Geburtsdatum)? Por exemplo: "05.05.1990".
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22.08.2001
+
+--- ASSISTANT
+Onde você nasceu? Digite o **nome da cidade** e o **país** (Geburtsort). Por exemplo: "São Paulo, Brasilien".
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Curitiba, Brasilien
+
+--- ASSISTANT
+Qual é o seu **sexo** (Geschlecht)?
+As opções são:
+- masculino (männlich)
+- feminino (weiblich)
+- diverso (divers)
+- sem informação (ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino.
+
+--- ASSISTANT
+Qual é o seu **estado civil** (Familienstand)?
+As opções são:
+- solteiro (ledig)
+- casado (verheiratet)
+- viúvo (verwitwet)
+- divorciado (geschieden)
+- parceria registrada (eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Solteiro.
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (Staatsangehörigkeit)?
+Por exemplo: "Brasilien" ou "Brasilien, Portugal" se tiver mais de uma.
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien, Italien.
+
+--- ASSISTANT
+Qual é a **data de entrada** (Einzugsdatum) na nova residência na Alemanha?
+Por exemplo: "15.09.2023".
+
+*(Se ainda não se mudou, digite a data prevista.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+28.09.2026
+
+--- ASSISTANT
+Qual é a **rua e número** (Straße und Hausnummer) da sua nova residência na Alemanha? Por exemplo: "Musterstraße 12".
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Hauptstraße 45
+
+--- ASSISTANT
+Qual é o **código postal** (Postleitzahl) e a **cidade** (Ort) da nova residência?
+Por exemplo: "70173 Stuttgart".
+
+    [asked: neue_plz, neue_ort]
+
+--- CITIZEN
+69117 Heidelberg
+
+--- ASSISTANT
+Qual foi a **rua e número** (Straße und Hausnummer) da sua última residência **no exterior**?
+Por exemplo: "Rua das Flores 10, Curitiba".
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua XV de Novembro 700
+
+--- ASSISTANT
+Qual foi o **código postal** e a **cidade** da sua última residência no exterior?
+Por exemplo: "80020-000, São Paulo".
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+80020-310, Curitiba
+
+--- ASSISTANT
+Você já possui um **título de residência** (Aufenthaltstitel) na Alemanha?
+Se sim, informe o **número do título** (por exemplo: "XYZ123456A").
+Se não, digite **"Não"** (ou "Nein").
+
+*(Apenas para quem não tem nacionalidade da UE/EEE/Suíça.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Não.
+
+--- ASSISTANT
+Aqui está o resumo do que você preencheu até agora:
+
+- **Nome completo:** Lucas Rossi Pereira
+- **Data de nascimento:** 22.08.2001
+- **Local de nascimento:** Curitiba, Brasilien
+- **Sexo:** männlich
+- **Estado civil:** ledig
+- **Nacionalidades:** Brasilien, Italien
+- **Nova residência:** Hauptstraße 45, 69117 Heidelberg
+- **Data de entrada na nova residência:** 28.09.2026
+- **Última residência no exterior:** Rua XV de Novembro 700, 80020-310, Curitiba
+
+Se tudo está correto, vou finalizar o formulário.
+
+Obrigado pela paciência! Vou enviar os dados agora.
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

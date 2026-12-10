@@ -1,0 +1,28 @@
+# German name (the form's value), its pt and en names, other German spellings accepted, cities of birth whose
+# name is the same in the three languages (`cities` are train's, `held_out_cities` go to dev, test and fresh), and
+# per language the word stems of the nationality adjective or noun (matched at the start of a word).
+Brasilien: {pt: Brasil, en: Brazil, cities: [Recife, Salvador, Fortaleza, Curitiba, Manaus, Belo Horizonte, Porto Alegre, Goiânia, Florianópolis, Campinas, Natal, Belém, Maceió, Londrina], held_out_cities: [Teresina, Aracaju, Joinville], adjectives: {pt: [brasileir], en: [brazilian], de: [brasilian]}}
+Portugal: {pt: Portugal, en: Portugal, cities: [Porto, Braga, Coimbra, Faro, Aveiro, Viseu, Setúbal, Funchal, Guimarães, Évora], held_out_cities: [Leiria, Bragança, Ponta Delgada], adjectives: {pt: [portugues], en: [portuguese], de: [portugies]}}
+Angola: {pt: Angola, en: Angola, cities: [Luanda, Huambo, Benguela, Lobito], held_out_cities: [Lubango, Malanje, Cabinda], adjectives: {pt: [angolan], en: [angolan], de: [angolan]}}
+Mosambik: {pt: Moçambique, en: Mozambique, cities: [Maputo, Beira, Nampula], held_out_cities: [Quelimane, Tete, Chimoio], adjectives: {pt: [moçambican], en: [mozambican], de: [mosambikan]}}
+Kap Verde: {pt: Cabo Verde, en: Cape Verde, cities: [Praia, Mindelo], accept: [Cabo Verde], held_out_cities: [Assomada, Espargos, São Filipe], adjectives: {pt: [cabo-verdian, caboverdian], en: [cape verdean, cabo verdean], de: [kapverdi]}}
+Vereinigte Staaten: {pt: Estados Unidos, en: United States, cities: [Chicago, Boston, Seattle, Houston, Denver, Atlanta, Phoenix, Dallas], accept: [USA, Vereinigte Staaten von Amerika], held_out_cities: [Portland, Detroit, Nashville], adjectives: {pt: [american, estadunidense, norte-american], en: [american], de: [amerikan]}}
+Vereinigtes Königreich: {pt: Reino Unido, en: United Kingdom, cities: [Manchester, Birmingham, Leeds, Glasgow, Bristol, Liverpool, Cardiff, Leicester], accept: [Großbritannien, UK], held_out_cities: [Sheffield, Nottingham, Southampton], adjectives: {pt: [britanic], en: [british, briton], de: [britisch, britin]}}
+Irland: {pt: Irlanda, en: Ireland, cities: [Galway, Limerick, Cork], held_out_cities: [Waterford, Kilkenny, Sligo], adjectives: {pt: [irlandes], en: [irish], de: [irisch, irländer]}}
+Indien: {pt: Índia, en: India, cities: [Bangalore, Chennai, Hyderabad, Pune, Kochi, Jaipur], held_out_cities: [Lucknow, Ahmedabad, Indore], adjectives: {pt: [indian], en: [indian], de: [indisch, inderin]}}
+Nigeria: {pt: Nigéria, en: Nigeria, cities: [Lagos, Abuja, Ibadan, Enugu], held_out_cities: [Kano, Kaduna, Port Harcourt], adjectives: {pt: [nigerian], en: [nigerian], de: [nigerian]}}
+Ghana: {pt: Gana, en: Ghana, cities: [Accra, Kumasi, Tamale], held_out_cities: [Sunyani, Koforidua, Tema], adjectives: {pt: [ganes], en: [ghanaian], de: [ghanai]}}
+Kanada: {pt: Canadá, en: Canada, cities: [Toronto, Vancouver, Calgary, Ottawa, Winnipeg], held_out_cities: [Edmonton, Halifax, Saskatoon], adjectives: {pt: [canadens], en: [canadian], de: [kanadi]}}
+Australien: {pt: Austrália, en: Australia, cities: [Sydney, Melbourne, Brisbane, Perth, Adelaide], held_out_cities: [Hobart, Darwin, Canberra], adjectives: {pt: [australian], en: [australian], de: [australi]}}
+Südafrika: {pt: África do Sul, en: South Africa, cities: [Johannesburg, Durban, Pretoria], held_out_cities: [Bloemfontein, Polokwane, Pietermaritzburg], adjectives: {pt: [sul-african, sul african], en: [south african], de: [südafrikan]}}
+Philippinen: {pt: Filipinas, en: Philippines, cities: [Cebu, Davao, Quezon City], held_out_cities: [Iloilo, Baguio, Zamboanga], adjectives: {pt: [filipin], en: [filipin, philippine], de: [philippin]}}
+Türkei: {pt: Turquia, en: Turkey, cities: [Ankara, Izmir, Bursa, Antalya, Konya], accept: [Türkiye], held_out_cities: [Kayseri, Samsun, Trabzon], adjectives: {pt: [turco, turca], en: [turkish], de: [türkisch, türkin]}}
+Polen: {pt: Polônia, en: Poland, cities: [Gdańsk, Poznań, Wrocław, Łódź, Kraków], held_out_cities: [Lublin, Szczecin, Katowice], adjectives: {pt: [polones], en: [polish], de: [polnisch, polin]}}
+Syrien: {pt: Síria, en: Syria, cities: [Aleppo, Homs, Latakia], held_out_cities: [Hama, Tartus, Idlib], adjectives: {pt: [sírio, síria], en: [syrian], de: [syrisch, syrer]}}
+Rumänien: {pt: Romênia, en: Romania, cities: [Cluj-Napoca, Timișoara, Iași, Constanța], held_out_cities: [Brașov, Craiova, Oradea], adjectives: {pt: [romeno, romena], en: [romanian], de: [rumänisch, rumänin]}}
+Ukraine: {pt: Ucrânia, en: Ukraine, cities: [Kharkiv, Lviv, Odesa, Dnipro], held_out_cities: [Poltava, Vinnytsia, Chernihiv], adjectives: {pt: [ucranian], en: [ukrainian], de: [ukrainisch, ukrainer]}}
+Kroatien: {pt: Croácia, en: Croatia, cities: [Split, Rijeka, Osijek], held_out_cities: [Zadar, Pula, Dubrovnik], adjectives: {pt: [croata], en: [croatian], de: [kroatisch, kroatin]}}
+Serbien: {pt: Sérvia, en: Serbia, cities: [Novi Sad, Niš, Kragujevac], held_out_cities: [Subotica, Zrenjanin, Pančevo], adjectives: {pt: [sérvio, sérvia], en: [serbian], de: [serbisch, serbin]}}
+Österreich: {pt: Áustria, en: Austria, cities: [Graz, Linz, Innsbruck, Salzburg], held_out_cities: [Klagenfurt, Villach, Wels], adjectives: {pt: [austríac], en: [austrian], de: [österreicher, österreichisch]}}
+Schweiz: {pt: Suíça, en: Switzerland, cities: [Zürich, Bern, Basel, Luzern], held_out_cities: [Lausanne, Lugano, Winterthur], adjectives: {pt: [suíço, suíça], en: [swiss], de: [schweizer]}}
+Deutschland: {pt: Alemanha, en: Germany, cities: [Hamburg, Leipzig, Dresden, Bremen, Hannover, Stuttgart], held_out_cities: [Schwerin, Cottbus, Flensburg], adjectives: {pt: [alemão, alemã], en: [german], de: [deutsch]}}

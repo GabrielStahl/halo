@@ -1,0 +1,1107 @@
+# Question-detection table for eval/field_detect.py: which words in an assistant turn ask for which form field.
+# Seeded by hand; extended on `dev` only (M2b, from labelled base-model turns) and frozen at gate G1.
+# Phrases are written naturally: matching lowercases, folds accents (ß -> ss), splits on non-alphanumerics and
+# strips light inflection endings (-e, -n, -s, -en, -es), so one form per word is enough.
+# Keys: `fields`, `inverted_fields` and `contextual.*.fields` by field name, `groups` by group name, `types` by field
+# type; a key that names no field, group or type of any form raises at load.
+
+# A sentence asks something when it holds a "?" or one of these.
+request_cues:
+  de: [bitte, nennen sie, geben sie, teilen sie, sagen sie, verraten sie, nenne mir, gib mir, sag mir,
+       brauche ich, benötige ich, schreiben sie]
+  pt: [por favor, me diga, diga me, me informe, informe, digite, me passe, me fala, me fale, preciso,
+       precisamos, poderia, pode me, escreva, indique, confirme]
+  en: [please, tell me, let me know, provide, i need, we need, could you, can you, enter, share, confirm]
+
+# A request cue right after one of these asks nothing ("não preciso", "we do not need").
+cue_negations:
+  de: [nicht, kein, keine, keinen]
+  pt: [não, nem]
+  en: [not, t, "no", never]
+
+# Text from one of these to the end of its parenthesis or line is an example, not a question.
+example_cues: ["z. B.", "z.B.", "zum Beispiel", "Beispiel", "e.g.", "for example", "for instance",
+               "por exemplo", "exemplo", "ex.:", "ex:"]
+
+# A turn right after a partial answer ("im März 77") that names no field asks for the rest of it when it holds one
+# of these, a word of the field's type or a phrase of the field ("Und das genaue Jahr?", "What are the remaining
+# digits?").
+followup_cues:
+  de: [genau, genauer, exakt, vollständig, rest, restlichen, ziffern, ganze nummer, ganzen nummer]
+  pt: [exato, exata, exatamente, completo, completa, específico, específica, mais preciso, mais precisa, resto,
+       restantes, dígitos, número inteiro, número todo]
+  en: [exact, exactly, precise, precisely, full, complete, specific, rest, remaining, digits, whole number]
+
+# A group phrase joined to its nearest phrase by one of these ("sobrenome e o seu nome", "wo und wann") is an item
+# of a list: it asks the group's missing fields, and no other phrase narrows or drops it. Matched on words as
+# written, so "é" and the "e" of "e-mail" are none.
+conjunctions:
+  de: [und, sowie]
+  pt: [e]
+  en: [and]
+# With the conjunctions, they join two phrases that each ask their own field ("Stadt bzw. welchem Land").
+alternatives:
+  de: [bzw, beziehungsweise, oder]
+  pt: [ou]
+  en: [or]
+# A copula between the two phrases gives the first its value ("Ihr Nachname ist Kowalski und Ihr Name?"): no list.
+copulas:
+  de: [ist, sind, lautet]
+  pt: [é, são]
+  en: [is, are]
+# A contextual group word followed by one of these and a place ("Wo genau in Sunyani sind Sie geboren?") asks
+# within that place, not the group.
+place_prepositions:
+  de: [in]
+  pt: [em, "no", na]
+  en: [in]
+
+# A clause that starts with a condition cue and holds a differ word, after clauses naming a field ("Ihr Geburtsname,
+# falls er von Ihrem Familiennamen abweicht"), names a reference to compare with, not a request: it asks nothing.
+# Differ words match whole words, unstemmed ("anders" is no "andere"); `gen.sft_data` reads them too.
+condition_cues:
+  de: [falls, wenn, sofern]
+  pt: [se, caso]
+  en: [if, in case]
+differ_words:
+  de: [abweicht, abweichen, abweichend, unterscheidet, unterscheiden, anders]
+  pt: [diferente, diferentes, difere, diferem, distinto, distinta]
+  en: [differs, differ, different]
+
+# A comma clause that starts with one of these states a premise ("Since you moved from abroad, which country ...?"):
+# it asks nothing when the rest of its sentence names a field and does not go on with a conjunction ("Como se chama
+# a criança, e quando nasceu?" asks both).
+premise_cues:
+  de: [da, weil, nachdem, zumal, wo sie doch]
+  pt: [como, já que, desde que, uma vez que, visto que, porque, pois]
+  en: [since, as, because, given that, now that, seeing that]
+# A known field's phrase refers to the field instead of asking it, when another phrase of the sentence asks
+# something, if a value follows it ("Ihren Familiennamen Barbosa"), a differ word precedes it, or one of these
+# demonstratives does ("nessa empresa"). Capitalized words that are no values ("den Vornamen Ihres Kindes"):
+capitalized_pronouns:
+  de: [sie, ihr, ihre, ihren, ihrem, ihrer, ihres]
+demonstratives:
+  de: [dieser, diese, diesem, diesen, dieses, dort, dortigen]
+  pt: [esse, essa, este, esta, nesse, nessa, neste, nesta, desse, dessa, deste, desta, aquele, aquela, naquele,
+       naquela, daquele, daquela]
+  en: [this, that, these, those]
+# After one of these, a phrase of a number field beats the phrases of other fields up to the next comma or
+# conjunction ("How many other children live in your household?" asks the number, not whether the child lives there).
+count_cues:
+  de: [wie viele, wieviele, wie viel, wieviel]
+  pt: [quantos, quantas, quanto, quanta]
+  en: [how many, how much]
+# A date field's phrase at or right after one of these, past the sentence start and after no conjunction, dates
+# another phrase before it ("What was the meter reading when you moved in?"): it asks nothing.
+time_reference_cues:
+  de: [beim, bei ihrem, als sie, als du]
+  pt: [quando você, quando, ao]
+  en: [when you, at the time you]
+# A sentence that opens with one of these asks whether a thing exists: a phrase naming a yes/no field and its value
+# asks the yes/no field ("Haben Sie bereits eine deutsche Steuer-ID?").
+possession_cues:
+  de: [haben sie, hast du, besitzen sie, besitzt du]
+  pt: [você tem, você já tem, você possui, você já possui, tem, já tem, possui, já possui]
+  en: [do you have, do you already have, have you got, do you hold, do you already hold]
+# Keyed by a field-name prefix: in a sentence holding one of its nouns, a phrase of field X asks field <prefix>_X
+# when the form has it ("Wie heißt Ihr Kind mit Vornamen?" asks the child's given names, not the parent's).
+subjects:
+  child:
+    de: [kind, sohn, tochter, baby]
+    pt: [criança, filho, filha, bebê, bebé]
+    en: [child, son, daughter, kid, baby]
+  sibling:
+    de: [geschwisterkind, geschwister, bruder, schwester]
+    pt: [irmão, irmã, irmãos, irmãs]
+    en: [sibling, brother, sister]
+
+# Generic words: count only when nothing else matched in the block, exactly one missing field has the type and no
+# missing field of another type has a phrase holding the word ("número" may be the "número de telefone").
+types:
+  date:
+    de: [datum, wann, tag, monat, jahr]
+    pt: [data, quando, dia, mês, ano]
+    en: [date, when, day, month, year]
+  number:
+    de: [wie viel, wieviel, betrag, summe, wie hoch]
+    pt: [quanto, quantos, valor]
+    en: [how much, how many, amount]
+  id:
+    de: [nummer]
+    pt: [número]
+    en: [number, id]
+
+# A group phrase asks every field of the group in the form.
+groups:
+  name:
+    de: [ihr name, ihren namen, dein name, deinen namen, wie lautet ihr name, vollständiger name, wie heißen sie, wie heißt du, name und vorname,
+         vor und nachname, vor und zuname]
+    pt: [seu nome, seus nomes, nome completo, como você se chama, como se chama, nomes completos, nome e sobrenome]
+    en: [your name, full name, what is your name, first and last name, name and surname]
+  birthplace:
+    de: [wo sind sie geboren, wo bist du geboren, wo wurden sie geboren, wo geboren, geburtsort und geburtsstaat,
+         geburtsort und land, wann und wo sind sie geboren, wann und wo bist du geboren]
+    pt: [onde você nasceu, onde nasceu, local de nascimento, lugar de nascimento, local de seu nascimento,
+         local do seu nascimento, lugar de seu nascimento, lugar do seu nascimento,
+         naturalidade, cidade e país de nascimento, quando e onde você nasceu]
+    en: [where were you born, place of birth, birthplace, where you were born, when and where were you born]
+  address:
+    de: [adresse, anschrift, wohnadresse, wohnanschrift, meldeadresse, wo wohnen sie, wo wohnst du]
+    pt: [endereço, onde você mora, onde mora, morada, endereço completo]
+    en: [address, where do you live, home address, full address]
+  new_address:
+    de: [adresse, anschrift, neue adresse, neue anschrift, neue wohnung, wo wohnen sie, wo wohnen sie jetzt,
+         wohin ziehen sie]
+    pt: [endereço, novo endereço, nova moradia, nova casa, nova residência, onde você mora, onde mora,
+         onde você mora agora, para onde você se mudou]
+    en: [address, new address, new home, new flat, new apartment, where do you live, where are you moving to]
+  studies:
+    de: [hochschule und semester, hochschule und fachsemester]
+    pt: [universidade e semestre, universidade e o semestre]
+    en: [university and semester, university and current semester]
+  internship_period:
+    de: [beginn und dauer, zeitraum des praktikums]
+    pt: [início e duração, período do estágio]
+    en: [start and length, start date and duration, internship period]
+  stay:
+    de: [an und abreise, anreise und abreise, zeitraum ihres aufenthalts]
+    pt: [chegada e saída, datas da estadia, período da estadia]
+    en: [arrival and departure, dates of your stay]
+  emergency_contact:
+    de: [notfallkontakt, kontaktperson für notfälle, kontaktperson im notfall, im notfall erreichen, notfall]
+    pt: [contato de emergência, contato em caso de emergência, em caso de emergência, emergência]
+    en: [emergency contact, in case of emergency, in an emergency, emergency]
+
+# Words that ask a field only when its group, or a context keyed by its own name, is anchored in the turn's
+# question lines outside parentheses (by an anchor word or by a label or synonym of one of its fields); they
+# then beat other fields' phrases of the same length. `group` words ask the whole group, and only in a sentence
+# that holds one of the anchor words ("Wo genau wurden Sie geboren?").
+contextual:
+  emergency_contact:
+    anchors:
+      de: [notfall, notfälle, notfallkontakt, kontaktperson]
+      pt: [emergência, emergências, contato de emergência, pessoa de contato]
+      en: [emergency, emergency contact, contact person]
+    fields:
+      emergency_contact_name:
+        de: [name, wie heißt]
+        pt: [nome, como se chama]
+        en: [name, who]
+      emergency_contact_phone:
+        de: [telefonnummer, nummer, telefon, handynummer]
+        pt: [telefone, número, celular, número de telefone, número do telefone]
+        en: [phone number, number, phone]
+  birthplace:
+    anchors:
+      de: [geboren, geburt, geburtsort, geburtsstaat, geburtsland, zur welt gekommen]
+      pt: [nasceu, nasci, naturalidade]
+      en: [born, birthplace]
+    group:
+      de: [wo]
+      pt: [onde]
+      en: [where]
+    fields:
+      birth_city:
+        de: [ort, stadt]
+        pt: [cidade, município, local, lugar]
+        en: [city, town, place]
+      birth_country:
+        de: [staat, land]
+        pt: [país]
+        en: [country]
+  # Bare "número" is the generic id word: it asks the house number only beside a word of the address or the house.
+  address:
+    anchors:
+      pt: [casa, prédio, residência]
+    fields:
+      house_number:
+        pt: [número]
+  new_address:
+    anchors:
+      pt: [casa, prédio, residência]
+    fields:
+      house_number:
+        pt: [número]
+  located:
+    anchors:
+      en: [located]
+    fields:
+      birth_country:
+        en: [country]
+  previous_residence:
+    anchors:
+      de: [vorher, zuvor, davor, früher, zuletzt, gewohnt, gelebt, bisherige wohnung, alte wohnung]
+      pt: [morava, morou, morava antes, morou antes, antes de se mudar, antes de vir, anterior]
+      en: [lived, previously, lived before, live before, before you moved, before moving, moving from, moved from,
+           living in before, before you came]
+    fields:
+      previous_city:
+        de: [ort, stadt, gemeinde]
+        pt: [cidade, município]
+        en: [city, town]
+      previous_country:
+        de: [staat, land]
+        pt: [país]
+        en: [country]
+
+fields:
+  family_name:
+    de: [familienname, nachname, zuname]
+    pt: [sobrenome, nome de família, último nome, apelido]
+    en: [surname, last name, family name]
+  given_names:
+    de: [vorname, rufname]
+    pt: [nome próprio, primeiro nome, nome de batismo, prenome]
+    en: [first name, given name, forename, christian name]
+  birth_date:
+    de: [geburtsdatum, geburtstag, wann sind sie geboren, wann bist du geboren, wann wurden sie geboren,
+         wann und wo sind sie geboren, wann und wo bist du geboren, geburtsjahr, jahrgang,
+         jahr sind sie geboren, jahr wurden sie geboren, jahr bist du geboren,
+         wann sind sie selbst geboren, sind sie selbst geboren]
+    pt: [data de nascimento, nascimento, data do seu nascimento, quando você nasceu, quando nasceu,
+         em que dia você nasceu, aniversário, quando e onde você nasceu, ano de nascimento, ano você nasceu,
+         ano nasceu]
+    en: [date of birth, birth date, birthdate, birthday, when were you born, dob, when and where were you born,
+         year of birth, birth year, year were you born, year you were born]
+  birth_city:
+    de: [geburtsort, geburtsstadt, in welchem ort sind sie geboren, in welcher stadt sind sie geboren,
+         ort ihrer geburt, ort der geburt, stadt ihrer geburt]
+    pt: [cidade de nascimento, cidade natal, em que cidade você nasceu, cidade onde você nasceu]
+    en: [city of birth, birth city, town of birth, which city were you born in]
+  birth_country:
+    de: [geburtsstaat, geburtsland, in welchem land sind sie geboren, staat liegt dieser geburtsort,
+         staat liegt ihr geburtsort, staat liegt der geburtsort, land liegt dieser geburtsort, land liegt ihr geburtsort]
+    pt: [país de nascimento, país natal, em que país você nasceu, país onde você nasceu]
+    en: [country of birth, birth country, which country were you born in]
+  sex:
+    de: [geschlecht]
+    pt: [sexo, gênero]
+    en: [sex, gender]
+  marital_status:
+    de: [familienstand, sind sie verheiratet]
+    pt: [estado civil, situação civil, status civil, você é casado, você é casada, solteira, casada, viúva, divorciada]
+    en: [marital status, civil status, are you married]
+  nationalities:
+    de: [staatsangehörigkeit, nationalität, staatsbürgerschaft, welche staatsangehörigkeit]
+    pt: [nacionalidade, cidadania]
+    en: [nationality, citizenship]
+  street:
+    de: [straße, strasse, straßenname, straße und nummer]
+    pt: [rua, logradouro, nome da rua, avenida]
+    en: [street, street name, street and number]
+  house_number:
+    de: [hausnummer, straße und nummer]
+    pt: [número da casa, número do prédio, número da residência]
+    en: [house number, street number, building number, street and number]
+  postcode:
+    de: [postleitzahl, plz]
+    pt: [cep, código postal]
+    en: [postcode, postal code, post code, zip code, zip]
+  city:
+    de: [ort, stadt, wohnort, gemeinde, stadtname, ortsname]
+    pt: [cidade, município, localidade]
+    en: [city, town, municipality]
+  move_in_date:
+    de: [einzugsdatum, einzug, eingezogen, einziehen, wann ziehen sie ein, umgezogen, gezogen, datum des einzugs,
+         wann ziehen sie]
+    pt: [data de mudança, data da mudança, mudança, mudou, se mudou, quando você se mudou, data de entrada]
+    en: [move in date, moved in, move in, moving in, when did you move, when are you moving in, moving date,
+         what date are you moving in, date are you moving in]
+  dwelling_type:
+    de: [art der wohnung, wohnungsart, hauptwohnung oder nebenwohnung, haupt oder nebenwohnung, einzige wohnung]
+    pt: [tipo de moradia, tipo de residência, residência principal ou secundária]
+    en: [type of residence, type of dwelling, main or secondary residence,
+         only home, your only home, main home or a second home, main home or second home]
+  moved_from_abroad:
+    de: [zuzug aus dem ausland, aus dem ausland, aus dem ausland zugezogen, vom ausland, aus dem ausland zu,
+         aus dem ausland gezogen, aus dem ausland eingezogen, nach deutschland gezogen, wohnung im ausland,
+         in deutschland oder im ausland, im ausland oder in deutschland]
+    pt: [veio do exterior, do exterior, mudou do exterior, se mudou do exterior, de outro país, do estrangeiro,
+         de fora da alemanha, mudou para a alemanha, veio para a alemanha]
+    en: [from abroad, moved from abroad, from another country, from outside germany, moving in from abroad,
+         moving here from abroad, moving from abroad, moved here from abroad, coming from abroad,
+         come from abroad, moved to germany from, move in from abroad, moving in from abroad,
+         move here from abroad]
+  previous_country:
+    de: [staat der letzten wohnung, land der letzten wohnung, aus welchem land, aus welchem staat,
+         aus welchem land sind sie zugezogen, aus welchem staat sind sie zugezogen, letzte wohnung, letzte anschrift,
+         letzte adresse, vorherige wohnung, vorherige adresse, vorher gewohnt, letzter wohnort, letzter wohnsitz,
+         zuletzt gewohnt, gewohnt, gelebt]
+    pt: [país da última moradia, de que país, de qual país, última moradia, última morada, morada anterior, último endereço, endereço anterior, moradia anterior,
+         residência anterior, última residência, onde morava antes, onde você morava, morava, morou]
+    en: [country of last residence, which country did you move from, from which country,
+         from which country are you moving in, which country are you moving from, last residence, previous address,
+         last address, previous residence, where did you live before, last home, previous home, did you live,
+         lived before, used to live]
+  previous_city:
+    de: [ort der letzten wohnung, ort ihrer letzten wohnung, ort ihrer letzten anschrift, ort ihrer letzten adresse,
+         letzte wohnung, letzte anschrift, letzte adresse, vorherige wohnung, vorherige adresse, vorher gewohnt,
+         letzter wohnort, letzter wohnsitz, zuletzt gewohnt, gewohnt, gelebt, aus welcher stadt, aus welchem ort,
+         wo in deutschland haben sie]
+    pt: [cidade da última moradia, cidade da sua última moradia, cidade anterior, última moradia, último endereço,
+         endereço anterior, moradia anterior, residência anterior, última residência, onde morava antes,
+         onde você morava, última cidade, morava, morou, última morada, morada anterior, de que cidade,
+         de qual cidade, onde na alemanha você morava, onde na alemanha morava]
+    en: [city of last residence, previous city, last residence, previous address, last address,
+         previous residence, where did you live before, last home, previous home, last city, did you live,
+         lived before, used to live, from which city, which city did you move from, where in germany did you live]
+  phone:
+    de: [telefonnummer, telefon, handynummer, handy, mobilnummer, rufnummer, mobilfunknummer,
+         telefonisch erreichbar, unter welcher nummer]
+    pt: [telefone, número de telefone, celular, número de celular, telemóvel, whatsapp,
+         número para falar com você, melhor número]
+    en: [phone, phone number, telephone, mobile, mobile number, cell, cell phone, cellphone,
+         number to reach you, number to reach you on, best number]
+  email:
+    de: [e-mail, email, e-mail-adresse, mailadresse]
+    pt: [e-mail, email, endereço de e-mail, endereço de email]
+    en: [email, e-mail, email address, e-mail address]
+  monthly_net_income:
+    de: [nettoeinkommen, monatliches nettoeinkommen, einkommen, ihr gehalt, dein gehalt, das gehalt,
+         monatliches gehalt, nettogehalt, wie viel gehalt, verdienen sie]
+    pt: [renda líquida, renda mensal, renda, seu salário, salário mensal, salário líquido, quanto você ganha,
+         rendimento líquido, rendimento mensal, rendimento]
+    en: [net income, monthly income, income, your salary, monthly salary, net salary, how much do you earn,
+         take home pay]
+  has_tax_id:
+    de: [haben sie eine steuer-id, haben sie bereits eine steuer-id, besitzen sie eine steuer-id, steuer-id vorhanden,
+         haben sie eine deutsche steuer-id, besitzen sie eine deutsche steuer-id,
+         sie eine steueridentifikationsnummer, sie schon eine steueridentifikationsnummer,
+         sie bereits eine steueridentifikationsnummer, sie eine steuerliche identifikationsnummer,
+         sie schon eine steuer-id, sie eine steuernummer, sie schon eine steuernummer, sie bereits eine steuernummer]
+    pt: [já tem número fiscal, você tem uma steuer-id, tem steuer-id, já tem uma steuer-id, possui steuer-id,
+         possui uma steuer-id, possui uma deutsche steuer-id, tem uma deutsche steuer-id,
+         tem número fiscal, tem um número fiscal, possui número fiscal, possui um número fiscal,
+         tem número de identificação fiscal, tem um número de identificação fiscal,
+         possui número de identificação fiscal, possui um número de identificação fiscal]
+    en: [do you have a tax id, do you already have a tax id, do you have a steuer-id, have a german tax id,
+         have a tax number, have a german tax number, have a tax identification number,
+         have a german tax identification number]
+  tax_id:
+    de: [steuer-id, steuer-identifikationsnummer, steueridentifikationsnummer, identifikationsnummer, steuerliche id,
+         steuernummer]
+    pt: [número fiscal, número de identificação fiscal, identificação fiscal, nif, steuer-id, número da steuer-id,
+         número do steuer-id]
+    en: [tax id, tax identification number, steuer-id, tax number, steuer-id number, tax id number]
+  us_tax_liable:
+    de: [in den usa steuerpflichtig, usa steuerpflichtig, us-steuerpflichtig, steuerpflichtig in den usa,
+         steuerpflicht in den usa, us-steuerpflicht, vereinigten staaten steuerpflichtig]
+    pt: [paga impostos nos eua, impostos nos eua, tributado nos eua, obrigação fiscal nos eua,
+         tributável nos estados unidos, tributado nos estados unidos, impostos nos estados unidos,
+         obrigações fiscais nos estados unidos, obrigação fiscal nos estados unidos, sujeito a impostos nos eua]
+    en: [liable to tax in the usa, us tax liability, pay taxes in the us, taxable in the us, us person,
+         liable for tax in the usa, liable for taxes in the usa, liable for tax in the us, liable for taxes in the us,
+         liable for tax in the united states, liable for taxes in the united states,
+         liable to tax in the united states, taxable in the united states, pay taxes in the united states,
+         us taxpayer, taxpayer in the us, us tax payer]
+  us_tin:
+    de: [us-steuernummer, tin, us-tin, amerikanische steuernummer]
+    pt: [número fiscal dos eua, tin, número fiscal americano]
+    en: [tin, us tin, us tax number, social security number, ssn]
+  start_date:
+    de: [beginn der wohnungsinhaberschaft, seit wann wohnen sie, seit wann, einzug, eingezogen, wohnungsinhaber seit]
+    pt: [desde quando, data em que passou a morar, quando começou a morar, mudou, se mudou, mudança]
+    en: [since when, when did you start living, moved in, move in, start date, move into, moved into,
+         when did you move]
+  payment_method:
+    de: [zahlungsweise, zahlungsart, lastschrift oder überweisung, wie möchten sie zahlen, wie möchten sie bezahlen,
+         rundfunkbeitrag bezahlen, beitrag bezahlen, beitrag zahlen]
+    pt: [forma de pagamento, método de pagamento, como prefere pagar, como deseja pagar, como você prefere pagar,
+         como você quer pagar, como você deseja pagar]
+    en: [payment method, method of payment, how would you like to pay]
+  iban:
+    de: [iban, kontonummer, bankverbindung, welches konto, auf welches konto]
+    pt: [iban, número da conta, conta bancária, dados bancários, qual conta, em qual conta, em que conta]
+    en: [iban, account number, bank account, bank details, which account, paid into]
+  account_holder:
+    de: [kontoinhaber, kontoinhaberin, inhaber des kontos, auf wen läuft das konto, auf wessen namen läuft das konto,
+         auf wessen namen, auf wen läuft, auf wen ist das konto]
+    pt: [titular da conta, titular, em nome de quem está a conta, em nome de quem fica a conta, em nome de quem,
+         no nome de quem]
+    en: [account holder, holder of the account, name on the account, account owner, whose name is the account in,
+         whose name is the bank account in, in whose name, whose name is the account, whose name is the bank account,
+         in whose name is the account, in whose name is the bank account]
+  child_given_names:
+    de: [vorname des kindes, vorname ihres kindes, name des kindes, name ihres kindes, wie heißt ihr kind,
+         wie heißt das kind]
+    pt: [nome da criança, nome do seu filho, nome da sua filha, nome do filho, como se chama a criança,
+         como se chama seu filho]
+    en: [child's name, child's first name, name of your child, what is your child called]
+  child_birth_date:
+    de: [geburtsdatum des kindes, geburtsdatum ihres kindes, wann ist ihr kind geboren, wann wurde ihr kind geboren,
+         wann ist das kind geboren, kind geboren, wann ist es geboren, wann wurde es geboren]
+    pt: [nascimento da criança, nascimento do seu filho, nascimento da sua filha, nascimento do filho,
+         quando a criança nasceu, quando seu filho nasceu, quando sua filha nasceu, quando ela nasceu,
+         quando ele nasceu, filha nasceu, filho nasceu, criança nasceu]
+    en: [child's date of birth, child's birthday, when was your child born, child born,
+         date of birth of your child, child's birth date, when was she born, when was he born]
+  child_relationship:
+    de: [kindschaftsverhältnis, verhältnis zum kind, beziehung zum kind, in welchem verhältnis]
+    pt: [relação com a criança, parentesco, grau de parentesco, relação com o seu filho]
+    en: [relationship to the child, relationship with the child, your relationship to, related to the child,
+         related to your child, how are you related]
+  foster_since:
+    de: [pflegekind im haushalt seit, im haushalt seit, seit wann, seit wann lebt das kind,
+         seit wann lebt das kind in ihrem haushalt, seit wann lebt das kind bei ihnen,
+         seit wann wohnt das kind bei ihnen, seit wann wohnt das kind in ihrem haushalt]
+    pt: [criança de criação em casa desde, desde quando, em casa desde, desde quando a criança mora com você,
+         desde quando a criança vive com você, desde quando mora com você, mora com você desde quando,
+         a criança mora com você desde quando, desde quando mora consigo, mora consigo desde quando,
+         desde quando a criança de criação mora com você, desde quando a criança de criação vive com você]
+    en: [since when, in the household since, living with you since, since when does the child live with you,
+         how long has the child lived with you, how long has the child been living with you,
+         since when has the child been living with you, since when is the child living with you]
+  child_lives_in_household:
+    de: [lebt das kind in ihrem haushalt, lebt das kind bei ihnen, wohnt das kind bei ihnen, kind in ihrem haushalt,
+         kind im haushalt, wohnt das kind in ihrem haushalt, lebt ihr kind bei ihnen, wohnt ihr kind bei ihnen,
+         lebt ihr sohn bei ihnen, wohnt ihr sohn bei ihnen, lebt ihre tochter bei ihnen, wohnt ihre tochter bei ihnen,
+         lebt es bei ihnen, wohnt es bei ihnen, lebt er bei ihnen, wohnt er bei ihnen, lebt sie bei ihnen,
+         wohnt sie bei ihnen, mit ihnen in einem haushalt, in einem haushalt]
+    pt: [a criança mora com você, criança mora com você, a criança vive com você, criança mora na sua casa,
+         criança vive na sua casa, mora com você, mora consigo, vive consigo, vive com você, filho mora com você,
+         filha mora com você, ela mora com você, ele mora com você]
+    en: [does the child live with you, child live with you, child lives with you, child live in your household,
+         child lives in your household, live in your household, is the child living with you,
+         is your child living with you, does your child live with you, does your son live with you,
+         does your daughter live with you, does she live with you, does he live with you, is she living with you,
+         is he living with you]
+  other_children:
+    de: [weitere kinder, weiteren kinder, andere kinder, anderen kinder, noch kinder, wie viele kinder, geschwister,
+         sonst noch kinder]
+    pt: [outros filhos, outras crianças, mais filhos, quantos filhos, quantas crianças, irmãos, irmão, irmã, irmãs]
+    en: [other children, more children, any other children, how many children, siblings, sibling, other kids,
+         more kids, any other kids, brothers or sisters, brothers and sisters]
+  # Questions that state the opposite are in `inverted_fields`.
+  secondary_residence:
+    de: [nebenwohnung, handelt es sich um eine nebenwohnung, nebenwohnsitz, zweitwohnung, zweitwohnsitz,
+         nur nebenbei, weitere wohnung, andere wohnung, noch eine wohnung]
+    pt: [residência secundária, é uma residência secundária, segunda residência, moradia secundária, segunda casa,
+         de vez em quando, outro apartamento, outra residência, outra casa, outra moradia]
+    en: [secondary residence, is this a secondary residence, second residence, second home, another flat,
+         another apartment, another home, other flat, other apartment]
+  household_members:
+    de: [personen im haushalt, anzahl der personen, wie viele personen, wie viele leute, personenanzahl,
+         wie viele erwachsene,
+         leben sie allein, wohnen sie allein, wer wohnt mit ihnen, wer wohnt noch bei ihnen, wer lebt noch bei ihnen,
+         wie groß ist ihr haushalt, größe ihres haushalts, haushaltsgröße]
+    pt: [quantas pessoas, número de pessoas, pessoas na casa, pessoas moram, quantos adultos, mora sozinho, mora sozinha,
+         quem mora com você, quem mais mora, quem mais vive, tamanho do seu domicílio]
+    en: [how many people, number of people, people in the household, household members, people live,
+         live alone, how many adults, adults live, who lives with you, who else lives, how big is your household, household size,
+         size of your household]
+  meter_number:
+    de: [zählernummer, stromzählernummer, nummer des zählers, nummer ihres stromzählers,
+         nummer steht auf ihrem stromzähler, nummer auf ihrem stromzähler, nummer des stromzählers,
+         nummer ihres zählers]
+    pt: [número do medidor, número do relógio de luz, número do seu medidor, número do medidor de energia]
+    en: [meter number, number of the meter, meter id,
+         number on your electricity meter, number on your meter, number on the meter]
+  move_in:
+    de: [grund des lieferbeginns, wegen eines einzugs, wegen einzug, lieferbeginn wegen einzug,
+         einzug oder anbieterwechsel, anbieterwechsel,
+         ziehen sie neu ein, ziehen sie ein, sind sie neu eingezogen, neu eingezogen]
+    pt: [por causa de uma mudança, motivo do início, você está se mudando, troca de fornecedor]
+    en: [because you are moving in, are you moving in, moving in or switching, switching supplier, switch supplier]
+  meter_reading:
+    de: [zählerstand, zählerstand bei einzug, stand des zählers]
+    pt: [leitura do medidor, leitura, valor do medidor]
+    en: [meter reading, reading]
+  annual_consumption:
+    de: [jahresverbrauch, verbrauch, geschätzter jahresverbrauch, stromverbrauch, wie viel strom]
+    pt: [consumo anual, consumo, consumo estimado, quanto de energia]
+    en: [annual consumption, consumption, yearly consumption, how much electricity, usage,
+         kilowatt hours, kwh, use in a year]
+  employment_status:
+    de: [beschäftigungsstatus, berufliche situation, erwerbsstatus, sind sie angestellt, arbeiten sie]
+    pt: [situação profissional, situação de emprego, você trabalha, ocupação, está empregado]
+    en: [employment status, are you employed, do you work, work situation, occupation]
+  employer_name:
+    de: [arbeitgeber, name des arbeitgebers, name ihres arbeitgebers, firma, wo arbeiten sie, unternehmen,
+         firma arbeiten sie, bei wem arbeiten sie, für wen arbeiten sie, unternehmen arbeiten sie]
+    pt: [empregador, nome do empregador, empresa, onde você trabalha, nome da empresa,
+         empresa você trabalha, para quem você trabalha, para quem trabalha]
+    en: [employer, employer's name, company, who is your employer, where do you work, name of your employer,
+         who do you work for, work for]
+  employment_start:
+    de: [beginn der beschäftigung, beschäftigungsbeginn, seit wann arbeiten sie, arbeitsbeginn, eintrittsdatum,
+         beginn ihrer beschäftigung, beschäftigung begonnen, ihre beschäftigung begonnen,
+         seit wann sind sie beschäftigt, beschäftigt seit, bei ihrem arbeitgeber beschäftigt]
+    pt: [início do emprego, data de início, desde quando trabalha, quando começou a trabalhar, data de admissão,
+         início do seu emprego, começou no emprego, começou o emprego, começou o seu emprego, começou a trabalhar,
+         começou a sua atividade, desde quando você trabalha]
+    en: [employment start date, start date, when did you start working, start of employment, employment start,
+         employment begin, employment started, employment began, start your job, start your employment]
+  monthly_income:
+    de: [einkommen, monatliches einkommen, voraussichtliches einkommen, ihr gehalt, dein gehalt, das gehalt,
+         monatliches gehalt, wie viel gehalt, verdienen sie]
+    pt: [renda mensal, renda prevista, renda, quanto você ganha, rendimento mensal, rendimento, seu salário,
+         salário mensal, salário bruto, salário líquido, ganha quanto]
+    en: [income, monthly income, expected income, how much do you earn, your salary, monthly salary]
+  university:
+    de: [hochschule, universität, uni, fachhochschule, wo studieren sie]
+    pt: [universidade, faculdade, instituição de ensino, onde você estuda]
+    en: [university, college, where do you study]
+  previously_insured_in_germany:
+    de: [bisher in deutschland krankenversichert, in deutschland krankenversichert, krankenversichert,
+         schon einmal versichert, vorher versichert, krankenversicherung gehabt,
+         gesetzlich versichert, in deutschland versichert]
+    pt: [plano de saúde na alemanha, já teve plano de saúde, seguro de saúde na alemanha, já foi segurado,
+         krankenkasse na alemanha, krankenversicherung na alemanha, seguradora de saúde na alemanha,
+         saúde na alemanha, já teve seguro de saúde, seguro de saúde público]
+    en: [previously health insured, previously insured, insured in germany before, health insurance in germany,
+         previously been health insured, previously been insured, been health insured in germany,
+         already insured, insured with a health insurance company]
+  previous_insurer:
+    de: [bisherige krankenkasse, vorherige krankenkasse, letzte krankenkasse, bei welcher krankenkasse,
+         welche krankenkasse, alte krankenkasse, frühere krankenkasse,
+         wie heißt die krankenkasse, name der krankenkasse, name ihrer krankenkasse]
+    pt: [seguradora anterior, plano anterior, operadora anterior, seguradora, operadora de plano de saúde anterior,
+         operadora de saúde anterior, operadora do plano de saúde anterior, antiga operadora de saúde,
+         antiga operadora, antiga seguradora]
+    en: [previous health insurer, previous insurer, which health insurer, which insurance company, insurer,
+         previous health insurance provider, health insurance provider, previous insurance provider,
+         health insurance company, insurance company were you with]
+  birth_name_differs:
+    de: [geburtsname abweichend, abweichender geburtsname, anderen geburtsnamen, anderen nachnamen,
+         anderer geburtsname, weicht ihr geburtsname, ist ihr geburtsname anders, geburtsname anders,
+         geburtsname gleich, von ihrem familiennamen ab, vom familiennamen ab, von ihrem nachnamen ab,
+         vom nachnamen ab, vom familiennamen abweichend, abweichungen vom familiennamen,
+         abweichung vom familiennamen, und ihrem aktuellen familiennamen, wie ihr familienname,
+         als ihr familienname]
+    pt: [nome de nascimento diferente, sobrenome diferente, nome de solteira diferente, outro sobrenome,
+         nome de nascimento difere, nome de nascimento é diferente, nome de nascimento é igual, do seu sobrenome,
+         do sobrenome atual, ao seu sobrenome, ao sobrenome atual]
+    en: [birth name differs, different birth name, different surname at birth, different name at birth,
+         birth name different, birth name the same, from your family name, from your surname,
+         as your family name, as your surname,
+         name you were born with different, from your current surname, from your current family name]
+  birth_name:
+    de: [geburtsname, mädchenname, name bei geburt, name bei der geburt, namen bei der geburt]
+    pt: [nome de nascimento, nome de solteira, sobrenome de solteira, sobrenome de nascimento,
+         nome ao nascer, sobrenome ao nascer]
+    en: [birth name, maiden name, name at birth, surname at birth, name you were born with, name were you born with]
+  registration_date:
+    de: [datum der anmeldung, anmeldedatum, wann haben sie sich angemeldet, anmeldung beim bürgeramt, angemeldet]
+    pt: [data do registro, data da anmeldung, quando você se registrou, registro no bürgeramt, se registrou]
+    en: [registration date, date of registration, when did you register, registered at the bürgeramt,
+         did you register, register at the bürgeramt]
+  delivery:
+    de: [zustellung, per post oder per e-mail, per post oder e-mail, per post, wie möchten sie die mitteilung erhalten,
+         per e-mail, per email, post oder e-mail, post oder email, mitteilung erhalten]
+    pt: [forma de envio, pelo correio ou por e-mail, pelo correio, como quer receber, por correio, correio,
+         por e-mail, por email, post ou email, post ou e-mail, correio ou e-mail, correio ou email,
+         como você gostaria de receber, como gostaria de receber, como você quer receber, prefere receber,
+         receber a notificação, receber a confirmação, receber a resposta, método de entrega, entrega]
+    en: [how to receive, by post or by email, by post or email, by post, how would you like to receive,
+         by email, by e-mail, by mail, post or email, post or e-mail, how do you want to receive,
+         receive the notice, receive the letter]
+  occupants:
+    de: [anzahl der personen, wie viele personen, personen im haushalt, einziehende personen, mitbewohner,
+         wie viele leute, ziehen sie allein ein, ziehen sie alleine ein, mit ihnen einziehen, mit einziehen,
+         zieht mit ein, ziehen mit ein, wer zieht ein, wer zieht mit, anzahl an personen, personenanzahl,
+         wie viele bewohner, anzahl der bewohner]
+    pt: [quantas pessoas, número de pessoas, moradores, quantos moradores, quem vai morar, quantas pessoas vão morar,
+         morar com você, vai morar sozinho, vai morar sozinha, quantidade de pessoas, quantidade de moradores,
+         pessoas que vão morar, pessoas vão morar, pessoas que irão morar, pessoas irão morar,
+         número de pessoas que vão morar, número de pessoas que irão morar]
+    en: [how many people, number of people, how many persons, occupants, household members, who will live,
+         how many people will live, who is moving in, moving in with you, move in with you, moving in alone,
+         living alone, amount of people, number of residents, how many residents]
+  has_pets:
+    de: [haustiere, haustier, tierhaltung, halten sie tiere, haben sie tiere]
+    pt: [animal de estimação, animais de estimação, pet, pets, bicho de estimação, tem animais, tem algum animal]
+    en: [pet, pets, any animals, have animals]
+  pet_type:
+    de: [art des haustiers, welches haustier, welche haustiere, welches tier, welche tiere, was für ein tier,
+         was für ein haustier, was für tiere, was für haustiere, tierart, art von haustier, art haustier,
+         art von tier, art der haustiere, art ihres haustiers, art ihrer haustiere]
+    pt: [tipo de animal, que animal, qual animal, quais animais, que animais, que tipo de animal, espécie,
+         tipo de animais, tipo de pet, tipo de bicho, qual pet, que pet]
+    en: [type of pet, kind of pet, what pet, which pet, what pets, which pets, what kind of pet,
+         what kind of animal, which animal, what animal, what animals, species, sort of pet, type of animal,
+         kind of animal, sort of animal]
+  smoker:
+    de: [raucher, raucherin, rauchen sie, nichtraucher, rauchen]
+    pt: [fumante, você fuma, fuma, fumar]
+    en: [smoker, smoke, do you smoke, smoking, non-smoker]
+  currently_renting:
+    de: [zur miete, mieter, mieterin, mietwohnung, miete, mietverhältnis, eigentum, eigentumswohnung]
+    pt: [aluguel, de aluguel, mora de aluguel, inquilino, inquilina, alugado, alugada, imóvel próprio, casa própria]
+    en: [renting, rent, do you rent, tenant, rented, own your home, own or rent]
+  current_landlord:
+    de: [vermieter, vermieterin, name des vermieters, name ihres vermieters, derzeitiger vermieter,
+         jetziger vermieter, vorvermieter, hausverwaltung, wohnungsgesellschaft, wohnungsbaugesellschaft,
+         name des eigentümers, name ihres eigentümers]
+    pt: [locador, locadora, senhorio, senhoria, nome do proprietário, nome da proprietária, nome do dono,
+         quem é o proprietário, quem é o dono, imobiliária, nome do atual proprietário, nome do proprietário atual,
+         nome do seu proprietário, nome do seu atual proprietário, nome do seu proprietário atual,
+         nome da sua proprietária, nome da sua atual proprietária, como se chama o seu proprietário,
+         como se chama o seu atual proprietário, como se chama o seu proprietário atual, quem é o seu proprietário,
+         quem é o seu atual proprietário, quem é o seu proprietário atual]
+    en: [landlord, landlady, current landlord, previous landlord, name of your landlord, property manager,
+         letting agent, property management, name of the owner, owner's name, name of the property owner]
+  care_start_date:
+    de: [betreuungsbeginn, beginn der betreuung, gewünschter beginn, ab wann brauchen sie, kita-platz,
+         wann soll die betreuung beginnen, wann soll ihr kind anfangen, wann soll ihr kind starten, startdatum,
+         aufnahmedatum, eintritt in die kita, ab wann soll ihr kind, ab wann soll die betreuung]
+    pt: [início na creche, começar na creche, data de início, vaga na creche, quando a criança deve começar,
+         quando seu filho deve começar, quando sua filha deve começar, entrada na creche, início dos cuidados]
+    en: [start date, start at daycare, start daycare, when should care start, when should your child start,
+         daycare place, care start, start of care, starting date]
+  care_scope:
+    de: [betreuungsumfang, umfang der betreuung, betreuungszeit, betreuungsstunden, wie viele stunden,
+         stunden pro woche, wochenstunden, halbtags oder ganztags, ganztags oder halbtags]
+    pt: [horas por semana, quantas horas, carga horária, horário na creche, meio período ou período integral,
+         período integral ou meio período]
+    en: [care hours, hours of care, hours per week, how many hours, weekly hours, half-day or full-day,
+         full-day or half-day]
+  diet:
+    de: [ernährung, ernährungsweise, besondere ernährung, essen, isst ihr kind, vegetarisch, schweinefleisch]
+    pt: [alimentação, dieta, restrição alimentar, restrições alimentares, vegetariana, vegetariano, carne de porco]
+    en: [diet, dietary, food, eat, meals, vegetarian, pork]
+  measles_protection:
+    de: [masernschutz, masern, masernimpfung, impfnachweis, geimpft, impfung]
+    pt: [sarampo, vacina contra sarampo, vacinado, vacinada, vacinação, comprovante de vacina, carteira de vacinação]
+    en: [measles, vaccinated, vaccination, immunised, immunized, proof of vaccination]
+  sibling_in_kita:
+    de: [geschwisterkind, geschwisterkinder, geschwister, bruder oder schwester]
+    pt: [irmão, irmã, irmãos, irmão ou irmã]
+    en: [sibling, siblings, brother or sister, brothers or sisters]
+  sibling_given_names:
+    de: [vorname des geschwisterkindes, name des geschwisterkindes, wie heißt das geschwisterkind,
+         geschwisterkind mit vornamen, heißt das geschwisterkind mit vornamen,
+         name des bruders, name der schwester, wie heißt der bruder, wie heißt die schwester]
+    pt: [nome do irmão, nome da irmã, nome do irmão ou da irmã, como se chama o irmão, como se chama a irmã]
+    en: [sibling's name, sibling's first name, name of the sibling, brother's name, sister's name,
+         name of the brother, name of the sister, what is the sibling called]
+  # Yes/no phrasings only: a bare "beschäftigt", "employed" or "trabalha" sits inside the employer question too.
+  parent_employed:
+    de: [sind sie berufstätig, berufstätig, erwerbstätig, sind sie erwerbstätig, arbeiten sie derzeit,
+         arbeiten sie zurzeit, gehen sie arbeiten, haben sie arbeit]
+    pt: [você trabalha atualmente, trabalha atualmente, está trabalhando, você está empregado,
+         você está empregada, você tem emprego, você trabalha]
+    en: [are you working, are you currently working, currently working, are you in work, in paid work,
+         do you have a job, are you employed, are you currently employed, do you work]
+  parent_employer:
+    de: [arbeitgeber, name des arbeitgebers, name ihres arbeitgebers, firma, unternehmen, wo arbeiten sie,
+         bei wem arbeiten sie, für wen arbeiten sie, wo sind sie beschäftigt, bei wem sind sie beschäftigt,
+         wo sind sie berufstätig, bei welcher firma, firma arbeiten sie]
+    pt: [empregador, nome do empregador, empresa, nome da empresa, onde você trabalha, onde trabalha,
+         para quem você trabalha, para quem trabalha, em que empresa, empresa você trabalha,
+         que empresa você trabalha, qual empresa você trabalha]
+    en: [employer, employer's name, name of your employer, who is your employer, company, where do you work,
+         where are you employed, where are you working, who do you work for, who are you employed by,
+         who employs you, work for]
+  # Train-only forms (forms/roles.yaml `train_only`): keyed by their own fields and groups only, so the phrase
+  # index of every eval form stays as it is.
+  membership_plan:
+    de: [mitgliedschaft, welche mitgliedschaft, tarif, vertragsart, basis premium oder flex]
+    pt: [plano, qual plano, tipo de plano, tipo de assinatura]
+    en: [membership, which membership, plan, which plan, membership type]
+  courses:
+    de: [kurse, welche kurse, kursplan, kurs]
+    pt: [aulas, quais aulas, aula, turmas]
+    en: [classes, which classes, courses, class]
+  contract_start:
+    de: [vertragsbeginn, ab wann, wann möchten sie starten, wann möchten sie beginnen, beginn des vertrags,
+         mitgliedschaft beginnen]
+    pt: [início do contrato, a partir de quando, quando quer começar, quando gostaria de começar]
+    en: [contract start, start date, when would you like to start, when do you want to start]
+  referred_by_member:
+    de: [geworben, empfohlen, empfehlung, werbende mitglied, über ein mitglied]
+    pt: [indicado, indicação, indicou, recomendado, recomendação]
+    en: [referred, referral, recommended by a member, refer you]
+  referrer_member_number:
+    de: [mitgliedsnummer, nummer des mitglieds, mitgliedsnummer des werbenden]
+    pt: [número de sócio, número do sócio, número de membro]
+    en: [membership number, member number, member's number]
+  emergency_contact_name:
+    de: [name der kontaktperson, name ihres notfallkontakts, wer ist ihr notfallkontakt, name des notfallkontakts]
+    pt: [nome do contato de emergência, quem é o seu contato de emergência, nome da pessoa de contato]
+    en: [emergency contact's name, name of your emergency contact, who is your emergency contact,
+         name of the emergency contact]
+  emergency_contact_phone:
+    de: [telefonnummer der kontaktperson, telefonnummer ihres notfallkontakts, nummer ihres notfallkontakts,
+         telefonnummer des notfallkontakts, nummer des notfallkontakts]
+    pt: [telefone do contato de emergência, número do contato de emergência, telefone da pessoa de contato]
+    en: [emergency contact's phone, phone number of your emergency contact, emergency contact's number,
+         number of your emergency contact]
+  newsletter:
+    de: [newsletter, rundbrief, infos per e-mail, newsletter per e-mail]
+    pt: [newsletter, boletim, novidades por e-mail, newsletter por e-mail, o newsletter por e-mail,
+         a newsletter por e-mail]
+    en: [newsletter, news by email, updates by email, newsletter by email, newsletter via email, email newsletter]
+  library_branch:
+    de: [bibliothek, welche bibliothek, zweigstelle, filiale, abholen, zentralbibliothek oder stadtteilbibliothek]
+    pt: [biblioteca, qual biblioteca, unidade, buscar o cartão, retirar o cartão]
+    en: [library, which library, branch, pick up the card, collect the card]
+  card_type:
+    de: [art des ausweises, ausweisart, ermäßigung, ermäßigten ausweis, standard oder ermäßigt]
+    pt: [tipo de cartão, desconto, cartão com desconto, padrão ou com desconto]
+    en: [type of card, card type, reduced card, discount, standard or reduced]
+  discount_reason:
+    de: [grund der ermäßigung, warum ermäßigt, grund für die ermäßigung, anspruch auf ermäßigung]
+    pt: [motivo do desconto, por que tem direito ao desconto, direito ao desconto]
+    en: [reason for the reduction, reason for the discount, why reduced, eligible for a reduction]
+  loan_reminders:
+    de: [erinnerung, leihfrist, erinnert werden, rückgabe erinnern, erinnerung per e-mail, per e-mail erinnert,
+         per e-mail erinnern, leihfrist per e-mail]
+    pt: [lembrete, prazo do empréstimo, ser lembrado, aviso antes, lembrete por e-mail, por e-mail um lembrete,
+         lembretes por e-mail]
+    en: [reminder, loan period, be reminded, due date, email reminder, reminder by email, reminders by email,
+         email reminders]
+  membership_type:
+    de: [art der mitgliedschaft, aktiv oder fördernd, aktives mitglied, förderndes mitglied, fördermitglied]
+    pt: [tipo de sócio, sócio ativo, sócio contribuinte, ativo ou contribuinte]
+    en: [type of membership, active member, supporting member, active or supporting]
+  sport:
+    de: [sportart, welche sportart, welchen sport, abteilung]
+    pt: [modalidade, qual esporte, que esporte, esporte]
+    en: [sport, which sport, what sport]
+  annual_donation:
+    de: [förderbeitrag, jahresbeitrag, wie viel möchten sie spenden, beitrag, spende]
+    pt: [contribuição anual, contribuição, quanto quer contribuir, doação]
+    en: [contribution, yearly contribution, how much would you like to contribute, donation, annual amount]
+  previous_club_member:
+    de: [anderen verein, anderen sportverein, früher mitglied, schon mal mitglied, vereinsmitglied, schon mitglied]
+    pt: [outro clube, já foi sócio, sócio de outro clube, outro clube esportivo]
+    en: [another club, other club, member of a club before, previously a member, another sports club,
+         other sports club, member of any other club]
+  previous_club:
+    de: [welcher verein, name des vereins, früherer verein, in welchem verein, vorheriger verein]
+    pt: [qual clube, nome do clube, clube anterior, em que clube]
+    en: [which club, name of the club, previous club, what club]
+  photo_consent:
+    de: [fotos, foto, veröffentlichung, website, bilder]
+    pt: [fotos, foto, site do clube, publicar]
+    en: [photos, photo, pictures, website]
+  license_plate:
+    de: [kennzeichen, nummernschild, autokennzeichen, kfz-kennzeichen]
+    pt: [placa, placa do carro, matrícula]
+    en: [licence plate, license plate, number plate, registration number, plate]
+  vehicle_make:
+    de: [marke, automarke, fahrzeugmarke, hersteller, welches auto]
+    pt: [marca, marca do carro, fabricante, que carro]
+    en: [make, car make, brand, manufacturer, what car]
+  registered_to_applicant:
+    de: [auf sie zugelassen, zugelassen, fahrzeughalter, halter, ihr eigenes auto, gehört das auto]
+    pt: [registrado no seu nome, em seu nome, dono do carro, o carro é seu]
+    en: [registered in your name, registered to you, your own car, keeper of the car, own the car]
+  vehicle_keeper_name:
+    de: [name des halters, name der halterin, auf wen ist das fahrzeug zugelassen, auf wen zugelassen, wem gehört das auto]
+    pt: [em nome de quem, nome do dono, nome da dona, de quem é o carro, está registrado em nome de quem]
+    en: [who is it registered to, who is the car registered to, registered to whom, keeper's name,
+         name of the keeper, whose car, whose name]
+  vehicle_keeper_relation:
+    de: [beziehung, in welcher beziehung, verhältnis zum halter, wer ist das für sie]
+    pt: [relação, qual a relação, quem é essa pessoa para você, parentesco]
+    en: [relationship, how are you related, who is that person to you, relation]
+  permit_period:
+    de: [gültigkeitsdauer, wie lange, laufzeit, für wie lange, gültig]
+    pt: [validade, por quanto tempo, duração, válida por]
+    en: [how long, validity, valid for, duration, period]
+  insurance_type:
+    de: [gesetzlich oder privat, versicherungsart, wie sind sie versichert, art der versicherung]
+    pt: [público ou privado, tipo de plano, tipo de seguro, plano público ou privado]
+    en: [statutory or private, type of insurance, how are you insured, type of health insurance]
+  statutory_insurer:
+    de: [krankenkasse, welche krankenkasse, bei welcher krankenkasse, name der krankenkasse]
+    pt: [operadora, qual operadora, nome da operadora, caixa de saúde, operadora de plano de saúde,
+         operadora do plano de saúde, plano de saúde público]
+    en: [health insurer, which insurer, which health insurance fund, insurance fund, statutory health insurance fund,
+         statutory health insurance, health insurance fund]
+  last_checkup_year:
+    de: [letzte kontrolle, letzte untersuchung, zuletzt beim zahnarzt, letzter zahnarztbesuch, in welchem jahr]
+    pt: [última consulta, última vez no dentista, último check-up, em que ano]
+    en: [last check-up, last checkup, last visit, last time at the dentist, what year]
+  takes_medication:
+    de: [medikamente, nehmen sie medikamente, regelmäßig medikamente, arzneimittel]
+    pt: [remédios, toma remédio, medicamentos, toma algum remédio]
+    en: [medication, medicine, take any medication, medications]
+  medications:
+    de: [welche medikamente, welches medikament, name der medikamente, was nehmen sie]
+    pt: [quais remédios, que remédios, quais medicamentos, nome dos remédios]
+    en: [which medication, what medication, which medicines, names of the medication]
+  takes_blood_thinners:
+    de: [blutverdünner, blutverdünnende, gerinnungshemmer, marcumar, medikamente zur blutverdünnung,
+         blutverdünnende medikamente]
+    pt: [anticoagulante, afinar o sangue, anticoagulantes, medicamento para afinar o sangue,
+         remédio para afinar o sangue]
+    en: [blood thinners, blood thinner, anticoagulant, anticoagulants, blood-thinning medication,
+         medication to thin your blood]
+  dental_anxiety:
+    de: [angst, zahnarztangst, angst vor der behandlung, nervös]
+    pt: [medo, medo de dentista, ansiedade, nervoso]
+    en: [anxious, anxiety, afraid, nervous, fear]
+  department:
+    de: [abteilung, welche abteilung, bereich, in welchem bereich]
+    pt: [área, qual área, departamento, setor]
+    en: [department, which department, team, which area]
+  internship_type:
+    de: [art des praktikums, pflichtpraktikum, freiwilliges praktikum, pflicht oder freiwillig]
+    pt: [tipo de estágio, estágio obrigatório, estágio voluntário, obrigatório ou voluntário]
+    en: [type of internship, mandatory internship, voluntary internship, mandatory or voluntary]
+  semester:
+    de: [semester, fachsemester, welchem semester, im wievielten semester]
+    pt: [semestre, qual semestre, em que semestre]
+    en: [semester, which semester, what semester]
+  internship_start:
+    de: [beginn des praktikums, wann möchten sie anfangen, ab wann, starttermin, praktikumsbeginn]
+    pt: [início do estágio, quando quer começar, a partir de quando, começar o estágio]
+    en: [internship start, when would you like to start, start date, when can you start]
+  duration_months:
+    de: [dauer, wie lange, wie viele monate, monate, praktikumsdauer]
+    pt: [duração, quanto tempo, quantos meses, meses]
+    en: [how long, duration, how many months, months, length]
+  portfolio_url:
+    de: [link, portfolio, online-profil, linkedin, github, website, url]
+    pt: [link, portfólio, perfil online, linkedin, github, site]
+    en: [link, portfolio, online profile, linkedin, github, website, url]
+  needs_work_permit:
+    de: [brauchen sie eine arbeitserlaubnis, benötigen sie eine arbeitserlaubnis, arbeitserlaubnis benötigt,
+         brauchst du eine arbeitserlaubnis, brauchen sie eine arbeitsgenehmigung, dürfen sie arbeiten]
+    pt: [precisa de autorização de trabalho, precisa de uma autorização de trabalho, precisa de visto de trabalho,
+         precisa de permissão de trabalho]
+    en: [need a work permit, need permission to work, need a visa, right to work]
+  work_permit_valid_until:
+    de: [gültig bis, wie lange gilt, bis wann gilt, ablaufdatum]
+    pt: [válida até, até quando, data de validade, vence]
+    en: [valid until, until when, expiry date, expires]
+  expected_pay:
+    de: [vergütung, gehaltsvorstellung, wie viel möchten sie verdienen, bezahlung, lohn]
+    pt: [remuneração, salário desejado, quanto quer ganhar, pagamento, bolsa]
+    en: [pay, expected pay, how much would you like to earn, salary expectation, stipend]
+  course_number:
+    de: [kursnummer, nummer des kurses]
+    pt: [número do curso, código do curso]
+    en: [course number, course code]
+  prior_knowledge:
+    de: [vorkenntnisse, kenntnisse, niveau, anfänger oder fortgeschritten, wie gut]
+    pt: [conhecimento prévio, nível, iniciante ou avançado, já sabe]
+    en: [prior knowledge, level, beginner or advanced, experience, how much do you know]
+  contact_preference:
+    de: [kontaktweg, wie sollen wir sie erreichen, wie möchten sie kontaktiert werden, per e-mail oder telefon,
+         per e-mail oder per telefon, e-mail oder telefon, kontaktiert, erreichen]
+    pt: [como prefere ser avisado, como prefere ser contatado, por e-mail ou telefone, por e-mail ou por telefone,
+         e-mail ou telefone, contato, contatar]
+    en: [how should we contact you, how would you like to be contacted, by email or phone, by email or by phone,
+         email or phone, contacted, contact you, reach you]
+  reduced_fee:
+    de: [ermäßigung, ermäßigte gebühr, rabatt, vergünstigung]
+    pt: [desconto, taxa reduzida, redução, abatimento]
+    en: [reduced fee, reduction, discount, concession]
+  reduction_reason:
+    de: [grund der ermäßigung, warum ermäßigung, grund für die ermäßigung, anspruch]
+    pt: [motivo do desconto, por que tem direito, direito ao desconto]
+    en: [reason for the reduction, why reduced, reason for the discount, eligible]
+  household_income:
+    de: [haushaltseinkommen, wie viel verdienen sie, einkommen des haushalts, nettoeinkommen,
+         monatliches einkommen]
+    pt: [renda da família, quanto ganham, renda mensal, renda líquida, renda familiar]
+    en: [household income, how much do you earn, monthly income, net income]
+  donated_before:
+    de: [schon einmal blut gespendet, haben sie schon blut gespendet, schon mal gespendet, erstspender,
+         zum ersten mal, erste spende]
+    pt: [já doou sangue, já doou, primeira doação, primeira vez, doou sangue antes]
+    en: [given blood before, donated before, first donation, first time, donated blood before]
+  donor_number:
+    de: [spendernummer, spenderausweis, nummer auf dem spenderausweis]
+    pt: [número de doador, carteira de doador, número da carteira de doador]
+    en: [donor number, donor card, donor id]
+  donations_last_year:
+    de: [wie oft, letzten 12 monaten, im letzten jahr, wie viele spenden, wie viele male]
+    pt: [quantas vezes, últimos 12 meses, no último ano, quantas doações]
+    en: [how many times, last 12 months, past year, how many donations, how often]
+  heard_about:
+    de: [wie haben sie von uns erfahren, wie sind sie auf uns aufmerksam geworden, erfahren, aufmerksam geworden]
+    pt: [como soube, como ficou sabendo, onde ouviu falar, ficou sabendo]
+    en: [how did you hear, how did you find out, heard about us, find out about us]
+  body_weight:
+    de: [gewicht, wie viel wiegen sie, körpergewicht, kilo, kilogramm]
+    pt: [peso, quanto pesa, quanto você pesa, quantos quilos, quilos, seu peso]
+    en: [weight, how much do you weigh, body weight, kilos, kilograms]
+  travelled_abroad:
+    de: [außerhalb europas, reise, verreist, im ausland gewesen, außerhalb von europa]
+    pt: [fora da europa, viajou, viagem, esteve fora]
+    en: [outside europe, travelled, traveled, been abroad, trip abroad]
+  travel_return_date:
+    de: [wann zurückgekommen, rückkehr, wann sind sie zurück, zurückgekehrt, wann waren sie wieder da]
+    pt: [quando voltou, data de volta, data do retorno, voltou quando]
+    en: [when did you come back, return date, when did you return, came back]
+  recent_tattoo:
+    de: [tätowierung, tattoo, piercing, tätowiert]
+    pt: [tatuagem, piercing, tatuou]
+    en: [tattoo, piercing, tattooed]
+  appointment_reminders:
+    de: [erinnerung, nächsten spendetermin, erinnert werden, termin erinnern]
+    pt: [lembrete, próxima doação, ser lembrado, lembrar]
+    en: [reminder, next donation, be reminded, remind you]
+  membership_start:
+    de: [beginn der mitgliedschaft, ab wann, wann möchten sie anfangen, startdatum, wann starten]
+    pt: [início da assinatura, a partir de quando, quando quer começar, data de início]
+    en: [membership start, from when, when would you like to start, start date, when do you want to start]
+  desk_type:
+    de: [arbeitsplatz, welchen arbeitsplatz, art des arbeitsplatzes, freier platz, fester schreibtisch,
+         eigenes büro]
+    pt: [tipo de espaço, espaço de trabalho, mesa livre, mesa fixa, sala privada]
+    en: [workspace, type of workspace, flexible desk, fixed desk, private office, which desk]
+  team_size:
+    de: [wie viele personen, personen im büro, wie viele leute, teamgröße, wie groß ist ihr team]
+    pt: [quantas pessoas, pessoas na sala, tamanho da equipe, quantos vão usar]
+    en: [how many people, people using the office, team size, how big is your team]
+  invoice_to_company:
+    de: [rechnung, auf eine firma, rechnung an eine firma, an ihre firma, rechnungsempfänger]
+    pt: [fatura, nota fiscal, em nome de uma empresa, fatura para empresa]
+    en: [invoice, invoice to a company, billed to a company, bill your company]
+  brings_own_equipment:
+    de: [eigene geräte, eigenen laptop, eigene ausstattung, bringen sie mit, eigene arbeitsgeräte]
+    pt: [próprio equipamento, seu próprio laptop, traz o seu, equipamento próprio]
+    en: [own equipment, own laptop, bring your own, your own devices]
+  equipment_package:
+    de: [ausstattung, paket, mieten, welches paket, gemietete ausstattung]
+    pt: [pacote, equipamento alugado, alugar, qual pacote]
+    en: [package, rent, rented equipment, which package, equipment package]
+  access_24h:
+    de: [rund um die uhr, 24 stunden, nachts, zugang, jederzeit]
+    pt: [24 horas, a qualquer hora, de noite, acesso]
+    en: [around the clock, 24 hours, 24/7, at night, access, any time]
+  wants_locker:
+    de: [schließfach, spind, fach]
+    pt: [armário, cacifo, armário com chave]
+    en: [locker]
+  instrument:
+    de: [instrument, welches instrument, fach, was möchten sie lernen, unterrichtsfach]
+    pt: [instrumento, qual instrumento, matéria, o que quer aprender]
+    en: [instrument, which instrument, subject, what would you like to learn]
+  lesson_length:
+    de: [länge, wie lange, unterrichtsdauer, minuten, dauer]
+    pt: [duração, quanto tempo, minutos, duração da aula]
+    en: [length, how long, lesson length, minutes, duration]
+  preferred_weekday:
+    de: [wochentag, an welchem tag, welcher tag, tag]
+    pt: [dia da semana, qual dia, que dia, dia]
+    en: [day of the week, which day, what day, weekday, day]
+  preferred_time:
+    de: [tageszeit, uhrzeit, nachmittags oder abends, zu welcher zeit, wann am tag]
+    pt: [horário, à tarde ou à noite, que horas, período do dia]
+    en: [time of day, afternoon or evening, what time, which time]
+  owns_instrument:
+    de: [eigenes instrument, besitzen sie ein instrument, haben sie ein instrument, instrument zu hause]
+    pt: [instrumento próprio, tem um instrumento, tem instrumento, instrumento em casa]
+    en: [own an instrument, have an instrument, your own instrument, instrument at home]
+  wants_loan_instrument:
+    de: [leihinstrument, ausleihen, leihen, instrument der musikschule]
+    pt: [emprestado, pegar emprestado, empréstimo, instrumento da escola]
+    en: [borrow, loan instrument, lend, instrument from the school]
+  driving_licence_number:
+    de: [führerscheinnummer, nummer des führerscheins, führerschein-nummer]
+    pt: [número da carteira, número da habilitação, número da cnh]
+    en: [licence number, license number, driving licence number, driver's license number]
+  licence_issue_date:
+    de: [ausstellungsdatum, wann ausgestellt, wann wurde der führerschein ausgestellt,
+         seit wann haben sie den führerschein]
+    pt: [data de emissão, emitida quando, quando foi emitida, quando tirou a carteira, desde quando tem carteira]
+    en: [issue date, when was it issued, when was your licence issued, when did you get your licence, date of issue]
+  licence_country:
+    de: [ausstellungsstaat, ausstellungsland, in welchem land, welches land, staat, land ausgestellt]
+    pt: [país de emissão, em que país, qual país, país, país emitiu]
+    en: [issuing country, which country, what country, country, country issued]
+  tariff:
+    de: [tarif, welcher tarif, preismodell, basis vielfahrer oder business]
+    pt: [plano tarifário, plano, qual plano, tarifa]
+    en: [price plan, plan, which plan, tariff, rate]
+  company_name:
+    de: [firma, name der firma, unternehmen, arbeitgeber, für welche firma]
+    pt: [empresa, nome da empresa, companhia, para qual empresa]
+    en: [company, company name, employer, which company, business]
+  arrival_date:
+    de: [anreise, anreisedatum, wann sind sie angereist, ankunft, angekommen]
+    pt: [chegada, data de chegada, quando chegou, chegou]
+    en: [arrival, arrival date, when did you arrive, arrived, check-in]
+  departure_date:
+    de: [abreise, abreisedatum, wann reisen sie ab, bis wann bleiben sie, wie lange bleiben sie]
+    pt: [saída, data de saída, quando vai embora, até quando fica, partida, quando vai sair]
+    en: [departure, departure date, when are you leaving, until when, check-out, how long are you staying,
+         when will you leave, leave]
+  travel_companions:
+    de: [mitreisende, wie viele personen reisen mit, mit wie vielen personen, begleitpersonen, begleitung]
+    pt: [acompanhantes, quantas pessoas viajam, quem viaja com você, viaja sozinho, viaja sozinha]
+    en: [travelling with you, traveling with you, companions, how many people, guests with you]
+  travel_document_number:
+    de: [passnummer, ausweisnummer, nummer des reisepasses, nummer des personalausweises, reisepass, personalausweis]
+    pt: [número do passaporte, número da identidade, passaporte, documento de identidade]
+    en: [passport number, id card number, passport, id number, document number]
+  business_trip:
+    de: [geschäftsreise, beruflich, dienstreise, privat oder geschäftlich, geschäftlich]
+    pt: [viagem a trabalho, viagem de negócios, a trabalho, lazer ou trabalho]
+    en: [business trip, for work, business or leisure, travelling for business, on business]
+  licence_class:
+    de: [führerscheinklasse, klasse, welche klasse, welchen führerschein]
+    pt: [categoria, qual categoria, categoria da carteira, que carteira]
+    en: [licence category, category, which category, licence class, which licence]
+  transmission:
+    de: [getriebe, schaltgetriebe oder automatik, schalter oder automatik, automatik]
+    pt: [câmbio, manual ou automático, tipo de câmbio]
+    en: [gearbox, manual or automatic, transmission]
+  holds_licence:
+    de: [bereits einen führerschein, schon einen führerschein, führerschein vorhanden, haben sie einen führerschein]
+    pt: [já tem carteira, já tem habilitação, tem carteira de motorista]
+    en: [already have a licence, already hold a licence, have a driving licence, hold a licence]
+  held_licence_class:
+    de: [welche klasse haben sie, vorhandene klasse, klasse ihres führerscheins, welchen führerschein haben sie]
+    pt: [qual categoria você tem, categoria que já tem, que carteira você tem]
+    en: [which category do you hold, category you hold, which licence do you have, what licence do you have]
+  held_licence_since:
+    de: [seit wann haben sie ihn, wann ausgestellt, seit wann, ausgestellt am]
+    pt: [desde quando, quando foi emitida, emitida em]
+    en: [since when, when was it issued, issued on, how long have you had it]
+  first_aid_course_done:
+    de: [erste hilfe, erste-hilfe-kurs, erste hilfe kurs]
+    pt: [primeiros socorros, curso de primeiros socorros]
+    en: [first aid, first aid course, first-aid course]
+  eye_test_done:
+    de: [sehtest, augentest]
+    pt: [exame de vista, teste de visão, exame de visão]
+    en: [eye test, vision test, sight test]
+  theory_exam_language:
+    de: [sprache der theorieprüfung, in welcher sprache, prüfungssprache, theorieprüfung]
+    pt: [idioma da prova, em que idioma, língua da prova, prova teórica]
+    en: [language of the theory test, which language, test language, theory test]
+  preferred_lesson_time:
+    de: [wann fahrstunden, zu welcher zeit, tageszeit, vormittags nachmittags oder abends, wann passt]
+    pt: [que horário, qual horário, de manhã à tarde ou à noite, horário das aulas]
+    en: [what time, when suits you, mornings afternoons or evenings, time for lessons]
+  lessons_per_week:
+    de: [wie viele fahrstunden, fahrstunden pro woche, wie oft pro woche, pro woche]
+    pt: [quantas aulas, aulas por semana, quantas vezes por semana, por semana]
+    en: [how many lessons, lessons per week, how often per week, per week, a week]
+  voter_number:
+    de: [wählerverzeichnis, nummer im wählerverzeichnis, wahlbenachrichtigung, wählernummer]
+    pt: [registro de eleitores, número de eleitor, número no registro, aviso eleitoral]
+    en: [electoral register, voter number, number in the register, polling card]
+  send_to_home_address:
+    de: [wohnanschrift, an ihre adresse, nach hause, an die wohnadresse, an ihre wohnadresse]
+    pt: [endereço de casa, para sua casa, para o seu endereço, envio para casa]
+    en: [home address, to your home, to your address, sent home]
+  mailing_address:
+    de: [versandanschrift, andere adresse, an welche adresse, abweichende anschrift, wohin schicken]
+    pt: [outro endereço, para qual endereço, endereço de envio, para onde enviar]
+    en: [other address, which address, mailing address, where should we send, send it to]
+# Phrases that ask a yes/no field by its opposite ("Ist das Ihr Hauptwohnsitz?" for a secondary residence): they ask
+# the field, and a person answering with a bare "ja" or "nein" answers the question as asked.
+inverted_fields:
+  secondary_residence:
+    de: [hauptwohnsitz, hauptwohnung, erstwohnsitz, hauptwohnort, ersten wohnsitz]
+    pt: [residência principal, casa principal, moradia principal]
+    en: [main home, main residence, primary residence, primary home]
+# A turn that is only one of these words and a question mark asks the field ("Gehalt?"); inside a longer question
+# the word may ask something else ("Do you earn a salary, or are you self-employed?").
+bare_questions:
+  monthly_net_income:
+    de: [gehalt]
+    pt: [salário]
+    en: [salary]
+  monthly_income:
+    de: [gehalt]
+    pt: [salário]
+    en: [salary]

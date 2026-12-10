@@ -1,0 +1,279 @@
+case 3: nurse / terse / user=pt / opening=none
+{"turns": 21, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 4, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "ausland_strasse_hausnummer",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "einzugsdatum: got '15.11.2023', want '15.11.2026'",
+  "ausland_plz: got '01304', want '01304-001'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Preciso de ajuda pra registrar meu endereço novo.
+
+--- ASSISTANT
+Claro! Vamos começar.
+
+Qual é o seu **sobrenome** (familienname)?
+
+*(Exemplo: "Santos")*)
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Obrigado. Agora, qual é o seu(s) **nome(s) de batismo** (vornamen)?
+
+*(Exemplo: "João Pedro" ou "Maria")*)
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Perfeito. Agora, qual é a sua **data de nascimento** (geburtsdatum)?
+
+*(Formato: DD.MM.YYYY – exemplo: 15.05.1990)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Onde e em qual país você nasceu? Diga o **cidade** e o **país** (geburtsort).
+
+*(Exemplo: "São Paulo, Brasil")*)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Obrigado. Agora, qual é o seu **sexo** (geschlecht)?
+
+As opções são:
+- masculino (männlich)
+- feminino (weiblich)
+- diversão (divers)
+- sem informação (ohne Angabe)
+
+*(Você pode responder apenas com a palavra ou número correspondente)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+feminino
+
+--- ASSISTANT
+Você está **casada, solteira, viúva, divorciada ou em uma união estável registrada** (familienstand)?
+
+As opções são:
+1. solteira (ledig)
+2. casada (verheiratet)
+3. viúva (verwitwet)
+4. divorciada (geschieden)
+5. união estável registrada (eingetragene Lebenspartnerschaft)
+
+*(Responda apenas com o número ou a palavra)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+1
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (stataangehörigkeit)?
+
+*(Exemplo: "Brasilien" ou "Brasileira" – se for mais de uma, separadas por vírgula)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch
+
+--- ASSISTANT
+Agora, qual é a **rua e número** da sua nova residência (neue_strasse_hausnummer)?
+
+*(Exemplo: "Rua das Flores, 123" ou "Av. Paulista, 456")*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Qual é o **código postal** (PLZ) da nova residência?
+
+*(Exemplo: 80634)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Qual é o **nome da cidade** (Ort) da nova residência?
+
+*(Exemplo: "München")*)
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+Quando você se mudou para esta nova residência? Qual é a **data de entrada** (einzugsdatum)?
+
+*(Formato: DD.MM.YYYY – exemplo: 01.06.2024)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Desculpe, mas a data não pode ser futura. Qual é a **data correta** do seu **mudança** para a nova residência?
+
+*(Formato: DD.MM.YYYY – exemplo: 15.11.2023 ou hoje, se for o caso)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Não sei.
+
+--- ASSISTANT
+Não tem problema. Qual foi a **rua e número** da sua última residência **no exterior** (ausland_strasse_hausnummer)?
+
+*(Exemplo: "Rua das Palmeiras, 78" ou "Avenida Central, 10")*)
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Qual foi o **código postal** (PLZ) da sua última residência no exterior?
+
+*(Exemplo: 01363)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+O código postal deve ser apenas os números sem letras ou traços. Qual é o **código postal correto** da sua última residência no exterior?
+
+*(Exemplo: 01363)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304001
+
+--- ASSISTANT
+O código postal deve ser apenas os números sem hífen ou espaços. Qual é o **código postal correto** (sem letras ou caracteres extras) da sua última residência no exterior?
+
+*(Exemplo: 01363)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304001
+
+--- ASSISTANT
+O código postal parece estar incorreto. O formato típico é apenas **5 dígitos** (sem hífen ou espaços).
+
+Por favor, me diga apenas os **5 números** corretos da última residência no exterior.
+
+*(Exemplo: 01363)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304
+
+--- ASSISTANT
+Agora, qual foi o **nome da cidade** (Ort) da sua última residência no exterior?
+
+*(Exemplo: "São Paulo")*)
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+Qual foi o **país** (Staat) da sua última residência no exterior?
+
+*(Exemplo: "Brasilien")*)
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Você possui um **título de residência** (Aufenthaltstitel) e qual é o **número dele**?
+
+*(Exemplo: "A1234567B" ou "EU-BlueCard-12345678")*
+Se não tiver, responda apenas **"Nein"**.
+
+*(Se for um número, me diga apenas o número, sem letras ou espaços)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Y7K4P2N9R
+
+--- ASSISTANT
+Você não possui um título de residência. Vamos concluir.
+
+Tudo pronto! Aqui está o resumo da sua anmeldung:
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien",
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2023",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

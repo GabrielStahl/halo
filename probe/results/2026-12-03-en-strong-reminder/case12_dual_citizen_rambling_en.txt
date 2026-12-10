@@ -1,0 +1,199 @@
+case 12: dual_citizen / rambling / user=en / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 15}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_staat: got 'Paraná, Brasilien', want 'Brasilien'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Hey! So, I just moved to Heidelberg and I need to register my new address here. My mom keeps calling me to ask if I've done it yet, but I have no idea where to start. Can you help me with the form?
+
+--- ASSISTANT
+Claro! Qual é o seu sobrenome?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oh, right! My last name is Rossi Pereira—it’s a mouthful, I know. My dad’s Italian side stuck with Rossi, and my mom’s Brazilian family is Pereira. So yeah, Rossi Pereira.
+
+--- ASSISTANT
+Wie lauten Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Oh, just Lucas! Simple, right? My grandma wanted to name me after my uncle, but my parents thought Lucas was easier for everyone. So yeah, just Lucas.
+
+--- ASSISTANT
+Qual é a data do seu nascimento? Por favor, me diga o dia, mês e ano.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Oh, sure! I was born on August 22nd, 2001. It was a super hot summer day in Brazil—my mom always jokes that’s why I can’t stand the cold here in Germany now. 22-08-2001, got it!
+
+--- ASSISTANT
+Onde você nasceu? Me diga o nome da cidade e do país.
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Oh, I was born in Curitiba, Brazil! It’s this big city in the south—super green, lots of parks, but the weather is *wild*. One minute it’s sunny, the next it’s pouring rain. My whole family still lives there, actually.
+
+--- ASSISTANT
+Qual é o seu gênero? As opções são:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino! Yeah, just the standard option. My cousin always jokes I’m "too basic" for anything else, haha.
+
+--- ASSISTANT
+Qual é o seu estado civil? As opções são:
+- solteiro/a
+- casado/a
+- viúvo/a
+- divorciado/a
+- parceria registrada
+
+*(Parceria registrada é como um casamento para casais do mesmo sexo ou heterossexuais que escolhem esse status legal.)*
+
+    [asked: familienstand]
+
+--- CITIZEN
+Oh, I’m single! Like, *very* single—my last relationship ended right before I moved here, so yeah. My mom keeps sending me links to dating apps, but I’m too busy unpacking boxes to even think about that.
+
+--- ASSISTANT
+Qual é a sua nacionalidade? Por favor, me diga o nome do país em alemão (exemplo: *Brasilien*, *Italien*).
+
+*(Se você tem mais de uma, me diga todas separadas por vírgula.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Oh, right! I have Brazilian and Italian—*Brasilien, Italien*. My dad’s side is from Sicily, so I got the Italian passport when I turned 18. My grandpa was *so* excited, he sent me a giant jar of homemade tomato sauce as a "welcome to Europe" gift.
+
+--- ASSISTANT
+Qual é a nova rua e número da sua casa em Heidelberg? Por exemplo: *"Hauptstraße 42"*.
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Oh, it’s Hauptstraße 45! The building’s this old, creaky thing with these *huge* windows—my room gets so much light in the morning, it’s actually kind of annoying. The landlord’s nice, though, even if he *only* speaks German. I had to mime "where’s the washing machine?" last week.
+
+--- ASSISTANT
+Qual é o código postal da sua nova casa em Heidelberg? Por exemplo: *69120*.
+
+    [asked: neue_plz]
+
+--- CITIZEN
+69117! I *finally* memorized it after the third time I had to write it down for a package. My mom keeps mixing it up with the Brazilian postal code, though—she sent a letter to "69117 Curitiba" last week. Took two extra days to get here.
+
+--- ASSISTANT
+Qual é o nome da cidade da sua nova casa? *(Já sei que é Heidelberg, mas preciso confirmar o nome exato no formulário.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Yep, Heidelberg! Though my aunt keeps calling it "Heidelberg *something*"—she heard it wrong the first time and now insists it’s a longer name. I just nod and say "yeah, sure, Auntie."
+
+--- ASSISTANT
+Qual foi a data em que você se mudou para Heidelberg? Por favor, me diga o dia, mês e ano (exemplo: *15.10.2023*).
+
+*(Se você não lembra exatamente, diga quando foi mais ou menos.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Oh, it was September 28th, 2026! I remember because it was *right* after my cousin’s birthday—she turned 25 on the 27th, and I left the next morning. My flight got delayed, so I barely made it to the apartment before the moving truck arrived. Chaos!
+
+--- ASSISTANT
+Qual era a sua última rua e número no Brasil? Por exemplo: *"Rua das Flores 123"*.
+
+*(Ou, se você morava em outro país, me diga onde era.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Oh, it was Rua XV de Novembro 700! That street’s *famous* in Curitiba—it’s like the main pedestrian area downtown, full of street performers and overpriced cafés. My parents still live there, actually. I miss the food, but not the noise.
+
+--- ASSISTANT
+Qual era o código postal da sua última casa no Brasil? Por exemplo: *80020-181*.
+
+*(Se você não lembra, posso ajudar a descobrir com o nome da cidade.)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+80020-310! I *had* to memorize it for all the online orders—my mom would *not* let me forget it. She still sends me care packages with that postal code, even though I’m here now. Last one had *way* too much guaraná soda.
+
+--- ASSISTANT
+Qual era o nome da cidade da sua última casa no Brasil? *(Já sei que é Curitiba, mas preciso confirmar no formulário.)*
+
+E qual era o estado? *(Por exemplo: *Paraná*.)*
+
+    [asked: ausland_ort, ausland_staat]
+
+--- CITIZEN
+Curitiba, Paraná! Though my uncle always calls it "the Brazilian Germany" because it’s so organized—well, *more* organized than the rest of Brazil, at least. My dad hates that joke.
+
+--- ASSISTANT
+Tudo pronto! Vou resumir o que você me informou para confirmar:
+
+- **Nome completo:** Rossi Pereira, Lucas
+- **Data de nascimento:** 22.08.2001
+- **Local de nascimento:** Curitiba, Brasilien
+- **Gênero:** männlich
+- **Estado civil:** ledig
+- **Nacionalidades:** Brasilien, Italien
+- **Nova residência:** Hauptstraße 45, 69117, Heidelberg
+- **Data de mudança:** 28.09.2026
+- **Última residência no exterior:** Rua XV de Novembro 700, 80020-310, Curitiba, Paraná, Brasilien
+
+Se tudo estiver correto, vou fechar o formulário. Obrigado pela paciência!
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Paraná, Brasilien"
+}
+```
+
+    [asked: -]

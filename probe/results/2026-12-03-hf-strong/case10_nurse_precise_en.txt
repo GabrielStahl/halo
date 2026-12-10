@@ -1,0 +1,221 @@
+case 10: nurse / precise / user=en / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 17}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta 1500', want 'Rua Augusta 1500, apto 42'",
+  "ausland_plz: got '01304', want '01304-001'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Hi, I need help registering my new address in Germany.
+
+--- ASSISTANT
+Qual é o seu **nome de família** (sobrenome)?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Qual é o seu(s) **nome(s) de solteiro(s)** (primeiro(s) nome(s))?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês, ano)? Por exemplo: 15.07.1990.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Onde você nasceu? Informe o **local (cidade)** e o **país** (em alemão). Por exemplo: "São Paulo, Brasilien".
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+feminino
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteira
+- casada
+- viúva
+- divorciada
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+solteira
+
+--- ASSISTANT
+Quais são as suas **nacionalidades** (países, em alemão, separados por vírgula)? Por exemplo: "Brasilien, Portugal".
+
+*(Você é brasileira, mas pode ter outras nacionalidades.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência em Alemanha? Por exemplo: "Musterstraße 42".
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Qual é o **código postal** da nova residência? Por exemplo: 10115.
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Qual é a **cidade** da nova residência? Por exemplo: München.
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+Quando você se mudou para a nova residência? Informe a **data** (dia, mês, ano), por exemplo: 15.10.2023.
+
+*(Se ainda não se mudou, informe a data prevista.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Por favor, confirme se você **já morou recentemente no exterior** antes de se mudar para a Alemanha. Se sim, me diga a **rua e número** da última residência no exterior. Caso contrário, responda apenas "Não".
+
+*(Exemplo: "Av. Paulista 1000" ou "Não")*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Qual é o **código postal** da última residência no exterior? Por exemplo: 01310.
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+Qual é a **cidade** da última residência no exterior? Por exemplo: São Paulo.
+
+*(Inclua o nome completo da cidade, sem abreviações.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+Qual é o **país** da última residência no exterior? (Em alemão)
+
+*(Você já mencionou "Brasilien", mas confirme para garantir.)*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Você não tem nacionalidade da UE/EEE ou suíça, então preciso da **número do título de residência** (Aufenthaltstitel). Por exemplo: "A1234567B".
+
+*(Se não tiver ainda ou não souber, me avise.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Y7K4P2N9R
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo:
+
+- **Nome de família:** Ferreira da Silva
+- **Nomes:** Ana Carolina
+- **Data de nascimento:** 14.03.1994
+- **Local de nascimento:** Belo Horizonte, Brasilien
+- **Sexo:** weiblich
+- **Estado civil:** ledig
+- **Nacionalidades:** Brasilien
+- **Nova residência:** Leopoldstraße 12, 80802, München
+- **Data de mudança:** 15.11.2026
+- **Última residência no exterior:** Rua Augusta 1500, 01304-001, São Paulo, Brasilien
+- **Número do título de residência:** Y7K4P2N9R
+
+Por favor, verifique se tudo está correto. Quando confirmar, fecho o auxílio.
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500",
+  "ausland_plz": "01304",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+    [asked: -]

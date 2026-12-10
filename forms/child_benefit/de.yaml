@@ -1,0 +1,90 @@
+form_type: child_benefit
+language: de
+title: "Antrag auf Kindergeld"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname der antragstellenden Person", pt: "sobrenome de quem faz o pedido", en: "applicant's family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen der antragstellenden Person", pt: "nomes próprios de quem faz o pedido", en: "applicant's given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum der antragstellenden Person", pt: "data de nascimento de quem faz o pedido", en: "applicant's date of birth"}
+    type: date
+    required: true
+  - name: tax_id
+    label: {de: "steuerliche Identifikationsnummer", pt: "número de identificação fiscal (Steuer-ID)", en: "tax identification number (Steuer-ID)"}
+    type: id
+    format: "11 Ziffern ohne Leerzeichen"
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: marital_status
+    label: {de: "Familienstand", pt: "estado civil", en: "marital status"}
+    type: enum
+    options: [ledig, verheiratet, verwitwet, geschieden, eingetragene_lebenspartnerschaft]
+    option_labels:
+      ledig: {de: "ledig", pt: "solteiro(a)", en: "single"}
+      verheiratet: {de: "verheiratet", pt: "casado(a)", en: "married"}
+      verwitwet: {de: "verwitwet", pt: "viúvo(a)", en: "widowed"}
+      geschieden: {de: "geschieden", pt: "divorciado(a)", en: "divorced"}
+      eingetragene_lebenspartnerschaft: {de: "eingetragene Lebenspartnerschaft", pt: "união registrada", en: "registered partnership"}
+    required: true
+  - name: iban
+    label: {de: "IBAN für die Auszahlung", pt: "IBAN para o pagamento", en: "IBAN for the payment"}
+    type: id
+    format: "ohne Leerzeichen"
+    required: true
+  - name: child_given_names
+    label: {de: "Vornamen des Kindes", pt: "nomes próprios da criança", en: "child's given names"}
+    type: string
+    required: true
+  - name: child_birth_date
+    label: {de: "Geburtsdatum des Kindes", pt: "data de nascimento da criança", en: "child's date of birth"}
+    type: date
+    required: true
+  - name: child_relationship
+    label: {de: "Kindschaftsverhältnis", pt: "relação com a criança", en: "relationship to the child"}
+    type: enum
+    options: [leibliches_kind, adoptivkind, pflegekind, stiefkind]
+    option_labels:
+      leibliches_kind: {de: "leibliches Kind", pt: "filho(a) biológico(a)", en: "biological child"}
+      adoptivkind: {de: "Adoptivkind", pt: "filho(a) adotivo(a)", en: "adopted child"}
+      pflegekind: {de: "Pflegekind", pt: "filho(a) de criação", en: "foster child"}
+      stiefkind: {de: "Stiefkind", pt: "enteado(a)", en: "stepchild"}
+    required: true
+  - name: foster_since
+    label: {de: "Pflegekind im Haushalt seit", pt: "criança de criação em casa desde", en: "foster child in the household since"}
+    type: date
+    required_if: {field: child_relationship, in: [pflegekind]}
+  - name: child_lives_in_household
+    label: {de: "Kind lebt im Haushalt", pt: "a criança mora com você", en: "child lives in your household"}
+    type: bool
+    required: true
+  - name: other_children
+    label: {de: "Anzahl weiterer Kinder im Haushalt", pt: "número de outros filhos em casa", en: "number of other children in the household"}
+    type: integer
+    required: true

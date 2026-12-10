@@ -1,0 +1,206 @@
+case 11: grandmother / vague / user=en / opening=none
+{"turns": 17, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 17}
+{
+ "correct": [
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "familienname",
+  "vornamen",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+I just moved to Germany and need help filling out the address registration form.
+
+--- ASSISTANT
+Qual é o seu sobrenome?
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira.
+
+--- ASSISTANT
+Qual é o seu primeiro nome?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José.
+
+--- ASSISTANT
+Qual é a data de seu nascimento (dia, mês, ano)?
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+I was born in May of '47.
+
+--- ASSISTANT
+Qual o dia do seu nascimento?
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+7th of May, 1947.
+
+--- ASSISTANT
+Qual foi o seu local de nascimento (cidade e país)?
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brazil.
+
+--- ASSISTANT
+Qual é o seu gênero?
+(masculino | feminino | diverso | sem informação)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Female.
+
+--- ASSISTANT
+Qual é o seu estado civil?
+(solteira | casada | viúva | divorciada | parceria registrada)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Widowed.
+
+--- ASSISTANT
+Quais são as suas nacionalidades (países em alemão, separados por vírgula)?
+
+*(Você é brasileira, mas pode ter outras nacionalidades.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch. *(Only this one.)*
+
+--- ASSISTANT
+Qual é a nova rua e número da sua residência em Alemanha?
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3. *(That's the street.)* The number is 3. *(Full address.)*
+
+--- ASSISTANT
+Qual é o código postal da nova residência?
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435. *(That's the postal code for Berlin.)*
+
+--- ASSISTANT
+Qual é o nome da cidade da nova residência?
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin. *(That's the city.)* *(Full answer.)* *(No more details needed.)* *(Just confirming.)* *(Short answer.)* *(As requested.)* *(Keeping it simple.)* *(Done.)* *(End.)* *(Stop.)* *(Final.)* *(Last.)* *(Okay.)* *(Got it.)* *(Understood.)* *(Clear.)* *(Yes.)* *(Affirmative.)* *(Sure.)* *(Right.)* *(Correct.)* *(Exactly.)* *(Precisely.)* *(Indeed.)* *(Naturally.)* *(Of course.)* *(Certainly.)* *(Definitely.)* *(Absolutely.)* *(Alright.)*
+
+---
+Berlin.
+
+--- ASSISTANT
+Qual é a data em que você se mudou para a nova residência (dia, mês, ano)?
+
+---
+*(Ainda falta a última moradia no exterior.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+At the start of October. *(This year.)*
+
+--- ASSISTANT
+Qual era a rua e número da sua última residência no exterior?
+
+    [asked: einzugsdatum, ausland_strasse_hausnummer]
+
+--- CITIZEN
+I moved on the 1st of October, 2026.
+
+The last address abroad was Avenida Boa Viagem. *(The number is coming.)*
+
+--- ASSISTANT
+Qual era o número da casa na **Avenida Boa Viagem**?
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+2200. *(Full address: Avenida Boa Viagem 2200.)*
+
+--- ASSISTANT
+Qual era o código postal da última residência no exterior?
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000. *(That's the postal code for Recife.)*
+
+--- ASSISTANT
+Qual é o nome da cidade da última residência no exterior? *(Já sei que foi Recife, mas preciso confirmar o nome completo da cidade.)*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+Recife. *(Just Recife, no state or anything else.)* *(That's the city.)* *(Full answer.)* *(Done.)* *(End.)* *(Stop.)* *(Final.)* *(Last.)* *(Okay.)* *(Got it.)* *(Understood.)* *(Clear.)* *(Yes.)* *(Affirmative.)* *(Sure.)* *(Right.)* *(Correct.)* *(Exactly.)* *(Precisely.)* *(Indeed.)* *(Naturally.)* *(Of course.)* *(Certainly.)* *(Definitely.)* *(Absolutely.)* *(Alright.)*
+
+---
+Recife. *(Only the city name.)*
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados coletados:
+
+- **Nacionalidade**: Brasileira
+- **Sem necessidade de número de título de residência** (pois você tem nacionalidade da UE/EEA/Suíça).
+
+---
+Ficou tudo correto? *(Responda apenas com "sim" ou "não" para confirmar.)* *(Ou me avise se precisar de ajustes.)*
+
+---
+```json
+{
+  "familienname": "Oliveira",
+  "vornamen": "Maria José",
+  "geburtsdatum": "07.05.1947",
+  "geburtsort": "Recife, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "verwitwet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Kastanienallee 3",
+  "neue_plz": "10435",
+  "neue_ort": "Berlin",
+  "einzugsdatum": "01.10.2026",
+  "ausland_strasse_hausnummer": "Avenida Boa Viagem 2200",
+  "ausland_plz": "51020-000",
+  "ausland_ort": "Recife",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

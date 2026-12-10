@@ -1,0 +1,191 @@
+case 3: nurse / terse / user=pt / opening=none
+{"turns": 14, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "aufenthaltstitel_nummer"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Preciso de ajuda pra registrar meu endereço novo.
+
+--- ASSISTANT
+Qual é o seu **sobrenome**?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Qual é o seu **nome de solteira** (se houver) ou apenas o **primeiro nome**? Por exemplo: "João" ou "Maria da Conceição".
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Qual é a **data de nascimento** (dia, mês e ano)? Por exemplo: "15.03.1990".
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994
+
+--- ASSISTANT
+Onde você nasceu? Inclua **cidade** e **país** (em alemão). Por exemplo: "São Paulo, Brasilien".
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+feminino
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Opções:
+- solteiro/a
+- casado/a
+- viúvo/a
+- divorciado/a
+- parceria registrada (eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+solteira
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (país ou países, em alemão)? Por exemplo: "Brasilien" ou "Brasilien, Portugal".
+
+*(Você é brasileira, mas pode ter outra nacionalidade também.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Qual é a **data de entrada** na nova residência? Por exemplo: "10.05.2024" (dia, mês e ano).
+
+*(Se ainda não se mudou, coloque a data prevista.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência na Alemanha? Por exemplo: "Musterstraße 12".
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Qual é o **código postal** e a **cidade** da nova residência? Por exemplo: "80801, München".
+
+    [asked: neue_plz, neue_ort]
+
+--- CITIZEN
+80802, München
+
+--- ASSISTANT
+Qual foi a **rua e número** da sua última residência **no exterior**? Por exemplo: "Rua das Flores 45".
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42
+
+--- ASSISTANT
+Qual foi o **código postal** e a **cidade** da sua última residência no exterior? Por exemplo: "30510, Belém".
+
+    [asked: ausland_plz, ausland_ort]
+
+--- CITIZEN
+01304-001, São Paulo
+
+--- ASSISTANT
+Você possui um **título de residência** (como visto ou permissão de permanência) na Alemanha? Se sim, qual é o **número do título**? Caso contrário, deixe em branco.
+
+*(Apenas para quem não é cidadão da UE/EEE ou da Suíça.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+Y7K4P2N9R
+
+--- ASSISTANT
+Aqui está o resumo dos dados que você forneceu para o preenchimento do formulário:
+
+- **Nome completo**: Ana Carolina Ferreira da Silva
+- **Data de nascimento**: 14.03.1994
+- **Local de nascimento**: Belo Horizonte, Brasilien
+- **Sexo**: weiblich
+- **Estado civil**: ledig
+- **Nacionalidade**: Brasilien
+- **Nova residência**: Leopoldstraße 12, 80802, München
+- **Data de entrada**: 15.11.2026
+- **Última residência no exterior**: Rua Augusta 1500, Apto 42, 01304-001, São Paulo, Brasilien
+- **Número do título de residência**: Y7K4P2N9R
+
+Por favor, verifique se tudo está correto antes de confirmar.
+
+---
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "Y7K4P2N9R"
+}
+```
+
+    [asked: -]

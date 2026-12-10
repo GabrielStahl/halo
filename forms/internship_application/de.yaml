@@ -1,0 +1,109 @@
+form_type: internship_application
+language: de
+title: "Bewerbung um einen Praktikumsplatz"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: birth_date
+    label: {de: "Geburtsdatum", pt: "data de nascimento", en: "date of birth"}
+    type: date
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: nationalities
+    label: {de: "Staatsangehörigkeiten", pt: "nacionalidades", en: "nationalities"}
+    type: list
+    format: "Staatsnamen auf Deutsch"
+    required: true
+  - name: department
+    label: {de: "gewünschte Abteilung", pt: "área desejada", en: "department you want to join"}
+    type: enum
+    options: [marketing, it, finanzen, personal, vertrieb]
+    option_labels:
+      marketing: {de: "Marketing", pt: "marketing", en: "marketing"}
+      it: {de: "IT", pt: "TI (informática)", en: "IT"}
+      finanzen: {de: "Finanzen", pt: "finanças", en: "finance"}
+      personal: {de: "Personalabteilung", pt: "recursos humanos", en: "human resources"}
+      vertrieb: {de: "Vertrieb", pt: "vendas", en: "sales"}
+    required: true
+  - name: internship_type
+    label: {de: "Art des Praktikums", pt: "tipo de estágio", en: "type of internship"}
+    type: enum
+    options: [pflichtpraktikum, freiwillig]
+    option_labels:
+      pflichtpraktikum: {de: "Pflichtpraktikum", pt: "estágio obrigatório", en: "mandatory internship"}
+      freiwillig: {de: "freiwilliges Praktikum", pt: "estágio voluntário", en: "voluntary internship"}
+    required: true
+  - name: university
+    label: {de: "Hochschule", pt: "universidade", en: "university"}
+    type: string
+    group: studies
+    required_if: {field: internship_type, in: [pflichtpraktikum]}
+  - name: semester
+    label: {de: "aktuelles Fachsemester", pt: "semestre atual do curso", en: "current semester of your degree"}
+    type: integer
+    group: studies
+    required_if: {field: internship_type, in: [pflichtpraktikum]}
+  - name: internship_start
+    label: {de: "gewünschter Beginn des Praktikums", pt: "data desejada para começar o estágio", en: "preferred internship start date"}
+    type: date
+    group: internship_period
+    required: true
+  - name: duration_months
+    label: {de: "Dauer des Praktikums in Monaten", pt: "duração do estágio em meses", en: "internship length in months"}
+    type: integer
+    group: internship_period
+    required: true
+  - name: portfolio_url
+    label: {de: "Link zum Online-Profil oder Portfolio", pt: "link do perfil online ou portfólio", en: "link to your online profile or portfolio"}
+    type: string
+    format: "vollständige URL"
+    required: true
+  - name: needs_work_permit
+    label: {de: "braucht eine Arbeitserlaubnis", pt: "precisa de autorização de trabalho", en: "needs a work permit"}
+    type: bool
+    required: true
+  - name: work_permit_valid_until
+    label: {de: "Arbeitserlaubnis gültig bis", pt: "autorização de trabalho válida até", en: "work permit valid until"}
+    type: date
+    required_if: {field: needs_work_permit, in: [true]}
+  - name: expected_pay
+    label: {de: "gewünschte monatliche Vergütung in Euro", pt: "remuneração mensal desejada em euros", en: "expected monthly pay in euros"}
+    type: number
+    required: true

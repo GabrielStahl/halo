@@ -1,0 +1,195 @@
+case 18: dual_citizen / typo / user=de / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 1, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_ort",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+hallo ich brauch hilfe mit der anmeldung für meine neue adresse hier
+
+--- ASSISTANT
+Kein Problem! Lassen Sie uns Schritt für Schritt vorgehen.
+
+**Familienname:** Wie lautet Ihr vollständiger Nachname? *(z. B. Müller)*
+
+    [asked: familienname]
+
+--- CITIZEN
+rossi pereira
+
+--- ASSISTANT
+**Vornamen:** Wie lauten Ihre Vornamen? *(z. B. Maria Anna oder einfach "Maria")*
+
+    [asked: vornamen]
+
+--- CITIZEN
+lucas
+
+--- ASSISTANT
+**Geburtsdatum:** Wann sind Sie geboren? *(z. B. 15.05.1990)*
+
+*(Tag, Monat, Jahr)*
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+22082001
+
+--- ASSISTANT
+**Geburtsort:** Wo sind Sie geboren? *(Ort und Staat, z. B. "Berlin, Deutschland" oder "Lissabon, Portugal")*
+
+    [asked: geburtsort]
+
+--- CITIZEN
+curitiba brasilien
+
+--- ASSISTANT
+**Geschlecht:** Wie geben Sie Ihr Geschlecht an?
+(männlich | weiblich | divers | ohne Angabe) *(bitte nur das Wort aus der Liste)*
+
+    [asked: geschlecht]
+
+--- CITIZEN
+männlich
+
+--- ASSISTANT
+**Familienstand:** Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig
+
+--- ASSISTANT
+**Staatsangehörigkeit:** Welche Staatsangehörigkeit(en) haben Sie?
+*(z. B. "Brasilien" oder "Brasilien, Portugal" – nur auf Deutsch!)*
+
+*(Sie haben bereits Brasilien genannt – brauchen Sie noch eine weitere?)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+italien auch
+
+--- ASSISTANT
+**Neue Wohnung:**
+Straße und Hausnummer der neuen Adresse? *(z. B. "Musterstraße 12")*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+hauptstraße 45
+
+--- ASSISTANT
+**Neue Postleitzahl:** Wie lautet die Postleitzahl der neuen Wohnung? *(z. B. 10115)*
+
+    [asked: neue_plz]
+
+--- CITIZEN
+69117
+
+--- ASSISTANT
+**Neue Wohnung: Ort**
+Wie heißt der Ort? *(z. B. Heidelberg oder Heidelberg, Baden-Württemberg)*
+
+*(Brauchen wir noch den Bundesland- oder Stadtteilnamen?)*
+*(Der Ort reicht für die Anmeldung.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+heidelberg
+
+--- ASSISTANT
+**Einzugsdatum:** Wann sind Sie in die neue Wohnung gezogen?
+*(TT.MM.JJJJ, z. B. 01.06.2024)*
+
+*(Haben Sie schon einen Termin für die Anmeldung? Falls ja, schreiben Sie das Datum.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+28092026
+
+--- ASSISTANT
+**Letzte Anschrift im Ausland:**
+Straße und Hausnummer der letzten Adresse im Ausland? *(z. B. "Rua Principal 7")*
+
+*(Sie haben "Curitiba" genannt – hier fehlt noch die genaue Adresse.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+rua xv de novembro 700
+
+--- ASSISTANT
+**Letzte Anschrift im Ausland:**
+Postleitzahl der letzten Adresse in Curitiba? *(z. B. 80060-000)*
+
+*(Falls unbekannt, schreiben Sie "unbekannt".)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+80020-310
+
+--- ASSISTANT
+**Aufenthaltstitel:**
+Haben Sie einen Aufenthaltstitel (z. B. Aufenthaltserlaubnis)?
+Falls ja, geben Sie bitte die **Nummer** an *(z. B. "A1234567B")*.
+Falls nein, schreiben Sie **"Nein"**.
+
+*(Da Sie brasilianische und italienische Staatsangehörigkeit haben: Falls Sie aus einem Nicht-EU/EWR-Staat einreisen, brauchen wir die Nummer.)*
+
+    [asked: aufenthaltstitel_nummer]
+
+--- CITIZEN
+nein brauch keinen
+
+--- ASSISTANT
+Alles ist erfasst! Ihre Anmeldung ist vollständig.
+
+---
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien", "Italien"],
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

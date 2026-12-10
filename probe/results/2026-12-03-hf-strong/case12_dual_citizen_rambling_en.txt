@@ -1,0 +1,207 @@
+case 12: dual_citizen / rambling / user=en / opening=none
+{"turns": 12, "finished": true, "json_valid": true, "fully_correct": true, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 11}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Hey! So, I just moved to Heidelberg and I need to register my new address here. I heard it's called Anmeldung or something? My mom was stressing about the paperwork, but I think I can handle it with a bit of help. Where do I even start?
+
+--- ASSISTANT
+I can help you fill out the registration form (*Anmeldung*). Let's start with your **last name** (Familienname). What is it?
+
+    [asked: familienname]
+
+--- CITIZEN
+---
+
+Oh, right! My last name is Rossi Pereira—it’s a mouthful, I know. My dad’s Italian side is Rossi, and my mom’s Brazilian side is Pereira. They thought it’d be cute to combine them, but now I have to spell it out every time. Anyway, yeah, Rossi Pereira.
+
+--- ASSISTANT
+Danke! Ihr Familienname ist also **Rossi Pereira**.
+
+Wie lauten Ihre **Vornamen** (First Name)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+---
+Just Lucas. My grandma wanted to name me after my grandpa, but my parents thought "Lucas Pereira" sounded too plain, so they kept it simple. No middle names or anything.
+
+--- ASSISTANT
+Ihr Vorname ist also **Lucas**.
+
+Wann wurden Sie geboren? (Datum: Tag.Monat.Jahr, z. B. 15.10.1990)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+---
+Oh, right! I was born on August 22, 2001. It was a super hot summer in Curitiba—my mom always jokes that I came out screaming because of the heat. She had to fan herself the whole time. So yeah, 22.08.2001.
+
+--- ASSISTANT
+Ihr Geburtsdatum ist also **22.08.2001**.
+
+Wo wurden Sie geboren? (Ort und Staat, z. B. *Curitiba, Brasilien*)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+---
+Curitiba, Brazil. My whole family was there—my dad even missed a soccer match to be at the hospital. The doctor said I was in a hurry to come out, but I think my mom just wanted to get it over with.
+
+--- ASSISTANT
+Ihr Geburtsort ist also **Curitiba, Brasilien**.
+
+Wie ist Ihr **Geschlecht**?
+(Optionen: männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+---
+Male. Though I always joke that I got the "divers" energy because I can never decide what to eat for dinner.
+
+--- ASSISTANT
+Ihr Geschlecht ist also **männlich**.
+
+Wie ist Ihr **Familienstand**?
+(Optionen: ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+---
+Single. My last relationship ended right before the move—she said Heidelberg was "too far," but I think she just didn’t like my taste in music. Either way, no ring on this finger!
+
+--- ASSISTANT
+Ihr Familienstand ist **ledig**.
+
+Welche **Staatsangehörigkeit(en)** haben Sie? (Staat auf Deutsch, z. B. *Brasilien, Italien*; mehrere durch Komma)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+---
+Oh, I have both Brazilian and Italian citizenship! My dad’s side is from Italy, so I got the passport when I turned 18. My nonna was so happy she made me a huge lasagna to celebrate. So yeah, Brasilien, Italien.
+
+--- ASSISTANT
+Ihre Staatsangehörigkeit(en) sind **Brasilien, Italien**.
+
+Wo ist Ihre **neue Wohnung** in Heidelberg?
+(Geben Sie Straße und Hausnummer zusammen an, z. B. *Neue Straße 12*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+---
+Hauptstraße 45. The building’s kinda old but has this cute little courtyard with ivy everywhere. My roommate says it’s "charming," but I think he just doesn’t want to admit the pipes make weird noises at night.
+
+--- ASSISTANT
+Ihre neue Adresse ist also **Hauptstraße 45**.
+
+Welche **Postleitzahl** hat Heidelberg? (Ich brauche nur die Zahl, z. B. *69117*)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+---
+69117. I had to triple-check that when I ordered my first Amazon package here—turns out Germans take their postal codes *very* seriously. The delivery guy gave me a look when I mixed up the digits.
+
+--- ASSISTANT
+Ihre neue Postleitzahl ist **69117**.
+
+Wie heißt der **Ort** Ihrer neuen Wohnung? (Nur der Name, z. B. *Heidelberg*)
+
+---
+*Zusammenfassung bisher:*
+- **Familienname:** Rossi Pereira
+- **Vornamen:** Lucas
+- **Geburtsdatum:** 22.08.2001
+- **Geburtsort:** Curitiba, Brasilien
+- **Geschlecht:** männlich
+- **Familienstand:** ledig
+- **Staatsangehörigkeit:** Brasilien, Italien
+- **Neue Adresse:** Hauptstraße 45, 69117 Heidelberg
+
+Fehlt noch Ihre **Einzugsdatum** (Datum, z. B. *15.09.2024*). Wann sind Sie eingezogen?
+
+    [asked: neue_ort, einzugsdatum]
+
+--- CITIZEN
+---
+Heidelberg, obviously—though I keep calling it "Heidelberg" with a Brazilian accent, and my roommate laughs every time.
+
+I moved in on September 28, 2026. The landlord was *not* happy I showed up at 11 PM with two suitcases and a guitar, but the keys were mine, so... priorities.
+
+--- ASSISTANT
+Ihr Einzugsdatum ist also **28.09.2026**.
+
+---
+**Letzte fehlende Infos:**
+- Ihre **letzte Adresse im Ausland** (Straße + Hausnummer, PLZ, Ort, Staat).
+- Da Sie italienische und brasilianische Staatsangehörigkeit haben, brauchen wir **keine Aufenthaltstitelnummer**.
+
+Bitte geben Sie Ihre **letzte ausländische Adresse** an:
+*(Straße + Hausnummer, z. B. *Rua das Flores 123*)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+---
+Oh, right! My last place was Rua XV de Novembro 700, 80020-310 Curitiba, Brazil. It was this tiny apartment above a bakery—woke up to the smell of fresh *pão de queijo* every morning. My mom still lives there, actually. She keeps sending me photos of the neighborhood like I don’t remember it.
+
+--- ASSISTANT
+Ihre letzte Adresse im Ausland ist:
+- Straße und Hausnummer: **Rua XV de Novembro 700**
+- Postleitzahl: **80020-310**
+- Ort: **Curitiba**
+- Staat: **Brasilien**
+
+---
+**Formular vollständig!**
+Hier ist die Zusammenfassung für Ihre Anmeldung:
+
+```json
+{
+  "familienname": "Rossi Pereira",
+  "vornamen": "Lucas",
+  "geburtsdatum": "22.08.2001",
+  "geburtsort": "Curitiba, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": "Brasilien, Italien",
+  "neue_strasse_hausnummer": "Hauptstraße 45",
+  "neue_plz": "69117",
+  "neue_ort": "Heidelberg",
+  "einzugsdatum": "28.09.2026",
+  "ausland_strasse_hausnummer": "Rua XV de Novembro 700",
+  "ausland_plz": "80020-310",
+  "ausland_ort": "Curitiba",
+  "ausland_staat": "Brasilien"
+}
+```
+
+Viel Erfolg bei der Anmeldung! Wenn Sie noch Fragen zur Registrierung haben, wenden Sie sich bitte direkt an das **Bürgeramt Heidelberg**.
+
+    [asked: -]

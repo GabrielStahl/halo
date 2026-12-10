@@ -1,0 +1,94 @@
+form_type: daycare_registration
+language: de
+title: "Anmeldung für einen Kita-Platz"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: street
+    label: {de: "Straße", pt: "rua", en: "street"}
+    type: string
+    group: address
+    required: true
+  - name: house_number
+    label: {de: "Hausnummer", pt: "número", en: "house number"}
+    type: string
+    group: address
+    required: true
+  - name: postcode
+    label: {de: "Postleitzahl", pt: "CEP", en: "postcode"}
+    type: postcode
+    group: address
+    required: true
+  - name: city
+    label: {de: "Ort", pt: "cidade", en: "city"}
+    type: string
+    group: address
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: child_given_names
+    label: {de: "Vornamen des Kindes", pt: "nomes próprios da criança", en: "child's given names"}
+    type: string
+    required: true
+  - name: child_birth_date
+    label: {de: "Geburtsdatum des Kindes", pt: "data de nascimento da criança", en: "child's date of birth"}
+    type: date
+    required: true
+  - name: care_start_date
+    label: {de: "gewünschter Betreuungsbeginn", pt: "data desejada para começar na creche", en: "desired start date of care"}
+    type: date
+    required: true
+  - name: care_scope
+    label: {de: "Betreuungsumfang pro Woche", pt: "horas de creche por semana", en: "weekly care hours"}
+    type: enum
+    options: [halbtags, teilzeit, ganztags]
+    option_labels:
+      halbtags: {de: "halbtags (bis 25 Stunden)", pt: "meio período (até 25 horas)", en: "half-day (up to 25 hours)"}
+      teilzeit: {de: "Teilzeit (bis 35 Stunden)", pt: "período parcial (até 35 horas)", en: "part-time (up to 35 hours)"}
+      ganztags: {de: "ganztags (bis 45 Stunden)", pt: "período integral (até 45 horas)", en: "full-day (up to 45 hours)"}
+    required: true
+  - name: diet
+    label: {de: "Ernährung des Kindes", pt: "alimentação da criança", en: "child's diet"}
+    type: enum
+    options: [keine_besonderheiten, vegetarisch, ohne_schweinefleisch]
+    option_labels:
+      keine_besonderheiten: {de: "keine Besonderheiten", pt: "sem restrições", en: "no special diet"}
+      vegetarisch: {de: "vegetarisch", pt: "vegetariana", en: "vegetarian"}
+      ohne_schweinefleisch: {de: "ohne Schweinefleisch", pt: "sem carne de porco", en: "no pork"}
+    required: true
+  - name: measles_protection
+    label: {de: "Masernschutz nachgewiesen", pt: "vacina contra sarampo comprovada", en: "proof of measles vaccination"}
+    type: bool
+    required: true
+  - name: sibling_in_kita
+    label: {de: "Geschwisterkind bereits in dieser Kita", pt: "irmão ou irmã já nesta creche", en: "sibling already at this daycare"}
+    type: bool
+    required: true
+  - name: sibling_given_names
+    label: {de: "Vornamen des Geschwisterkindes", pt: "nomes próprios do irmão ou da irmã", en: "sibling's given names"}
+    type: string
+    required_if: {field: sibling_in_kita, in: [true]}
+  - name: parent_employed
+    label: {de: "erziehungsberechtigte Person berufstätig", pt: "o responsável trabalha", en: "parent in paid work"}
+    type: bool
+    required: true
+  - name: parent_employer
+    label: {de: "Name des Arbeitgebers", pt: "nome do empregador", en: "employer's name"}
+    type: string
+    required_if: {field: parent_employed, in: [true]}

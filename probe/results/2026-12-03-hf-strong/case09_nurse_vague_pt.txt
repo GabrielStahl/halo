@@ -1,0 +1,198 @@
+case 9: nurse / vague / user=pt / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 0}
+{
+ "correct": [
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta, 1500, Apt. 42', want 'Rua Augusta 1500, apto 42'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "familienname",
+  "vornamen",
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda pra preencher o formulário de registro de endereço aqui na Alemanha. Por onde começo?
+
+--- ASSISTANT
+Comece com o seu **nome de família** (sobrenome). Qual é?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva
+
+--- ASSISTANT
+Qual é o seu **primeiro nome** (nome de batismo)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês e ano)?
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Nasci em março de 94.
+
+--- ASSISTANT
+Qual é o dia exato do seu nascimento? (Por exemplo, 15 ou 25)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14 de março de 1994
+
+--- ASSISTANT
+Onde você nasceu? Inclua o **local (cidade)** e o **país** (em alemão, por exemplo, "Rio de Janeiro" e "Brasilien").
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Opções:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+feminino
+
+--- ASSISTANT
+Qual é o seu **estado civil** atualmente?
+Opções:
+- solteira
+- casada
+- viúva
+- divorciada
+- parceria registrada (eheliche Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+solteira
+
+--- ASSISTANT
+Quais são as suas **nacionalidades** (somente o nome do país em alemão, separados por vírgula, se mais de uma)?
+Exemplo: "Brasilien, Portugal"
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência na Alemanha? (Por exemplo, "Musterstraße 12")
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12
+
+--- ASSISTANT
+Qual é o **código postal** da nova residência? (Por exemplo, 10115)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802
+
+--- ASSISTANT
+Qual é a **cidade** da nova residência? (Por exemplo, München)
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München
+
+--- ASSISTANT
+Em que data você **mudou-se** para essa nova residência? (Dia, mês e ano, por exemplo: 15.10.2023)
+
+---
+Resumo dos dados até agora:
+- Nome: Ana Carolina Ferreira da Silva
+- Data de nascimento: 14.03.1994
+- Local de nascimento: Belo Horizonte, Brasilien
+- Sexo: feminino
+- Estado civil: solteira
+- Nacionalidade: Brasilien
+- Nova residência: Leopoldstraße 12, 80802, München
+
+Agora falta apenas a **última residência no exterior** (rua, cidade, país e código postal). Vamos lá? Comece com a **rua e número** da última casa fora da Alemanha.
+
+    [asked: einzugsdatum, ausland_strasse_hausnummer]
+
+--- CITIZEN
+Mudei em meados de novembro... dia 15 de novembro de 2026.
+
+A última rua foi Rua Augusta, 1500, apartamento 42.
+
+--- ASSISTANT
+Qual é o **código postal** da última residência no Brasil? (Por exemplo, 30160)
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001
+
+--- ASSISTANT
+Qual é a **cidade** da última residência no Brasil? (Por exemplo, São Paulo)
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo
+
+--- ASSISTANT
+Tudo pronto! Aqui está o preenchimento completo do formulário:
+
+---
+"Muito obrigada pela paciência! Aqui está o resumo em formato JSON para você copiar:
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta, 1500, Apt. 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

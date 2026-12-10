@@ -1,0 +1,168 @@
+case 19: engineer / rambling / user=de / opening=none
+{"turns": 13, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz"
+ ],
+ "missing": [],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "vornamen",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ]
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe mit dem Formular für die Anmeldung meiner neuen Adresse hier in Deutschland. Ich bin total überfordert mit all den Feldern und weiß nicht, wo ich anfangen soll. Meine Frau meint, ich soll einfach mal fragen – die hat immer gute Ideen. Also, wo fange ich am besten an?
+
+--- ASSISTANT
+Wie ist Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ach ja, der Familienname! Also, ich heiße Santos – Rafael Augusto Santos. Santos ist der Nachname, den ich von meinem Vater habe. Der ist übrigens auch nach Deutschland gezogen, aber erst vor zwei Jahren, und wohnt jetzt in München. Komisches Gefühl, dass ich jetzt hier in Düsseldorf bin, aber die Königsallee ist wirklich schön, finden Sie nicht?
+
+--- ASSISTANT
+Wie ist Ihr Geburtsdatum?
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Also, ich bin am 3. Dezember 1988 geboren – da war in Brasilien noch richtig heiß, meine Mutter hat immer erzählt, dass ich fast zu Weihnachten auf die Welt gekommen wäre. Mein Vater hat damals gesagt, ich wäre sein bestes Weihnachtsgeschenk, aber das sagt er heute auch noch zu meiner kleinen Schwester. Übrigens, der Umzug war anstrengend, aber jetzt bin ich endlich hier!
+
+--- ASSISTANT
+Wo sind Sie geboren? (Ort und Staat)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Geboren bin ich in Porto Alegre, das ist in Brasilien. Meine Eltern wohnen immer noch in der gleichen Stadt, in der Rua dos Andradas – die Straße kenne ich in- und auswendig, da bin ich als Kind immer mit dem Fahrrad gefahren. Jetzt vermisse ich manchmal das Chaos dort, aber Düsseldorf ist auch schön, nur viel kälter!
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht? (männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Männlich. Mein Schwager hat mal einen Witz gemacht, dass ich der einzige in der Familie bin, der sich nicht verlaufen kann – aber in Düsseldorf habe ich mich schon zweimal verfahren, obwohl die Königsallee eigentlich ganz einfach ist!
+
+--- ASSISTANT
+Wie ist Ihr Familienstand? (ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Verheiratet! Meine Frau ist noch in Brasilien, kommt aber nächste Woche nach – sie hat gesagt, ich soll schon mal alles vorbereiten, aber ich bin mir nicht sicher, ob ich das Formular richtig ausfülle. Hoffentlich macht sie mir keinen Stress, wenn sie sieht, dass ich Hilfe brauche!
+
+--- ASSISTANT
+Wie ist Ihre Staatsangehörigkeit? (Staat auf Deutsch, z. B. Brasilien)
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilianisch. Meine Frau sagt immer, ich soll stolz darauf sein, aber manchmal ist es komisch – in Brasilien war alles einfacher, hier muss man an so viele Regeln denken. Übrigens, mein Aufenthaltstitel hat die Nummer X3B6W1K8D, falls das wichtig ist!
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung? (Straße und Hausnummer)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8 – die Adresse klingt fast königlich, oder? Meine Frau hat gelacht, als ich ihr das gesagt habe, weil die Straße wirklich schön ist, aber die Miete ist natürlich nicht billig. Ich hoffe, sie findet die Wohnung okay, wenn sie nächste Woche kommt!
+
+--- ASSISTANT
+Wie ist die Postleitzahl Ihrer neuen Wohnung?
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212. Ich habe die Nummer schon dreimal auf dem Mietvertrag nachgeguckt, weil ich dachte, ich hätte mich vertippt – aber nein, die ist wirklich so kurz! In Brasilien waren die Postleitzahlen immer viel länger. Übrigens, Düsseldorf ist wirklich eine schöne Stadt, aber ich vermisse das brasilianische Essen schon jetzt.
+
+--- ASSISTANT
+Wie ist der Ort Ihrer neuen Wohnung? (Stadt)
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Düsseldorf. Meine Schwester hat gesagt, ich soll unbedingt die Altstadt besuchen, aber ich war noch nicht dazu gekommen – der Umzug hat mich total erschlagen. Und jetzt regnet es auch noch die ganze Zeit!
+
+--- ASSISTANT
+Wie ist das Einzugsdatum? (TT.MM.JJJJ)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+1. November 2026. Ich erinnere mich genau, weil das der Tag war, an dem meine Frau gesagt hat: "Jetzt fängt unser neues Leben an!" – und dann hat sie angefangen, Kisten zu packen. Ich glaube, sie hat mehr eingepackt als ich, obwohl ich derjenige bin, der hier wohnt!
+
+--- ASSISTANT
+Wie war Ihre letzte Anschrift im Ausland? (Straße und Hausnummer)
+
+*(Hinweis: Sie haben bereits die Aufenthaltstitelnummer genannt, die ich jetzt im Formular ergänze.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234 – das war unsere Wohnung, direkt im Zentrum von Porto Alegre. Meine Mutter wohnt immer noch in der Nähe, nur zwei Straßen weiter. Die Adresse kenne ich auswendig, weil ich da fast 30 Jahre gelebt habe! Manchmal träume ich noch davon, wie ich da morgens zur Arbeit gelaufen bin.
+
+--- ASSISTANT
+Wie ist die Postleitzahl Ihrer letzten Anschrift in Brasilien?
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008. Die Postleitzahl war immer ein bisschen kompliziert, weil in Brasilien die Zahlen so lang sind – meine Frau hat sich immer darüber lustig gemacht, wenn ich sie falsch aufgeschrieben habe. Aber jetzt in Deutschland ist alles viel kürzer, das ist schon praktisch!
+
+--- ASSISTANT
+Hier ist eine kurze Zusammenfassung der bisher bekannten Daten für Ihr Formular:
+
+- Familienname: Santos
+- Vornamen: Rafael Augusto
+- Geburtsdatum: 03.12.1988
+- Geburtsort: Porto Alegre, Brasilien
+- Geschlecht: männlich
+- Familienstand: verheiratet
+- Staatsangehörigkeit: Brasilien
+- Neue Wohnung: Königsallee 8, 40212, Düsseldorf
+- Einzugsdatum: 01.11.2026
+- Letzte Anschrift im Ausland: Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+- Aufenthaltstitelnummer: X3B6W1K8D
+
+Ich hoffe, das hilft Ihnen weiter! Viel Erfolg mit der Anmeldung.
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien",
+  "aufenthaltstitel_nummer": "X3B6W1K8D"
+}
+```
+
+    [asked: -]

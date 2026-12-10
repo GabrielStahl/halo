@@ -1,0 +1,202 @@
+case 13: engineer / terse / user=en / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 13}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "geschlecht: got 'ohne Angabe', want 'männlich'",
+  "ausland_plz: got '90020', want '90020-008'"
+ ],
+ "invented_na": [],
+ "guessed": [
+  "neue_ort",
+  "ausland_ort"
+ ]
+}
+
+--- CITIZEN
+Need help registering new address.
+
+--- ASSISTANT
+Okay, für den Familiennamen: Wie lautet Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Santos.
+
+--- ASSISTANT
+Wie lauten Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Rafael Augusto.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum im Format **TT.MM.JJJJ**, z. B. *15.07.1985*)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988
+
+--- ASSISTANT
+Wo und in welchem Land sind Sie geboren? (Stadt + Land, z. B. *São Paulo, Brasilien*)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Don't know.
+
+--- ASSISTANT
+Dann wählen Sie bitte **"ohne Angabe"**.
+
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Married.
+
+--- ASSISTANT
+Verstanden, dann **"verheiratet"**.
+
+Welche Staatsangehörigkeit(en) haben Sie?
+*(Schreiben Sie den Staat auf Deutsch, z. B. "Brasilien, Deutschland")*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung?
+(Geben Sie Straße und Hausnummer zusammen ein, z. B. *Musterstraße 12*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Königsallee 8.
+
+--- ASSISTANT
+Welche Postleitzahl hat Ihre neue Wohnung?
+
+    [asked: neue_plz]
+
+--- CITIZEN
+40212.
+
+--- ASSISTANT
+Wann sind Sie in diese neue Wohnung eingezogen?
+(Datum im Format **TT.MM.JJJJ**, z. B. *15.10.2023*)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+01.11.2026.
+
+--- ASSISTANT
+Wo war Ihre letzte Adresse im Ausland?
+(Geben Sie Straße und Hausnummer zusammen ein, z. B. *Rua Principal 45*)
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua dos Andradas 1234.
+
+--- ASSISTANT
+Welche Postleitzahl hatte Ihre letzte Adresse im Ausland?
+*(Zahlen nur, z. B. *90690*)*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+90020-008.
+
+--- ASSISTANT
+Welcher Staat gehörte zu Ihrer letzten Adresse?
+*(Nur der Name des Landes auf Deutsch, z. B. *Brasilien*)*
+
+---
+*Hinweis: Da Sie brasilianische Staatsangehörigkeit haben, benötigen wir keine Aufenthaltstitelnummer.*
+
+    [asked: ausland_staat]
+
+--- CITIZEN
+Brasilien.
+X3B6W1K8D.
+
+--- ASSISTANT
+Ich brauche nur den Staat für die letzte Adresse im Ausland – also **Brasilien** – und keine zusätzliche Nummer.
+
+---
+**Zusammenfassung der bekannten Daten:**
+- Familienname: Santos
+- Vornamen: Rafael Augusto
+- Geburtsdatum: 03.12.1988
+- Geburtsort: Porto Alegre, Brasilien
+- Geschlecht: ohne Angabe
+- Familienstand: verheiratet
+- Staatsangehörigkeit: Brasilien
+- Neue Wohnung: Königsallee 8, 40212, Düsseldorf
+- Einzugsdatum: 01.11.2026
+- Letzte Adresse im Ausland: Rua dos Andradas 1234, 90020-008, Porto Alegre, Brasilien
+
+Falls alles korrekt ist, sende ich die Daten im richtigen Format. Stimmt das so?
+
+    [asked: -]
+
+--- CITIZEN
+Yes.
+
+--- ASSISTANT
+Hier sind Ihre Daten im korrekten Format für die Anmeldung:
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Brasilien",
+  "geschlecht": "ohne Angabe",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien"
+}
+```
+
+Viel Erfolg bei der Anmeldung! Falls Sie weitere Hilfe benötigen, können Sie sich direkt an Ihr Bürgeramt wenden.
+
+    [asked: -]

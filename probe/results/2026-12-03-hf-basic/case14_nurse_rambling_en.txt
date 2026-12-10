@@ -1,0 +1,133 @@
+case 14: nurse / rambling / user=en / opening=most
+{"turns": 8, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 5, "na_asked": 0, "multi_group_turns": 1, "wrong_language_turns": 4}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "ausland_strasse_hausnummer: got 'Rua Augusta 1500, Apt. 42', want 'Rua Augusta 1500, apto 42'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oh gosh, hi! So, I just moved here—well, not *just* just, but like, a few days ago? The flight was so long, ugh, and my cat, Luna, was *not* happy about it. But anyway! My name is Ana Carolina Ferreira da Silva, born on March 14th, 1994, in Belo Horizonte, Brazil. I’m so excited to be in Munich now! My new place is on Leopoldstraße 12, 80802 München—I think that’s like, near the English Garden? I moved in on November 15th, 2026. Oh, and I’m Brazilian, just in case that wasn’t obvious from the name! *laughs* So yeah, that’s me in a nutshell. What else do you need?
+
+--- ASSISTANT
+Wie ist dein Familienname?
+
+*(Your family name is part of your full name, Ana Carolina Ferreira da Silva.)*
+
+    [asked: familienname]
+
+--- CITIZEN
+Oh, right! My family name is Ferreira da Silva—it’s a mouthful, I know. My dad’s side is all Ferreira, and my mom’s is da Silva, so they just mashed them together. Classic Brazilian naming drama! *laughs*
+
+--- ASSISTANT
+Wie lauten deine Vornamen?
+
+*(Your full name is Ana Carolina Ferreira da Silva.)*
+
+    [asked: vornamen]
+
+--- CITIZEN
+Oh, sorry! My given names are Ana Carolina—just those two. My mom *loved* the name Ana, and Carolina was my grandma’s name, so… double names! My little brother just got stuck with one name, poor guy. *shrugs*
+
+--- ASSISTANT
+Wann und wo bist du geboren?
+
+*(You already told me your birth date: 14.03.1994. I just need the birthplace in the format "Ort, Staat".)*
+
+    [asked: geburtsdatum, geburtsort]
+
+--- CITIZEN
+Oh, right! I was born in Belo Horizonte, Brazil. My mom always says it was the hottest March ever—like, 35 degrees in the shade! *laughs* But yeah, that’s where I’m from.
+
+--- ASSISTANT
+Wie ist dein Geschlecht?
+
+(Optionen: männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Oh, I’m female! Sorry, I thought that was obvious from my name, but I guess forms like to be extra sure. *laughs* My brother always jokes that I’m "professionally female" because of all the paperwork.
+
+--- ASSISTANT
+Wie ist dein Familienstand?
+
+(Optionen: ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+Oh, I’m single! *laughs* My mom keeps sending me dating app screenshots, but I told her I need to figure out the U-Bahn first. Maybe after I stop getting lost in the supermarket.
+
+--- ASSISTANT
+Wo war deine letzte Adresse im Ausland?
+
+*(Straße und Hausnummer + Postleitzahl + Ort + Staat)*
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+Oh, right! My last place was in São Paulo—Rua Augusta 1500, apartment 42, 01304-001. It was this tiny but super cute place near Avenida Paulista. My neighbor had, like, five parrots, and they *loved* to scream at 6 AM. *sigh* I miss the coffee there, but not the traffic. Brazil, you know?
+
+--- ASSISTANT
+Wie ist deine Staatsangehörigkeit?
+
+*(Staat auf Deutsch; Sie sind bereits als Brasilianerin eingetragen.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Oh, just Brazilian! My dad always jokes that I’m "100% Brazilian, 0% punctual," which… fair. *laughs* I don’t have any other citizenships or anything. Just me, myself, and my terrible German.
+
+--- ASSISTANT
+Haben Sie einen Aufenthaltstitel?
+
+*(Nur falls Sie **keine** Staatsangehörigkeit eines EU-/EWR-Staates oder der Schweiz haben. Sie sind Brasilianerin, also ist das Feld hier nicht Pflicht.)*
+
+*(Alles andere ist nun bekannt!)*
+
+---
+Ihre Angaben sind vollständig. Hier ist die Zusammenfassung:
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apt. 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

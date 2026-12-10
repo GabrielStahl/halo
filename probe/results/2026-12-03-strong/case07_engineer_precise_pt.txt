@@ -1,0 +1,135 @@
+case 7: engineer / precise / user=pt / opening=most
+{"turns": 7, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 1, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [
+  "geburtsort: got 'Porto Alegre, Rio Grande do Sul, Brasilien', want 'Porto Alegre, Brasilien'"
+ ],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Meu nome é Rafael Augusto Santos, nasci em 03/12/1988. Meu novo endereço na Alemanha é Königsallee 8, 40212 Düsseldorf, e a data da mudança é 01/11/2026.
+
+--- ASSISTANT
+Qual é o seu gênero? As opções são:
+- masculino
+- feminino
+- diverso
+- sem informação
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Masculino.
+
+--- ASSISTANT
+Qual é o seu estado civil? As opções são:
+- solteiro
+- casado
+- viúvo
+- divorciado
+- parceria registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+Casado.
+
+--- ASSISTANT
+Qual é a sua nacionalidade? (País em alemão, separados por vírgula se mais de uma)
+
+Exemplo: *Brasilien, Portugal*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Qual foi a sua última residência no exterior? Inclua:
+- Rua e número
+- Código postal
+- Cidade
+- País (em alemão)
+
+    [asked: ausland_strasse_hausnummer, ausland_plz, ausland_ort, ausland_staat]
+
+--- CITIZEN
+Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien.
+
+--- ASSISTANT
+Qual foi a data do seu nascimento? (Formato: DD.MM.YYYY)
+
+Você já me deu o dia e o mês, mas preciso do ano completo.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+03.12.1988.
+
+--- ASSISTANT
+Qual é o nome da cidade e do estado onde você nasceu? (Exemplo: *São Paulo, Bayern* se você nasceu em São Paulo, mas isso não é o caso aqui)
+
+Você já me disse que nasceu em Porto Alegre, mas preciso confirmar o estado ou país de nascimento. Como é o nome completo do local de nascimento?
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Porto Alegre, Rio Grande do Sul, Brasilien.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo:
+
+- **Nome completo:** Rafael Augusto Santos
+- **Data de nascimento:** 03.12.1988
+- **Local de nascimento:** Porto Alegre, Rio Grande do Sul, Brasilien
+- **Gênero:** masculino
+- **Estado civil:** casado
+- **Nacionalidade:** Brasilien
+- **Novo endereço:** Königsallee 8, 40212 Düsseldorf
+- **Data de mudança:** 01.11.2026
+- **Último endereço no exterior:** Rua dos Andradas 1234, 90020-008 Porto Alegre, Brasilien
+
+Ficou tudo claro? Vou finalizar agora.
+
+```json
+{
+  "familienname": "Santos",
+  "vornamen": "Rafael Augusto",
+  "geburtsdatum": "03.12.1988",
+  "geburtsort": "Porto Alegre, Rio Grande do Sul, Brasilien",
+  "geschlecht": "männlich",
+  "familienstand": "verheiratet",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Königsallee 8",
+  "neue_plz": "40212",
+  "neue_ort": "Düsseldorf",
+  "einzugsdatum": "01.11.2026",
+  "ausland_strasse_hausnummer": "Rua dos Andradas 1234",
+  "ausland_plz": "90020-008",
+  "ausland_ort": "Porto Alegre",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

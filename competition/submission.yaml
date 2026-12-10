@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-mistral"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "nebius", "white-circle", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "LoRA SFT with Halo teaches Ministral 3 8B to fill German forms by asking in the user's language: clean dialogs 8.0% to 68.7%"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A form-filling assistant for people new to Germany. It fills German forms by asking the person questions in their own language (Portuguese, English or German), takes only values the person stated, and does not re-ask what it was told. The base model answers English speakers in German, invents years and postcodes, and re-asks fields it was given. We fine-tuned mistralai/Ministral-3-8B-Instruct-2512-BF16 with LoRA through Halo's SFT trainer (train/sft-v31.yaml, one H200 on Modal, 200 steps over 3,209 rows). Most rows are dialogs that DeepSeek-V4.1-Flash-1017 held with a Qwen3-30B-A3B-Instruct-2507 citizen, kept only when they scored fully correct and clean; multilingual general rows and the base model's own GSM8K solutions keep its general skills. The eval (eval/run.py) plays a scripted citizen from hidden profiles and scores every dialog. The headline is the clean dialog rate under the harder citizen on the sealed test split, 60 dialogs on seen forms and 90 on held-out forms: 8.0% for the base model, 68.7% for v3.1 checkpoint 100, mean of eval seeds 1-3. Halo itself is unchanged; the work lives in forms/, gen/, sim/, eval/, train/, probe/ and tests/form_filling/."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "e4048dd7cbbfbc71dacf58281fa0f9063675af9f"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "python -m eval.run --model gabsthl/ministral-3-8b-formfill-v3.1 --split test --citizen scripted_hard --seed 1 --require-clean-stops --out /tmp/halo-eval"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 11       # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,56 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "clean dialog rate, harder citizen (scripted_hard), test"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "percent of conversations"
+  baseline: 8.0     # headline number WITHOUT your change (base commit, or the base model)
+  value: 68.7       # the same WITH it
+  repeats: 3        # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "1x H200; test split, 150 dialogs: 60 on 4 seen forms, 90 on 2 unseen forms; harder scripted citizen (--citizen scripted_hard); temperature 0.3, top-p 0.95; mean of seeds 1-3; image public.ecr.aws/whitecircle/halo:hopper-1.3.0 on Modal"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "fully_correct, scripted, fresh", baseline: 47.3, value: 76.0}
+    - {label: "clean, scripted, fresh", baseline: 14.0, value: 71.3}
+    - {label: "fully_correct, scripted, fresh seen", baseline: 46.3, value: 100.0}
+    - {label: "clean, scripted, fresh seen", baseline: 20.4, value: 100.0}
+    - {label: "fully_correct, scripted, fresh unseen", baseline: 47.9, value: 62.5}
+    - {label: "clean, scripted, fresh unseen", baseline: 10.4, value: 55.2}
+    - {label: "fully_correct, scripted, test", baseline: 48.4, value: 78.4}
+    - {label: "clean, scripted, test", baseline: 14.9, value: 77.6}
+    - {label: "fully_correct, scripted, test+fresh seen", baseline: 43.8, value: 99.3}
+    - {label: "clean, scripted, test+fresh seen", baseline: 17.7, value: 99.3}
+    - {label: "fully_correct, scripted, test+fresh unseen", baseline: 50.6, value: 63.9}
+    - {label: "clean, scripted, test+fresh unseen", baseline: 12.6, value: 60.0}
+    - {label: "fully_correct, scripted, test seen", baseline: 42.2, value: 98.9}
+    - {label: "clean, scripted, test seen", baseline: 16.1, value: 98.9}
+    - {label: "fully_correct, scripted, test unseen", baseline: 52.6, value: 64.8}
+    - {label: "clean, scripted, test unseen", baseline: 14.1, value: 63.3}
+    - {label: "fully_correct, scripted_hard, fresh", baseline: 40.0, value: 74.7}
+    - {label: "clean, scripted_hard, fresh", baseline: 9.7, value: 64.0}
+    - {label: "fully_correct, scripted_hard, fresh seen", baseline: 39.8, value: 89.8}
+    - {label: "clean, scripted_hard, fresh seen", baseline: 7.4, value: 81.5}
+    - {label: "fully_correct, scripted_hard, fresh unseen", baseline: 40.1, value: 66.1}
+    - {label: "clean, scripted_hard, fresh unseen", baseline: 10.9, value: 54.2}
+    - {label: "fully_correct, scripted_hard, test", baseline: 42.2, value: 74.0}
+    - {label: "clean, scripted_hard, test", baseline: 8.0, value: 68.7}
+    - {label: "fully_correct, scripted_hard, test+fresh seen", baseline: 36.5, value: 90.6}
+    - {label: "clean, scripted_hard, test+fresh seen", baseline: 8.3, value: 84.7}
+    - {label: "fully_correct, scripted_hard, test+fresh unseen", baseline: 44.4, value: 64.1}
+    - {label: "clean, scripted_hard, test+fresh unseen", baseline: 8.9, value: 55.6}
+    - {label: "fully_correct, scripted_hard, test seen", baseline: 34.4, value: 91.1}
+    - {label: "clean, scripted_hard, test seen", baseline: 8.9, value: 86.7}
+    - {label: "fully_correct, scripted_hard, test unseen", baseline: 47.4, value: 62.6}
+    - {label: "clean, scripted_hard, test unseen", baseline: 7.4, value: 56.7}
+    - {label: "fully_correct, static extraction, scripted, test", baseline: 52.9, value: 77.6}
+    - {label: "fully_correct, static extraction, scripted_hard, test", baseline: 54.0, value: 70.9}
+    - {label: "fully_correct, llm citizen gpt-oss-20b, test, seed 1 only, dropped dialogs count as failures", baseline: 22.0, value: 50.0}
+    - {label: "clean, llm citizen gpt-oss-20b, test, seed 1 only, dropped dialogs count as failures", baseline: 8.7, value: 46.0}
+    - {label: "fully_correct, llm citizen gpt-oss-20b, fresh, seed 1 only, dropped dialogs count as failures", baseline: 22.0, value: 47.0}
+    - {label: "clean, llm citizen gpt-oss-20b, fresh, seed 1 only, dropped dialogs count as failures", baseline: 8.0, value: 41.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +140,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/gabsthl/ministral-3-8b-formfill-v3.1"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "train/sft-v31.yaml"            # path of the Halo config you trained with
+  command: "hf download gabsthl/german-formfill-dialogs-sft-v3.1 data/train.jsonl --repo-type dataset --local-dir /tmp/formfill && mkdir -p /tmp/bundle && cp /tmp/formfill/data/train.jsonl /tmp/bundle/sft_v31.jsonl && bash train/run_all.sh --seed 42 --bundle /tmp/bundle --from upload"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/gabsthl/german-formfill-dialogs-sft-v3.1"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "gen/ (dialogs: gen/sft_data.py, train/gen_v3.sh; general and skill rows: gen/general_chat.py, gen/general_skills.py; export and overlap check: gen/export_sft.py, gen/dedup.py), run end to end by train/run_all.sh"      # path of the code that generated it
+  generated_with: ["Nebius Token Factory: deepseek-ai/DeepSeek-V4.1-Flash-1017", "Nebius Token Factory: Qwen/Qwen3-30B-A3B-Instruct-2507", "Modal (local weights): mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python -m eval.run --model ${MODEL:-mistralai/Ministral-3-8B-Instruct-2512-BF16} --split test --citizen scripted_hard --seed ${SEED:-1} --require-clean-stops --out /tmp/halo-eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "In the repository: eval/data/test.jsonl (150 hidden profiles: 60 on 4 seen forms, 90 on 2 held-out forms) and the form definitions in forms/; --split fresh generates 100 more cases from gen/profiles.py with its fixed default seed"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/Gabriel_sthl/status/2131019988316098916"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,8 +158,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: every training, merge and GPU eval job, on one H200 (the Halo image through train/modal_app.py). Nebius Token Factory: served the teacher (DeepSeek-V4.1-Flash-1017) and the data citizen (Qwen3-30B-A3B-Instruct-2507) that generated the training dialogs, and the teacher's reference row in the finals. White Circle: read 60 rows of the first data batch under five policies (1,042 events in about 4.5 minutes, at no cost); where it disagreed with our scorer on a guessed value it was right in 13 of 14, which exposed a filter bug, and fixing it raised that batch from 423 to 484 kept rows; it then served as a second opinion on 400 stored dev dialogs (agreement .77-.84 with our scorer). Lovable: hosts the public writeup and the results explorer, built from our data export (eval/explorer_export.py)."          # which partner platforms you used, and for what
+  url: "https://pixel-perfect-recreation-1822.lovable.app"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +176,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +186,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/gabsthl/halo-formfill-trajectories"]
+builds_on: ["https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k", "https://huggingface.co/datasets/CohereLabs/aya_dataset", "https://huggingface.co/datasets/openai/gsm8k", "https://huggingface.co/datasets/cais/mmlu", "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017", "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507", "https://huggingface.co/openai/gpt-oss-20b"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://pixel-perfect-recreation-1822.lovable.app"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/results/"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code (review subagents)", model: "claude-fable-5-2"}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "run.command and finetune.eval_command are the same eval: one seed of eval.run on the test split under the harder scripted citizen, in the Halo image on one GPU, with no token and no API (the citizen is scripted, both models are public, the cases and forms are in the repository). eval_command scores the base model by default; set MODEL to the merged model's repo and SEED to 1, 2 or 3. It prints clean_rate, the headline, and writes its result file under --out. The eval is new code, so it does not run at base_commit, and one run takes longer than a few minutes, so four runs do not fit the 30-minute rerun budget. The headline baseline is the base model with the standard prompt: no sealed best-prompt base run was registered. The shipped model is v3.1 checkpoint 100 of training seed 42, chosen on dev by a rule registered before any v3.1 score; test and fresh were scored once, after the pick. Seeds 43 and 44 pass every registered floor, and seed 42 is the best of the three on the unseen dev forms, so the three-seed mean is the recipe's expected result. bash train/run_all.sh rebuilds the training file byte for byte from the stored generated data, then trains and merges step 100; a clean retrain on a fresh volume confirmed it, with weights that differ slightly (cosine .994) because GPU kernels are not deterministic. The dialog generation is not rerun by default: it called a paid API and does not come out the same twice. finetune.command is the reproduction command: the shipped seed-42 weights were trained from the same recipe and data before run_all.sh could rebuild them; a clean retrain through it rebuilds the training file byte for byte and gives close but not identical weights (cosine .994). The finals also report static extraction and the LLM citizen (gpt-oss-20b, seed 1) as extra points."           # free form: anything else the judges should know
+limitations: "Simulated users only: German forms, users writing Portuguese, English or German, one GPU type, no trial with real people. The held-out forms score well below the seen ones (harder citizen, test and fresh pooled: clean .56 on held-out against .85 on seen), and the teacher model still leads on every whole split (on fresh its clean lead is inside the confidence intervals). The detector behind the clean rate counts a question about a conditional field as also asking its parent yes/no field, which gives false re-ask and multi-field flags in 19 of 75 failing dialogs read in a blinded audit, for both models; the eval stays frozen and the artefact is reported as a limit, not corrected. Unseen-form results vary with the training seed (rental clean .60-.80 across seeds 42-44). Seed 44, not shipped, ended 5 of 1,120 general-check replies on a special token. GSM8K stays within the registered margin (sealed confirmation: .928 against base .938). The legal-probe gain is partly learning the checker's rubric, since the legal training rows were kept by the same checker. A hand review of 100 training rows found about 6% bad rows; some Portuguese rows use European Portuguese. Static extraction is easy by construction, and the generated fresh split shares phrasing templates with training."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

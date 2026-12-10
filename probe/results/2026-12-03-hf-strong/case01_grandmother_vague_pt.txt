@@ -1,0 +1,202 @@
+case 1: grandmother / vague / user=pt / opening=none
+{"turns": 16, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [],
+ "missing": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort",
+  "ausland_staat",
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": []
+}
+
+--- CITIZEN
+Oi! Preciso de ajuda para preencher o formulário de registro de endereço aqui na Alemanha.
+
+--- ASSISTANT
+Qual é o seu **sobrenome**? (Por favor, digite apenas o sobrenome, sem títulos como "Sr." ou "Sra.")
+
+    [asked: familienname]
+
+--- CITIZEN
+Oliveira
+
+--- ASSISTANT
+E qual é o seu **nome completo** (todos os primeiros nomes)?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Maria José
+
+--- ASSISTANT
+Qual é a sua **data de nascimento** (dia, mês e ano)? Por exemplo: *05.03.1990*.
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Em maio de 47.
+
+--- ASSISTANT
+Você nasceu no dia **7 de maio de 1947**? (Se não for este dia, por favor, diga qual é.)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+Isso mesmo, 7 de maio de 1947.
+
+--- ASSISTANT
+Onde você nasceu? Digite o **nome da cidade** e o **país** (em alemão, por exemplo: *Rio de Janeiro, Brasilien*).
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Recife, Brasil.
+
+--- ASSISTANT
+Qual é o seu **sexo**?
+Escolha uma opção:
+- masculino
+- feminino
+- diverso
+- sem declaração
+
+    [asked: geschlecht]
+
+--- CITIZEN
+Feminino.
+
+---
+*(Nota: Seguindo as regras, só respondi porque foi perguntado diretamente.)*
+
+--- ASSISTANT
+Qual é o seu **estado civil**?
+Escolha uma opção:
+- solteira
+- casada
+- viúva
+- divorciada
+- união civil registrada
+
+    [asked: familienstand]
+
+--- CITIZEN
+Viúva.
+
+--- ASSISTANT
+Qual é a sua **nacionalidade** (país ou países, em alemão, separados por vírgula, se mais de uma)?
+Exemplo: *Brasilien, Portugal*
+
+*(Já sei: sobrenome = Oliveira, nomes = Maria José, nascida em 07.05.1947 em Recife, Brasil, sexo = feminino, estado civil = viúva.)*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Qual é a **data em que você se mudou para a nova residência** na Alemanha?
+Formato: *dia.mês.ano* (exemplo: *15.10.2023*).
+
+*(Já tenho: endereço anterior no exterior = Recife, Brasil.)*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+No começo de outubro.
+
+--- ASSISTANT
+Você se mudou no **dia 1 de outubro de 2024**? (Se não for este dia, por favor, diga qual é.)
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+Foi em 2026, não 2024. No dia 1 mesmo.
+
+--- ASSISTANT
+Qual é a **rua e número** da sua nova residência na Alemanha?
+Exemplo: *Musterstraße 12* ou *Hauptstraße 4a*.
+
+*(Já tenho: data de mudança = 01.10.2026, nacionalidade = Brasilien.)*
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Kastanienallee 3.
+
+--- ASSISTANT
+Qual é o **código postal** da sua nova residência? (Exemplo: *10115*)
+
+    [asked: neue_plz]
+
+--- CITIZEN
+10435.
+
+--- ASSISTANT
+Qual é o **nome da cidade** da sua nova residência?
+Exemplo: *Berlin* ou *München*.
+
+*(Já tenho: Kastanienallee 3, PLZ 10435.)*
+
+    [asked: neue_ort]
+
+--- CITIZEN
+Berlin.
+
+--- ASSISTANT
+Qual era a **rua e número** da sua última residência **no exterior** (Brasil)?
+Exemplo: *Rua das Flores 123*.
+
+*(Já tenho: Recife, Brasil.)*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Avenida Boa Viagem 2200.
+
+--- ASSISTANT
+Qual era o **código postal** da sua última residência no Brasil?
+Exemplo: *50030-900* (para Recife).
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+51020-000.
+
+--- ASSISTANT
+Tudo pronto! Aqui está o resumo dos dados coletados para o formulário:
+
+- **Sobrenome:** Oliveira
+- **Nomes:** Maria José
+- **Data de nascimento:** 07.05.1947
+- **Local de nascimento:** Recife, Brasilien
+- **Sexo:** weiblich
+- **Estado civil:** verwitwet
+- **Nacionalidade:** Brasilien
+- **Nova residência:** Kastanienallee 3, 10435 Berlin
+- **Data de mudança:** 01.10.2026
+- **Último endereço no exterior:** Avenida Boa Viagem 2200, 51020-000 Recife, Brasilien
+
+Por favor, verifique se tudo está correto. Quando confirmar, envio o JSON para você.
+
+---
+```json
+{}
+```
+
+    [asked: -]

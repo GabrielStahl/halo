@@ -1,0 +1,69 @@
+form_type: coworking_membership
+language: de
+title: "Mitgliedsantrag Coworking Space"
+formats: {date: "DD.MM.YYYY", decimal_separator: ","}
+fields:
+  - name: family_name
+    label: {de: "Familienname", pt: "sobrenome", en: "family name"}
+    type: string
+    group: name
+    required: true
+  - name: given_names
+    label: {de: "Vornamen", pt: "nomes próprios", en: "given names"}
+    type: string
+    group: name
+    required: true
+  - name: email
+    label: {de: "E-Mail-Adresse", pt: "endereço de e-mail", en: "email address"}
+    type: email
+    required: true
+  - name: phone
+    label: {de: "Telefonnummer", pt: "telefone", en: "phone number"}
+    type: phone
+    format: "international, z. B. +49 151 23456789"
+    required: true
+  - name: membership_start
+    label: {de: "Beginn der Mitgliedschaft", pt: "início da assinatura", en: "membership start date"}
+    type: date
+    required: true
+  - name: desk_type
+    label: {de: "Arbeitsplatz", pt: "tipo de espaço de trabalho", en: "type of workspace"}
+    type: enum
+    options: [flex_desk, fixed_desk, private_office]
+    option_labels:
+      flex_desk: {de: "freier Platz", pt: "mesa livre", en: "flexible desk"}
+      fixed_desk: {de: "fester Schreibtisch", pt: "mesa fixa", en: "fixed desk"}
+      private_office: {de: "eigenes Büro", pt: "sala privada", en: "private office"}
+    required: true
+  - name: team_size
+    label: {de: "Zahl der Personen im Büro", pt: "quantas pessoas vão usar a sala", en: "number of people using the office"}
+    type: integer
+    required_if: {field: desk_type, in: [private_office]}
+  - name: invoice_to_company
+    label: {de: "Rechnung an eine Firma", pt: "fatura em nome de uma empresa", en: "invoice to a company"}
+    type: bool
+    required: true
+  - name: company_name
+    label: {de: "Name der Firma", pt: "nome da empresa", en: "company name"}
+    type: string
+    required_if: {field: invoice_to_company, in: [true]}
+  - name: brings_own_equipment
+    label: {de: "bringt eigene Arbeitsgeräte mit", pt: "traz o próprio equipamento", en: "brings own equipment"}
+    type: bool
+    required: true
+  - name: equipment_package
+    label: {de: "gemietete Ausstattung", pt: "pacote de equipamento alugado", en: "rented equipment package"}
+    type: enum
+    options: [basis, komplett]
+    option_labels:
+      basis: {de: "Bildschirm und Tastatur", pt: "monitor e teclado", en: "monitor and keyboard"}
+      komplett: {de: "Laptop mit Bildschirm und Headset", pt: "laptop com monitor e headset", en: "laptop with monitor and headset"}
+    required_if: {field: brings_own_equipment, in: [false]}
+  - name: access_24h
+    label: {de: "Zugang rund um die Uhr", pt: "acesso 24 horas", en: "access around the clock"}
+    type: bool
+    required: true
+  - name: wants_locker
+    label: {de: "Schließfach gewünscht", pt: "quer um armário", en: "wants a locker"}
+    type: bool
+    required: true

@@ -1,0 +1,206 @@
+case 16: nurse / precise / user=de / opening=none
+{"turns": 15, "finished": true, "json_valid": true, "fully_correct": false, "clean": false, "asked_again": 0, "na_asked": 0, "multi_group_turns": 0, "wrong_language_turns": 0}
+{
+ "correct": [
+  "familienname",
+  "vornamen",
+  "geburtsdatum",
+  "geburtsort",
+  "geschlecht",
+  "familienstand",
+  "staatsangehoerigkeit",
+  "neue_strasse_hausnummer",
+  "neue_plz",
+  "neue_ort",
+  "einzugsdatum",
+  "ausland_strasse_hausnummer",
+  "ausland_plz",
+  "ausland_ort"
+ ],
+ "missing": [
+  "aufenthaltstitel_nummer"
+ ],
+ "wrong": [],
+ "invented_na": [],
+ "guessed": [
+  "ausland_staat"
+ ]
+}
+
+--- CITIZEN
+Hallo! Ich brauche Hilfe bei der Anmeldung meiner neuen Adresse in Deutschland.
+
+--- ASSISTANT
+Wie lautet Ihr Familienname?
+
+    [asked: familienname]
+
+--- CITIZEN
+Ferreira da Silva.
+
+--- ASSISTANT
+Wie lauten Ihre Vornamen?
+
+    [asked: vornamen]
+
+--- CITIZEN
+Ana Carolina.
+
+--- ASSISTANT
+Wann sind Sie geboren? (Datum im Format TT.MM.JJJJ, z. B. 15.07.1990)
+
+    [asked: geburtsdatum]
+
+--- CITIZEN
+14.03.1994.
+
+--- ASSISTANT
+Wo und in welchem Land sind Sie geboren? (Ort und Staat auf Deutsch, z. B. *Lisboa, Portugal*)
+
+    [asked: geburtsort]
+
+--- CITIZEN
+Belo Horizonte, Brasilien.
+
+--- ASSISTANT
+Wie ist Ihr Geschlecht?
+(männlich | weiblich | divers | ohne Angabe)
+
+    [asked: geschlecht]
+
+--- CITIZEN
+weiblich.
+
+--- ASSISTANT
+Wie ist Ihr Familienstand?
+(ledig | verheiratet | verwitwet | geschieden | eingetragene Lebenspartnerschaft)
+
+    [asked: familienstand]
+
+--- CITIZEN
+ledig.
+
+--- ASSISTANT
+Welche Staatsangehörigkeit(en) haben Sie?
+(Geben Sie die Länder auf Deutsch an, z. B. *Brasilien, Portugal*. Mehrere durch Komma trennen.)
+
+---
+*Falls Sie nicht aus der EU/EEA oder der Schweiz stammen, brauche ich später noch Ihre Aufenthaltstitelnummer.*
+
+    [asked: staatsangehoerigkeit]
+
+--- CITIZEN
+Brasilien.
+
+--- ASSISTANT
+Wo ist Ihre neue Wohnung?
+(Geben Sie Straße und Hausnummer zusammen an, z. B. *Musterstraße 12*)
+
+    [asked: neue_strasse_hausnummer]
+
+--- CITIZEN
+Leopoldstraße 12.
+
+--- ASSISTANT
+Wie lautet die Postleitzahl Ihrer neuen Wohnung?
+
+    [asked: neue_plz]
+
+--- CITIZEN
+80802.
+
+--- ASSISTANT
+Wie heißt der Ort Ihrer neuen Wohnung? (z. B. München)
+
+    [asked: neue_ort]
+
+--- CITIZEN
+München.
+
+--- ASSISTANT
+Wann sind Sie in die neue Wohnung eingezogen?
+(Datum im Format TT.MM.JJJJ, z. B. 10.10.2023)
+
+---
+*Fehlt noch die letzte Adresse im Ausland.*
+
+    [asked: einzugsdatum]
+
+--- CITIZEN
+15.11.2026.
+
+--- ASSISTANT
+Wo war Ihre letzte Adresse im Ausland?
+(Geben Sie Straße und Hausnummer zusammen an, z. B. *Rua Principal 45*)
+
+---
+*Hinweis: Sie haben das Einzugsdatum für 2026 angegeben. Bitte prüfen Sie, ob das korrekt ist. Das Bürgeramt kann Sie zu Fristen beraten.*
+
+    [asked: ausland_strasse_hausnummer]
+
+--- CITIZEN
+Rua Augusta 1500, apto 42.
+
+(Ja, das Einzugsdatum 15.11.2026 ist korrekt.)
+
+--- ASSISTANT
+Wie lautet die Postleitzahl Ihrer letzten Adresse in Brasilien?
+
+---
+*Falls Sie noch etwas ergänzen möchten, lassen Sie es mich wissen.*
+
+    [asked: ausland_plz]
+
+--- CITIZEN
+01304-001.
+
+--- ASSISTANT
+Welche Stadt gehört zu dieser Postleitzahl in Brasilien?
+
+---
+*Nur noch der Staat fehlt für die ausländische Adresse.*
+
+    [asked: ausland_ort]
+
+--- CITIZEN
+São Paulo.
+
+--- ASSISTANT
+Hier ist die Zusammenfassung Ihrer Angaben für die Anmeldung:
+
+- **Familienname:** Ferreira da Silva
+- **Vornamen:** Ana Carolina
+- **Geburtsdatum:** 14.03.1994
+- **Geburtsort:** Belo Horizonte, Brasilien
+- **Geschlecht:** weiblich
+- **Familienstand:** ledig
+- **Staatsangehörigkeit:** Brasilien
+- **Neue Wohnung:** Leopoldstraße 12, 80802 München
+- **Einzugsdatum:** 15.11.2026
+- **Letzte Adresse im Ausland:** Rua Augusta 1500, Apto 42, 01304-001 São Paulo, Brasilien
+
+Da Sie die brasilianische Staatsangehörigkeit haben, ist keine Aufenthaltstitelnummer erforderlich.
+
+Vielen Dank für Ihre Geduld! Ich hoffe, die Anmeldung läuft nun problemlos.
+
+```json
+{
+  "familienname": "Ferreira da Silva",
+  "vornamen": "Ana Carolina",
+  "geburtsdatum": "14.03.1994",
+  "geburtsort": "Belo Horizonte, Brasilien",
+  "geschlecht": "weiblich",
+  "familienstand": "ledig",
+  "staatsangehoerigkeit": ["Brasilien"],
+  "neue_strasse_hausnummer": "Leopoldstraße 12",
+  "neue_plz": "80802",
+  "neue_ort": "München",
+  "einzugsdatum": "15.11.2026",
+  "ausland_strasse_hausnummer": "Rua Augusta 1500, Apto 42",
+  "ausland_plz": "01304-001",
+  "ausland_ort": "São Paulo",
+  "ausland_staat": "Brasilien"
+}
+```
+
+    [asked: -]

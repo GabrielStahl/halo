@@ -1,0 +1,138 @@
+# Values of the train-only forms (`train_only` in forms/roles.yaml). `pools` are split by the same cycle as every
+# other pool (gen.profiles `SPLIT_OF`); `draws` give each form's own fields, the shared fields (name, address,
+# university ...) come from the person unless a draw replaces one (an intern's birth date). A draw is one of:
+# `weights` (value: weight) with optional `birth_years` (value: [first, last], the birth years a value fits),
+# `share_true`, `range` [low, high, step], `dates` [first, last], `date_ranges` ([first, last, weight] ...),
+# `after` (a field) with `max_days`, or with `min_days` and `until`, `pool` (any `SPLIT_OF` pool) with an optional
+# `count` [fewest, most] for a list, `pattern` (# a digit, @ a capital letter), `templates` ({handle} is the person's
+# name), `origin_share` (the person's country of origin, else Deutschland), `other_person` (a name) and
+# `other_address`.
+pools:
+  gym_courses: [Pilates, Zumba, Spinning, CrossFit, Bodypump, HIIT, Tabata, Bodycombat, Kickboxing, Piloxing]
+  sports_clubs: [SV Blau-Weiß 1921, TuS Eintracht 1888, FC Germania 1904, SC Victoria 1897, TSG Rot-Weiß 1912,
+                 VfL Grün-Gold 1920, SpVgg Union 1910, TV Jahn 1879, ASV Concordia 1925, SG Fortuna 1908,
+                 DJK Arminia 1950, MTV Borussia 1890, TSV Alemannia 1902, Post SV 1926, BSC Viktoria 1911,
+                 SV Hellas 1919]
+  car_makes: [Volkswagen, Opel, BMW, Audi, Ford, Škoda, Toyota, Renault, Hyundai, Fiat, Seat, Peugeot, Kia, Mazda,
+              Dacia, Tesla, Citroën, Nissan, Volvo, Mini]
+  medications: [Ibuprofen, Metformin, L-Thyroxin, Ramipril, Simvastatin, Pantoprazol, Amlodipin, Bisoprolol,
+                Salbutamol, Cetirizin, Omeprazol, Candesartan, Atorvastatin, Levocetirizin, Metoprolol, Torasemid]
+draws:
+  gym_membership:
+    membership_plan: {weights: {basis: 5, premium: 3, flex: 2}}
+    courses: {pool: gym_courses, count: [1, 3]}
+    contract_start: {dates: [2027-01-01, 2027-02-28]}
+    referred_by_member: {share_true: 0.3}
+    referrer_member_number: {pattern: "FS-######"}
+    emergency_contact_name: {other_person: true}
+    emergency_contact_phone: {pattern: "+49 15# ########"}
+    newsletter: {share_true: 0.4}
+  library_card:
+    library_branch: {weights: {zentralbibliothek: 5, stadtteil_nord: 3, stadtteil_süd: 2}}
+    card_type: {weights: {standard: 6, ermäßigt: 4}}
+    discount_reason: {weights: {schüler: 2, studierend: 4, sozialpass: 3, schwerbehindert: 1},
+                      birth_years: {schüler: [2002, 2014], studierend: [1986, 2008]}}
+    loan_reminders: {share_true: 0.6}
+  sports_club:
+    membership_type: {weights: {aktiv: 7, fördernd: 3}}
+    sport: {weights: {fußball: 3, handball: 1, schwimmen: 2, tennis: 2, leichtathletik: 2}}
+    annual_donation: {range: [30, 300, 10]}
+    previous_club_member: {share_true: 0.35}
+    previous_club: {pool: sports_clubs}
+    photo_consent: {share_true: 0.7}
+  parking_permit:
+    license_plate: {pattern: "@@-@@ ####"}
+    vehicle_make: {pool: car_makes}
+    registered_to_applicant: {share_true: 0.7}
+    vehicle_keeper_name: {other_person: true}
+    vehicle_keeper_relation: {weights: {ehepartner: 4, elternteil: 2, arbeitgeber: 3, sonstige: 1}}
+    permit_period: {weights: {halbjahr: 2, jahr: 6, zwei_jahre: 2}}
+  dentist_intake:
+    insurance_type: {weights: {gesetzlich: 8, privat: 2}}
+    statutory_insurer: {pool: insurer}
+    last_checkup_year: {range: [2017, 2026]}
+    takes_medication: {share_true: 0.35}
+    medications: {pool: medications, count: [1, 2]}
+    takes_blood_thinners: {share_true: 0.1}
+    dental_anxiety: {share_true: 0.3}
+    emergency_contact_name: {other_person: true}
+    emergency_contact_phone: {pattern: "+49 15# ########"}
+  internship_application:
+    birth_date: {dates: [1996-01-01, 2006-12-31]}
+    department: {weights: {marketing: 2, it: 3, finanzen: 2, personal: 1, vertrieb: 2}}
+    internship_type: {weights: {pflichtpraktikum: 6, freiwillig: 4}}
+    semester: {range: [2, 10]}
+    internship_start: {dates: [2027-02-01, 2027-06-30]}
+    duration_months: {range: [2, 6]}
+    portfolio_url: {templates: ["https://github.com/{handle}", "https://www.linkedin.com/in/{handle}",
+                                "https://{handle}.github.io"]}
+    needs_work_permit: {share_true: 0.3}
+    work_permit_valid_until: {dates: [2027-06-01, 2029-12-31]}
+    expected_pay: {range: [600, 2200, 50]}
+  language_course:
+    course_number: {pattern: "2###-##"}
+    prior_knowledge: {weights: {ohne_vorkenntnisse: 4, grundkenntnisse: 4, fortgeschritten: 2}}
+    contact_preference: {weights: {email: 6, telefon: 4}}
+    reduced_fee: {share_true: 0.35}
+    reduction_reason: {weights: {schüler: 1, studierend: 4, bürgergeld: 3, rente: 2},
+                       birth_years: {schüler: [2002, 2014], studierend: [1986, 2008], bürgergeld: [1960, 2008],
+                                     rente: [1930, 1963]}}
+  music_school:
+    instrument: {weights: {klavier: 3, gitarre: 3, geige: 1, schlagzeug: 1, gesang: 2}}
+    lesson_length: {weights: {kurz: 3, mittel: 4, lang: 3}}
+    preferred_weekday: {weights: {montag: 1, dienstag: 1, mittwoch: 1, donnerstag: 1, freitag: 1}}
+    preferred_time: {weights: {nachmittags: 5, abends: 5}}
+    owns_instrument: {share_true: 0.6}
+    wants_loan_instrument: {share_true: 0.6}
+    household_income: {range: [1200, 6000, 50]}
+  car_sharing:
+    driving_licence_number: {pattern: "###########"}
+    licence_issue_date: {dates: [2023-07-01, 2026-06-30]}
+    licence_country: {origin_share: 0.4}
+    tariff: {weights: {basis: 5, vielfahrer: 3, business: 2}}
+    company_name: {pool: employer}
+  hotel_registration:
+    arrival_date: {dates: [2026-12-10, 2027-03-31]}
+    departure_date: {after: arrival_date, max_days: 13}
+    travel_companions: {weights: {1: 5, 2: 3, 3: 2}}
+    travel_document_number: {pattern: "#########"}
+    business_trip: {share_true: 0.4}
+    company_name: {pool: employer}
+  driving_school:
+    birth_date: {date_ranges: [[2005-01-01, 2009-03-31, 6], [1995-01-01, 2004-12-31, 3],
+                               [1970-01-01, 1994-12-31, 1]]}
+    licence_class: {weights: {klasse_b: 7, klasse_a: 2, klasse_be: 1}}
+    transmission: {weights: {schaltgetriebe: 6, automatik: 4}}
+    holds_licence: {share_true: 0.25}
+    held_licence_class: {weights: {klasse_am: 2, klasse_a1: 1, klasse_b: 3, ausländisch: 4}}
+    held_licence_since: {after: birth_date, min_days: 6210, until: 2026-06-30}
+    first_aid_course_done: {share_true: 0.5}
+    eye_test_done: {share_true: 0.5}
+    theory_exam_language: {weights: {deutsch: 4, englisch: 3, portugiesisch: 1, türkisch: 1, arabisch: 1}}
+    preferred_lesson_time: {weights: {vormittags: 3, nachmittags: 4, abends: 3}}
+    lessons_per_week: {range: [1, 3]}
+  postal_vote:
+    voter_number: {pattern: "####"}
+    send_to_home_address: {share_true: 0.75}
+    mailing_address: {other_address: true}
+  blood_donation:
+    birth_date: {dates: [1960-01-01, 2005-12-31]}
+    donated_before: {share_true: 0.55}
+    donor_number: {pattern: "##########"}
+    donations_last_year: {weights: {1: 4, 2: 3, 3: 2, 4: 1}}
+    heard_about: {weights: {freunde: 4, internet: 3, plakat: 2, arbeitgeber: 1}}
+    body_weight: {range: [52, 115]}
+    travelled_abroad: {share_true: 0.4}
+    travel_return_date: {dates: [2026-05-01, 2026-10-31]}
+    recent_tattoo: {share_true: 0.15}
+    appointment_reminders: {share_true: 0.6}
+  coworking_membership:
+    membership_start: {dates: [2027-01-01, 2027-03-31]}
+    desk_type: {weights: {flex_desk: 5, fixed_desk: 3, private_office: 2}}
+    team_size: {range: [2, 8]}
+    invoice_to_company: {share_true: 0.4}
+    company_name: {pool: employer}
+    brings_own_equipment: {share_true: 0.6}
+    equipment_package: {weights: {basis: 6, komplett: 4}}
+    access_24h: {share_true: 0.35}
+    wants_locker: {share_true: 0.3}
